@@ -10,6 +10,10 @@ allprojects {
     // incompatible API fails at compile time rather than at runtime.
     configurations.all {
         resolutionStrategy.force("com.google.android.gms:play-services-ads:25.5.0")
+        // razorpay_flutter asks for 1.6.+: every build then looks up the newest
+        // version online (a Maven Central 429 fails it) and payment code can
+        // change unreviewed. Raise this deliberately, with a test payment.
+        resolutionStrategy.force("com.razorpay:checkout:1.6.41")
     }
 }
 

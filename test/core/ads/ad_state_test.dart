@@ -28,14 +28,12 @@ void main() {
       final state = AdState(
         consentAllowsAds: true,
         lastInterstitialShownAt: now.subtract(const Duration(minutes: 2)),
-        interstitialIntervalMinutes: 5,
       );
       expect(state.canShowInterstitial(), isFalse);
 
       final stateAfterCap = AdState(
         consentAllowsAds: true,
         lastInterstitialShownAt: now.subtract(const Duration(minutes: 6)),
-        interstitialIntervalMinutes: 5,
       );
       expect(stateAfterCap.canShowInterstitial(), isTrue);
     });

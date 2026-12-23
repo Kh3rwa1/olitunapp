@@ -107,7 +107,7 @@ class ContentSeedLoader {
           }
         }
 
-        // Primary: Load comprehensive lessons.json (all 54 lessons across all categories)
+        // Primary: Load comprehensive lessons.json (all 47 lessons across all categories)
         if (_cachedBundledAllLessons == null) {
           try {
             final jsonStr = await rootBundle.loadString(

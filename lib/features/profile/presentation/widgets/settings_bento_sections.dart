@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/ads/ad_service.dart';
-import '../../../../core/ads/widgets/native_ad_widget.dart';
 import '../../../../core/presentation/layout/responsive_layout.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -13,6 +12,7 @@ import 'downloads_management_card.dart';
 import 'learning_settings_tiles.dart';
 import 'notifications_settings_card.dart';
 import 'settings_dialogs.dart';
+import 'offline_audio_card.dart';
 import 'settings_widgets.dart';
 import 'target_language_tile.dart';
 
@@ -205,6 +205,10 @@ class SettingsBentoDesktop extends ConsumerWidget {
           width: double.infinity,
           child: _buildLegalCard(context, isDark, 4),
         ),
+        SizedBox(
+          width: double.infinity,
+          child: OfflineAudioCard(isDark: isDark),
+        ),
         // Phase 6: offline audio downloads & cache management. Renders
         // nothing when the feature flag is off or on web (spec §27).
         const SizedBox(
@@ -332,13 +336,11 @@ class SettingsBentoMobile extends ConsumerWidget {
         const SizedBox(height: 16),
         _buildLegalCard(context, isDark, 4),
         const SizedBox(height: 16),
+        OfflineAudioCard(isDark: isDark),
+        const SizedBox(height: 16),
         // Phase 6: offline audio downloads & cache management. Renders
         // nothing when the feature flag is off or on web (spec §27).
         const DownloadsManagementCard(index: 5),
-        const SizedBox(height: 16),
-        const RepaintBoundary(
-          child: NativeAdWidget(placement: 'settings_native'),
-        ),
         const SizedBox(height: 16),
         SettingsCard(
           title: AppLocalizations.of(context)!.dangerZone,

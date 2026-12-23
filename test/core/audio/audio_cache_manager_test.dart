@@ -3,6 +3,7 @@ import 'package:file/memory.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:itun/core/audio/audio_cache_manager.dart';
+import 'package:itun/core/media/edge_media_url.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockBaseCacheManager extends Mock implements BaseCacheManager {}
@@ -19,6 +20,23 @@ void main() {
   });
 
   group('AudioCacheManager', () {
+    test('precache and isCached use the playback URL, not Appwrite', () async {
+      const appwrite =
+          'https://sgp.cloud.appwrite.io/v1/storage/buckets/audio/files/w1/view';
+      final edge = toEdgeMediaUrl(appwrite);
+      expect(edge, isNot(appwrite));
+      when(
+        () => mockCache.getFileFromCache(any()),
+      ).thenAnswer((_) async => null);
+      when(() => mockCache.downloadFile(any())).thenThrow(Exception('offline'));
+
+      await cacheManager.precache([appwrite]);
+      verify(() => mockCache.downloadFile(edge)).called(1);
+
+      expect(await cacheManager.isCached(appwrite), isFalse);
+      verifyNever(() => mockCache.getFileFromCache(appwrite));
+    });
+
     test('returns Uri as-is for empty or local/asset URLs', () async {
       expect((await cacheManager.getPlayableUri('')).toString(), '');
       expect(

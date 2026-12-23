@@ -136,7 +136,10 @@ class DefaultAudioCacheManager implements AudioCacheManager {
   Future<void> precache(Iterable<String> urls) async {
     if (!await _checkAvailable()) return;
 
+    // Same key as [getPlayableUri]; a raw Appwrite URL would answer 402 and
+    // never be found at playback time.
     final distinctUrls = urls
+        .map(toEdgeMediaUrl)
         .where(
           (u) =>
               u.trim().isNotEmpty &&
@@ -168,7 +171,8 @@ class DefaultAudioCacheManager implements AudioCacheManager {
   }
 
   @override
-  Future<bool> isCached(String url) async {
+  Future<bool> isCached(String rawUrl) async {
+    final url = toEdgeMediaUrl(rawUrl);
     if (!await _checkAvailable()) return false;
     if (!url.startsWith('http://') && !url.startsWith('https://')) return true;
     try {

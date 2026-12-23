@@ -1236,7 +1236,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aiStudioDisclaimer =>
-      'एআই परिणामों में त्रुटियाँ हो सकती हैं; उपयोग से पहले नाम, संख्या और वर्तनी की समीक्षा करें।';
+      'एआई परिणामों में त्रुटियाँ हो सकती हैं; उपयोग से पहले नाम, संख्या और वर्तनी की समीक्षा करें।';
 
   @override
   String aiStudioPassageNote(int limit) {

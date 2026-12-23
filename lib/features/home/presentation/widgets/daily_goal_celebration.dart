@@ -34,8 +34,10 @@ Future<bool> celebrateDailyGoalIfNeeded(
   // A zero goal is "met" by definition; celebrating it would be noise.
   if (goal <= 0) return false;
   final prefs = ref.read(sharedPreferencesProvider);
-  if (dailyGoalCelebratedToday(prefs)) return false;
-  await markDailyGoalCelebrated(prefs);
+  // Same clock as the minutes log, so both agree on what "today" is.
+  final now = ref.read(todayActivityClockProvider)();
+  if (dailyGoalCelebratedToday(prefs, now: now)) return false;
+  await markDailyGoalCelebrated(prefs, now: now);
   final minutes = ref.read(todayMinutesProvider);
   unawaited(
     ref

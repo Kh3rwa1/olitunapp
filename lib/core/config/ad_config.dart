@@ -223,7 +223,7 @@ class AdConfig {
   }
 
   /// Default interstitial frequency cap in minutes.
-  static const int defaultInterstitialIntervalMinutes = 2;
+  static const int defaultInterstitialIntervalMinutes = 5;
 
   /// Default minimum gap between app open ads, in minutes.
   static const int defaultAppOpenIntervalMinutes = 120;

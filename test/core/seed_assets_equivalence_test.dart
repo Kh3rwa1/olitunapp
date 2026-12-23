@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// SentencesNotifier.seed().
 void main() {
   const expectedCounts = <String, int>{
-    'assets/seed/lessons.json': 54,
+    'assets/seed/lessons.json': 47,
     'assets/seed/vocab_lessons.json': 14,
     'assets/seed/sentence_lessons.json': 23,
     'assets/seed/words.json': 415,
@@ -59,6 +59,17 @@ void main() {
     expect(pubspec.contains('assets/seed/'), isTrue);
     for (final path in expectedCounts.keys) {
       expect(File(path).existsSync(), isTrue, reason: path);
+    }
+  });
+
+  test('every bundled lesson has a real category and content', () {
+    List<Map<String, dynamic>> load(String name) =>
+        (jsonDecode(File('assets/seed/$name').readAsStringSync()) as List)
+            .cast<Map<String, dynamic>>();
+    final categories = load('categories.json').map((c) => c['id']).toSet();
+    for (final lesson in load('lessons.json')) {
+      expect(categories, contains(lesson['categoryId']), reason: lesson['id']);
+      expect(lesson['blocks'], isNotEmpty, reason: lesson['id'] as String);
     }
   });
 }

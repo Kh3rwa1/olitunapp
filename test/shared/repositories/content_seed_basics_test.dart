@@ -183,7 +183,7 @@ void main() {
         ContentKind.lesson,
         null,
       );
-      expect(allLessons.length, 54);
+      expect(allLessons.length, 47);
 
       final greetLessons = await ContentSeedLoader.loadBundledSeedItems(
         ContentKind.lesson,

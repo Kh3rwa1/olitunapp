@@ -18,7 +18,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/ads/interstitial_ad_manager.dart';
-import '../../../core/ads/widgets/banner_ad_widget.dart';
 import '../../../core/analytics/analytics_service.dart';
 import '../../../core/audio/audio_service.dart';
 import '../../../core/theme/app_colors.dart';
@@ -459,7 +458,6 @@ class _ReviewSessionScreenState extends ConsumerState<ReviewSessionScreen> {
         ),
         centerTitle: true,
       ),
-      bottomNavigationBar: const BannerAdWidget(placement: 'review_bottom'),
       body: SafeArea(child: _buildBody(isDark)),
     );
   }

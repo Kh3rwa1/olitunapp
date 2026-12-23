@@ -13,6 +13,7 @@ import '../../../core/storage/hive_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/providers/providers.dart';
+import '../../../shared/providers/offline_audio_provider.dart';
 import '../../../core/presentation/layout/responsive_layout.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import 'package:itun/features/profile/presentation/widgets/offline_status_banner.dart';
@@ -58,6 +59,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ref.read(homePrefetchProvider.notifier).prefetch();
+      unawaited(
+        ref.read(offlineAudioProvider.notifier).downloadStarterIfRequested(),
+      );
       unawaited(_runFirstFrameDialogs());
     });
   }

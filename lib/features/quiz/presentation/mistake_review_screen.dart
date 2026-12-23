@@ -12,7 +12,6 @@ import '../presentation/providers/mistake_provider.dart';
 import '../presentation/widgets/quiz_option_tile.dart';
 import '../presentation/widgets/quiz_feedback_panel.dart';
 import '../../../core/ads/widgets/native_ad_widget.dart';
-import '../../../core/ads/widgets/banner_ad_widget.dart';
 import '../../../shared/providers/providers.dart';
 import '../../../features/profile/presentation/providers/user_stats_provider.dart';
 import '../../review/data/review_store_notifier.dart';
@@ -81,9 +80,6 @@ class _MistakeReviewScreenState extends ConsumerState<MistakeReviewScreen> {
             ),
           ),
         ),
-        bottomNavigationBar: const BannerAdWidget(
-          placement: 'mistake_review_bottom',
-        ),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -114,12 +110,6 @@ class _MistakeReviewScreenState extends ConsumerState<MistakeReviewScreen> {
                   style: TextStyle(
                     fontSize: 14,
                     color: isDark ? Colors.white70 : Colors.black54,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                const RepaintBoundary(
-                  child: NativeAdWidget(
-                    placement: 'mistake_review_empty_native',
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -160,9 +150,6 @@ class _MistakeReviewScreenState extends ConsumerState<MistakeReviewScreen> {
         backgroundColor: isDark
             ? AppColors.darkBackground
             : AppColors.lightBackground,
-        bottomNavigationBar: const BannerAdWidget(
-          placement: 'mistake_review_bottom',
-        ),
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(

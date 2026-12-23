@@ -2054,7 +2054,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get couldNotOpenShareSheet => 'ᱥᱟᱨᱵᱟᱨ ᱥᱟᱧᱤᱟᱹᱞ ᱠᱷᱚᱱ ᱞᱟᱦᱟᱨ ᱵᱟᱦᱟᱨ ᱟᱠᱟᱱᱟᱭ';
 
   @override
-  String get couldNotClearDownloads => 'ᱫਾਊਨਲੋਡ ᱛᱮᱦᱮᱧ ᱵᱟᱦᱟᱨ ᱟᱠᱟᱱᱟᱭ';
+  String get couldNotClearDownloads => 'ᱰᱟᱣᱩᱱᱞᱳᱰ ᱠᱚ ᱢᱮᱴᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱞᱮᱱᱟ᱾';
 
   @override
   String get progressLoadFailed =>

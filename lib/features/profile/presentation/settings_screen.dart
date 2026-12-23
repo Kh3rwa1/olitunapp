@@ -8,7 +8,6 @@ import '../../../core/presentation/layout/responsive_layout.dart';
 import '../../../shared/providers/local_settings_provider.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'widgets/settings_bento_sections.dart';
-import '../../../core/ads/widgets/banner_ad_widget.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -127,7 +126,6 @@ class SettingsScreen extends ConsumerWidget {
       backgroundColor: isDark
           ? AppColors.darkBackground
           : AppColors.lightBackground,
-      bottomNavigationBar: const BannerAdWidget(placement: 'settings_bottom'),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

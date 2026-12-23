@@ -12,7 +12,7 @@ void main() {
     });
 
     test('default frequency caps have reasonable limits', () {
-      expect(AdConfig.defaultInterstitialIntervalMinutes, equals(2));
+      expect(AdConfig.defaultInterstitialIntervalMinutes, equals(5));
       expect(AdConfig.defaultRewardedCooldownMinutes, equals(3));
     });
 

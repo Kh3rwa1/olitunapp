@@ -11,7 +11,8 @@ import '../../lessons/domain/lesson_progression.dart';
 ///    prerequisite (blocking lesson), starting what is not finished.
 /// 4. Otherwise, selects the next unlocked, incomplete active lesson in curriculum
 ///    sequence across available categories.
-/// 5. Returns null only when every active lesson across all categories is completed.
+/// 5. Returns null once every active lesson in the active categories is completed;
+///    lessons whose category no longer exists are never offered.
 LessonEntity? continueLessonFor({
   required List<LessonEntity> lessons,
   required Set<String> completedLessonIds,
@@ -77,9 +78,12 @@ LessonEntity? continueLessonFor({
         }
       }
     }
+    // Lessons outside the known categories are orphans (deleted category or
+    // editor leftovers). Never send a learner there.
+    return null;
   }
 
-  // 3. Fallback traversal by category appearance in lessons
+  // 3. Categories not loaded yet: traverse by appearance in lessons
   final seenCategories = <String>{};
   for (final lesson in lessons) {
     if (!lesson.isActive) continue;

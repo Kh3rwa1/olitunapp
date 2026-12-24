@@ -87,6 +87,16 @@ void main() {
     updatedAt: DateTime(2026, 5, 25),
   );
 
+  final mockWordItem = ContentItem(
+    id: 'word_1',
+    kind: ContentKind.letter,
+    categoryId: 'alphabets',
+    title: 'Mit',
+    olChiki: 'ᱢᱤᱫ',
+    blocks: const [],
+    updatedAt: DateTime(2026, 5, 25),
+  );
+
   final mockLetterItemSilentNoTracing = ContentItem(
     id: 'letter_2',
     kind: ContentKind.letter,
@@ -350,6 +360,7 @@ void main() {
               (ref) => [
                 mockLetterItemWithAudioAndTracing,
                 mockLetterItemSilentNoTracing,
+                mockWordItem,
               ],
             ),
           ],
@@ -367,9 +378,11 @@ void main() {
       expect(find.text('A'), findsOneWidget);
       expect(find.text('B'), findsOneWidget);
 
-      // Verify trace icon is present only for item 1
+      // Single letters have strokes to trace, with or without an admin-made
+      // tracing config; the word does not.
       // The trace icon uses Icons.gesture_rounded
-      expect(find.byIcon(Icons.gesture_rounded), findsOneWidget);
+      expect(find.text('Mit'), findsOneWidget);
+      expect(find.byIcon(Icons.gesture_rounded), findsNWidgets(2));
 
       // Tap tile 2 (silent, no tracing)
       await tester.tap(find.text('B'));
@@ -392,7 +405,7 @@ void main() {
       mockAudio.lastPlayedUrl = null;
 
       // Tap the trace icon of tile 1
-      await tester.tap(find.byIcon(Icons.gesture_rounded));
+      await tester.tap(find.byIcon(Icons.gesture_rounded).first);
       await tester.pumpAndSettle();
 
       // Verify navigated to practice screen with correct params

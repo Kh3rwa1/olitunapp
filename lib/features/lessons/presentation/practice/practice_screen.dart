@@ -9,6 +9,7 @@ import '../../../../shared/models/content/letter_model.dart';
 import '../../../../shared/models/content/number_model.dart';
 import '../../../../shared/providers/providers.dart';
 import 'stroke_order_view.dart';
+import '../../data/ol_chiki_strokes.dart';
 import 'practice_guide.dart';
 import 'tracing_view.dart';
 import '../../../../core/ads/widgets/banner_ad_widget.dart';
@@ -106,7 +107,9 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       for (final number
           in ref.read(learnerNumbersProvider).valueOrNull ??
               const <NumberModel>[])
-        if (number.isActive && number.numeral.isNotEmpty) number,
+        // ᱑᱐ and up have no strokes of their own: they would restart at ᱑.
+        if (number.isActive && olChikiStrokes.containsKey(number.numeral))
+          number,
     ]..sort((a, b) => a.order.compareTo(b.order));
 
     final numberIndex = numbers.indexWhere(

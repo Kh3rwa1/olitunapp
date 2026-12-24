@@ -10,6 +10,8 @@ import 'package:itun/shared/providers/content_providers.dart';
 import 'package:itun/shared/widgets/state_widgets.dart';
 import 'package:itun/core/motion/pressable_scale.dart';
 import 'package:itun/features/categories/presentation/providers/category_notifier.dart';
+import 'package:itun/features/lessons/data/ol_chiki_strokes.dart';
+import 'package:itun/l10n/generated/app_localizations.dart';
 import 'package:itun/shared/models/catalog/category_entity.dart';
 import 'package:itun/core/logging/app_logger.dart';
 import 'package:itun/core/ads/widgets/banner_ad_widget.dart';
@@ -297,7 +299,7 @@ class _ContentGridTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final showTraceIcon = item.tracing != null && item.olChiki != null;
+    final showTraceIcon = olChikiStrokes.containsKey(item.olChiki);
 
     final String glyphText = item.olChiki ?? item.title;
 
@@ -356,26 +358,34 @@ class _ContentGridTile extends ConsumerWidget {
             // Top-right conditional tracing icon
             if (showTraceIcon)
               Positioned(
-                top: 6,
-                right: 6,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    // Navigate to practice screen in trace mode
-                    context.push(
-                      '/practice/${Uri.encodeComponent(item.olChiki!)}/${Uri.encodeComponent(item.title)}?mode=trace',
-                    );
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.gesture_rounded,
-                      size: 14,
-                      color: AppColors.primary,
+                top: 0,
+                right: 0,
+                child: Semantics(
+                  button: true,
+                  label: AppLocalizations.of(
+                    context,
+                  )!.tracingPracticeGlyph(item.olChiki!),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      // Navigate to practice screen in trace mode
+                      context.push(
+                        '/practice/${Uri.encodeComponent(item.olChiki!)}/${Uri.encodeComponent(item.title)}?mode=trace',
+                      );
+                    },
+                    child: Container(
+                      // Margin widens the touch area around the small icon.
+                      margin: const EdgeInsets.fromLTRB(16, 6, 6, 16),
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.15),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.gesture_rounded,
+                        size: 14,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                 ),

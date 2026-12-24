@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/accessibility/learning_semantics.dart';
@@ -40,16 +42,21 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final practiceChar = normalizePracticeCharacter(widget.letterChar);
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final boardSize = constraints.biggest.shortestSide.clamp(260.0, 560.0);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+      child: Column(
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // The space left inside the padding, so the board stays square and
+                // the strokes line up with the letter.
+                final boardSize = math.min(
+                  constraints.biggest.shortestSide,
+                  560.0,
+                );
 
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
+                return Center(
                   child: Semantics(
                     key: const ValueKey('stroke-order-semantics'),
                     container: true,
@@ -101,32 +108,32 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
                       ),
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                AppLocalizations.of(context)!.strokeOrderHint,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white70 : Colors.black54,
-                ),
-              ),
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: () {
-                  _controller
-                    ..reset()
-                    ..forward();
-                },
-                icon: const Icon(Icons.replay_rounded),
-                label: Text(AppLocalizations.of(context)!.replayAnimation),
-              ),
-            ],
+                );
+              },
+            ),
           ),
-        );
-      },
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(context)!.strokeOrderHint,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: isDark ? Colors.white70 : Colors.black54,
+            ),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () {
+              _controller
+                ..reset()
+                ..forward();
+            },
+            icon: const Icon(Icons.replay_rounded),
+            label: Text(AppLocalizations.of(context)!.replayAnimation),
+          ),
+        ],
+      ),
     );
   }
 }

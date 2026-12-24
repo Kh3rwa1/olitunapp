@@ -66,6 +66,12 @@ class ProfileRepositoryImpl implements ProfileRepository {
     return UserStatsModel.fromJson(jsonDecode(stored));
   }
 
+  UserStatsEntity? _readStats(String key) {
+    final stored = _prefs.getString(key);
+    if (stored == null || stored.isEmpty) return null;
+    return UserStatsModel.fromJson(jsonDecode(stored));
+  }
+
   Future<void> _writeLocalStats(
     AccountScope scope,
     UserStatsEntity stats,
@@ -154,15 +160,24 @@ class ProfileRepositoryImpl implements ProfileRepository {
           },
           (cloudPrefs) async {
             final cloud = _cloudStats(cloudPrefs);
-            final resolved = local == null
+            var resolved = local == null
                 ? cloud ?? _emptyStats()
                 : cloud == null
                 ? local
                 : _mergeStats(local, cloud);
-            if (local != null || cloud != null) {
-              await _writeLocalStats(scope, resolved);
+            final carried = _readStats(scope.carriedGuestStatsKey);
+            if (carried != null) {
+              // A reset on either side must not erase the other's progress.
+              resolved = _mergeStats(
+                resolved,
+                carried.copyWith(syncEpoch: resolved.syncEpoch),
+              );
             }
-            if (local != null) {
+            if (local != null || cloud != null || carried != null) {
+              await _writeLocalStats(scope, resolved);
+              await _prefs.remove(scope.carriedGuestStatsKey);
+            }
+            if (local != null || carried != null) {
               await _upload(scope, cloudPrefs, resolved);
             } else {
               await _setStatsSynced(scope, true);
@@ -207,6 +222,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
         }
         final reset = _emptyStats(syncEpoch: epoch);
         await _writeLocalStats(scope, reset);
+        await _prefs.remove(scope.carriedGuestStatsKey);
         if (cloudPrefs != null) await _upload(scope, cloudPrefs!, reset);
         return Right(reset);
       });

@@ -429,6 +429,85 @@ void main() {
       expect(AccountScope.capture(prefs).userId, 'u_google');
     });
 
+    Future<AppwriteAuthService> guestDevice({
+      Future<String> Function({
+        required String url,
+        required String callbackUrlScheme,
+      })?
+      browser,
+    }) async {
+      worker.on(
+        'POST',
+        '/guest',
+        (_) => FakeAuthWorker.json(FakeAuthWorker.session('g1', guest: true)),
+      );
+      final service = build(browser: browser);
+      await service.signInAnonymously();
+      return service;
+    }
+
+    test('a guest signing up by email hands over the guest token', () async {
+      final service = await guestDevice();
+      final guestToken = (await service.signInAnonymously()).refreshToken;
+      Object? sent;
+      worker.on('POST', '/email/verify', (request) {
+        sent = (jsonDecode(request.body) as Map)['guestToken'];
+        return FakeAuthWorker.json(
+          FakeAuthWorker.session('u_new', email: 'n@x.in'),
+        );
+      });
+      await prefs.setString('user_stats_g1', '{"totalStars":5}');
+      await service.verifyOtp(userId: 'n@x.in', secret: '123456');
+      expect(sent, guestToken);
+      expect(prefs.getString('guest_stats_for_u_new'), '{"totalStars":5}');
+      expect(AccountScope.capture(prefs).userId, 'u_new');
+    });
+
+    test('a guest signing up with Google hands it over too', () async {
+      final service = await guestDevice(
+        browser: ({required url, required callbackUrlScheme}) async =>
+            '$callbackUrlScheme://auth?olitun_code=one-time',
+      );
+      Object? sent;
+      worker.on('POST', '/exchange', (request) {
+        sent = (jsonDecode(request.body) as Map)['guestToken'];
+        return FakeAuthWorker.json(
+          FakeAuthWorker.session('u_google', email: 'g@x.in'),
+        );
+      });
+      await service.signInWithGoogle();
+      expect(sent, isA<String>());
+    });
+
+    test('a wrong code leaves the guest and their progress in place', () async {
+      final service = await guestDevice();
+      worker.on(
+        'POST',
+        '/email/verify',
+        (_) => FakeAuthWorker.json({'ok': false, 'error': 'INVALID_CODE'}, 400),
+      );
+      await expectLater(
+        service.verifyOtp(userId: 'a@b.in', secret: '000000'),
+        throwsA(isA<AppwriteException>()),
+      );
+      expect(AccountScope.capture(prefs).userId, 'g1');
+      expect(await service.isLoggedIn(), isTrue);
+    });
+
+    test('a real account never sends its token as a guest', () async {
+      Map<String, dynamic>? body;
+      worker.on('POST', '/email/verify', (request) {
+        body = jsonDecode(request.body) as Map<String, dynamic>;
+        return FakeAuthWorker.json(
+          FakeAuthWorker.session('u_real', email: 'r@x.in'),
+        );
+      });
+      final service = build();
+      await service.verifyOtp(userId: 'r@x.in', secret: '123456');
+      await service.verifyOtp(userId: 'r@x.in', secret: '123456');
+      expect(body, isNot(contains('guestToken')));
+    });
+
     test('Google errors from the Worker become readable messages', () async {
       final service = build(
         browser: ({required url, required callbackUrlScheme}) async =>

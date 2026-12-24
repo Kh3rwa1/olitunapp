@@ -67,11 +67,11 @@ void main() {
     });
 
     test(
-      'allows practice to auto-advance once the trace reaches 70 percent',
+      'auto-advances at a 70 percent score with most of the letter traced',
       () {
         const readyScore = TraceScore(
           overall: 0.70,
-          coverage: 0.60,
+          coverage: 0.82,
           precision: 0.60,
           startAccuracy: 0.60,
           completion: 0.60,
@@ -120,5 +120,19 @@ void main() {
         expect(points, isNotEmpty, reason: '$character should be traceable');
       }
     });
+  });
+
+  test('tracing half a letter neatly does not pass', () {
+    final guide = [for (var i = 0; i <= 100; i++) Offset(i * 4.0, 0)];
+    TraceScore trace(int points) => computeTraceScore(
+      guidePoints: guide,
+      tracedPoints: guide.take(points).toList(),
+      tolerance: 36,
+    );
+
+    final half = trace(51);
+    expect(half.overall, greaterThan(TraceScore.autoAdvanceThreshold));
+    expect(half.shouldAutoAdvance, isFalse);
+    expect(trace(101).shouldAutoAdvance, isTrue);
   });
 }

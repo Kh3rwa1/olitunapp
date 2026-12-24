@@ -38,6 +38,8 @@ import 'widgets/daily_goal_celebration.dart';
 import 'providers/displayed_streak_provider.dart';
 import 'providers/reminder_sync_provider.dart';
 import '../../../core/ads/widgets/native_ad_widget.dart';
+import '../../../shared/models/catalog/lesson_entity.dart';
+import '../../onboarding/providers/onboarding_provider.dart';
 import 'package:itun/features/profile/presentation/providers/profile_providers.dart';
 import 'package:itun/features/categories/presentation/providers/category_notifier.dart';
 
@@ -95,6 +97,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
+  /// Setup ends in the first lesson, not on a dashboard. Home stays
+  /// underneath, so Back works. Someone signing back in to an account with
+  /// progress, or who already opened something else, is left alone.
+  void _openFirstLesson(LessonEntity lesson, {required bool isNewLearner}) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !ref.read(openFirstLessonProvider)) return;
+      ref.read(openFirstLessonProvider.notifier).state = false;
+      if (isNewLearner && (ModalRoute.of(context)?.isCurrent ?? false)) {
+        context.push('/lesson/${lesson.id}/block/0');
+      }
+    });
+  }
+
   Future<void> _onRefresh() async {
     await ref.read(homePrefetchProvider.notifier).prefetch(forceRefresh: true);
     if (!mounted) return;
@@ -105,9 +120,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final userName = ref.watch(userNameProvider);
-    final isGuest = ref.watch(
-      isAuthenticatedProvider.select((auth) => auth.value == false),
-    );
+    final isGuest =
+        ref.watch(isGuestUserProvider) ||
+        ref.watch(
+          isAuthenticatedProvider.select((auth) => auth.value == false),
+        );
     // One persona everywhere: the profile screen's default is 'Learner',
     // so the home greeting must not invent a second identity for guests.
     final displayUserName = userName;
@@ -138,6 +155,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       lastOpenedLessonId: lastOpenedLessonId,
       categories: categoriesAsync.valueOrNull,
     );
+    if (!statsLoading &&
+        nextLesson != null &&
+        ref.watch(openFirstLessonProvider)) {
+      _openFirstLesson(nextLesson, isNewLearner: completedIds.isEmpty);
+    }
     final showTodayReview = dueReviews > 0;
 
     // Seamless automatic background data sync when recovering connection

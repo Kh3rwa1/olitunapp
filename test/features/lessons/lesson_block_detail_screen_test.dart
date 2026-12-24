@@ -17,6 +17,7 @@ import 'package:itun/features/lessons/presentation/widgets/full_bleed_hero_media
 import 'package:itun/l10n/generated/app_localizations.dart';
 import 'package:itun/features/lessons/data/learner_lesson_detail_provider.dart';
 import 'package:itun/features/lessons/presentation/providers/lesson_notifier.dart';
+import 'package:itun/core/analytics/analytics_service.dart';
 
 /// Concrete overrides are required (not mocktail stubs) because the central
 /// PlaybackController subscribes to these streams in its constructor — an
@@ -272,6 +273,7 @@ void main() {
     'LessonBlockDetailScreen renders content details and page swiping works',
     (tester) async {
       final mockAudioService = MockAudioService();
+      final events = <String>[];
 
       await tester.pumpWidget(
         ProviderScope(
@@ -285,6 +287,13 @@ void main() {
             ).overrideWithValue(AsyncValue.data(mockLessons)),
             audioServiceProvider.overrideWithValue(mockAudioService),
             reduceVisualEffectsProvider.overrideWithValue(false),
+            learningAnalyticsServiceProvider.overrideWithValue(
+              LearningAnalyticsService(
+                prefs: prefs,
+                remoteWriter: (_, payload) async =>
+                    events.add(payload['eventName'] as String),
+              ),
+            ),
           ],
           child: const MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -317,6 +326,8 @@ void main() {
       expect(find.text('Listen'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 2));
+      // Swiping through the lesson does not count as starting it again.
+      expect(events.where((e) => e == 'lesson_started'), hasLength(1));
     },
   );
 

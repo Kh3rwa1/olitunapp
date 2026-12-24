@@ -65,14 +65,16 @@ class AccountScope {
   }
 
   bool get isKnown => isGuest || userId != null;
-  String get _suffix => isGuest
-      ? 'guest'
-      : userId == 'guest'
-      ? 'account:guest'
-      : '$userId';
+  String get _suffix => isGuest ? 'guest' : _accountSuffix('$userId');
+  static String _accountSuffix(String id) =>
+      id == 'guest' ? 'account:guest' : id;
   String get suffix => _suffix;
   String get statsKey => 'user_stats_$_suffix';
   String get syncKey => 'is_stats_synced_$_suffix';
+
+  /// Progress this device's guest account had when it signed in to this one,
+  /// waiting to be merged. Written only by that sign-in, never inferred.
+  String get carriedGuestStatsKey => 'guest_stats_for_$_suffix';
   String get reviewKey => 'review_states_$_suffix';
 
   bool get isCurrent {
@@ -83,6 +85,22 @@ class AccountScope {
     return current._record == _record &&
         current.userId == userId &&
         current.isGuest == isGuest;
+  }
+
+  /// Leaves [guestId]'s progress for [accountId] to merge on its next load.
+  /// Only for a sign-in made from inside that guest's own live session: that
+  /// is the one case where the two are known to be the same learner.
+  static Future<void> carryGuestStats(
+    SharedPreferences prefs, {
+    required String guestId,
+    required String accountId,
+  }) async {
+    final stats = prefs.getString('user_stats_${_accountSuffix(guestId)}');
+    if (stats == null || stats.isEmpty || guestId == accountId) return;
+    await prefs.setString(
+      'guest_stats_for_${_accountSuffix(accountId)}',
+      stats,
+    );
   }
 
   void check() {

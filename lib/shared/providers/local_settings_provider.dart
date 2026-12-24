@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale, PlatformDispatcher;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:itun/core/logging/app_logger.dart';
 import '../../core/storage/hive_service.dart';
@@ -35,8 +37,25 @@ final scriptModeProvider = StateProvider<String>((ref) {
 });
 
 final appLanguageProvider = StateProvider<String>((ref) {
-  return ref.read(sharedPreferencesProvider).getString('app_language') ?? 'en';
+  final prefs = ref.read(sharedPreferencesProvider);
+  final saved = prefs.getString('app_language');
+  if (saved != null) return saved;
+  // Until setup asks, greet new learners in their phone's language. Anyone
+  // already past setup keeps what they have been seeing.
+  final isNewLearner = prefs.getBool('show_onboarding') ?? true;
+  return isNewLearner ? ref.read(deviceAppLanguageProvider) ?? 'en' : 'en';
 });
+
+/// The phone's language if the app is translated into it and it is not
+/// English; many phones here are set to English by people who prefer another.
+final deviceAppLanguageProvider = Provider<String?>((ref) {
+  final code = ref.watch(deviceLocaleProvider).languageCode;
+  return const {'hi', 'bn', 'or', 'sat'}.contains(code) ? code : null;
+});
+
+final deviceLocaleProvider = Provider<Locale>(
+  (ref) => PlatformDispatcher.instance.locale,
+);
 
 final effectiveScriptModeProvider = Provider<String>((ref) {
   final languageCode = ref.watch(appLanguageProvider);

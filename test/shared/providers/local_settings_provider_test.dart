@@ -23,6 +23,33 @@ void main() {
       expect(appLocaleForLanguage('sat').languageCode, 'sat');
     });
 
+    test(
+      'greets a new learner in the phone language, others as before',
+      () async {
+        Future<String> languageFor(
+          String phone, [
+          Map<String, Object> saved = const {},
+        ]) async {
+          SharedPreferences.setMockInitialValues(saved);
+          final container = ProviderContainer(
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(
+                await SharedPreferences.getInstance(),
+              ),
+              deviceLocaleProvider.overrideWithValue(Locale(phone, 'IN')),
+            ],
+          );
+          addTearDown(container.dispose);
+          return container.read(appLanguageProvider);
+        }
+
+        expect(await languageFor('bn'), 'bn');
+        expect(await languageFor('ta'), 'en', reason: 'not translated');
+        expect(await languageFor('bn', {'app_language': 'or'}), 'or');
+        expect(await languageFor('bn', {'show_onboarding': false}), 'en');
+      },
+    );
+
     testWidgets('persists and publishes selected app language', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();

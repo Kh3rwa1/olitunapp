@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/error/failures.dart';
-import '../../../../core/analytics/analytics_service.dart';
 import '../../../../shared/models/catalog/lesson_entity.dart';
 import '../../domain/repositories/lesson_repository.dart';
 import 'lesson_providers.dart';
@@ -90,26 +89,6 @@ class LessonNotifier extends AsyncNotifier<List<LessonEntity>> {
   }
 
   Future<void> refresh() => loadLessons();
-
-  Future<void> trackLessonStarted(
-    LessonEntity lesson, {
-    bool alreadyCompleted = false,
-    String? scriptMode,
-  }) async {
-    await ref
-        .read(learningAnalyticsServiceProvider)
-        .track(
-          LearningAnalyticsEvents.lessonStarted,
-          source: 'lesson_detail',
-          sourceId: lesson.id,
-          scriptMode: scriptMode,
-          metadata: {
-            'categoryId': lesson.categoryId,
-            'estimatedMinutes': lesson.estimatedMinutes,
-            'alreadyCompleted': alreadyCompleted,
-          },
-        );
-  }
 
   Future<void> addLesson(LessonEntity lesson) async {
     final result = await _repository.createLesson(lesson);

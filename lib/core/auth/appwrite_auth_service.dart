@@ -150,20 +150,41 @@ class AppwriteAuthService with AdminFunctionsMixin {
 
   /// Runs a Worker sign-in call and makes its session this device's account.
   Future<WorkerSession> _signIn(
-    Future<Map<String, dynamic>> Function() call,
+    Future<Map<String, dynamic>> Function(String? guestToken) call,
   ) async {
     final prefs = await _getPrefs();
     final scope = await AccountScope.beginSignIn(prefs);
     return AccountScope.dispatch(() async {
       _requireCurrent(scope);
-      final response = await call();
-      _requireCurrent(scope);
       final previous = await _worker.cached();
+      final Map<String, dynamic> response;
+      try {
+        response = await call(
+          previous != null && previous.user.isGuest
+              ? previous.refreshToken
+              : null,
+        );
+      } catch (_) {
+        // A wrong code or a dropped connection leaves the old session in
+        // place, so give this device its previous owner back.
+        if (previous != null && scope.isCurrent) {
+          await scope.identify(previous.user.id);
+        }
+        rethrow;
+      }
+      _requireCurrent(scope);
       final session = await _worker.adopt(response);
       if (previous != null && previous.refreshToken != session.refreshToken) {
         // A guest session being replaced: end it on the Worker too.
         unawaited(
           _worker.api.logout(previous.refreshToken).catchError((Object _) {}),
+        );
+      }
+      if (previous != null && previous.user.isGuest && !session.user.isGuest) {
+        await AccountScope.carryGuestStats(
+          prefs,
+          guestId: previous.user.id,
+          accountId: session.user.id,
         );
       }
       final owner = await scope.identify(session.user.id);
@@ -204,7 +225,7 @@ class AppwriteAuthService with AdminFunctionsMixin {
   /// Guest session (progress syncs to a Worker account with no email).
   Future<WorkerSession> signInAnonymously() {
     AppLogger.debug('Auth: Creating guest session');
-    return _signIn(_worker.api.guest);
+    return _signIn((_) => _worker.api.guest());
   }
 
   // ─── Email code ───
@@ -225,7 +246,13 @@ class AppwriteAuthService with AdminFunctionsMixin {
     required String secret,
   }) {
     AppLogger.debug('Auth: Verifying email code');
-    return _signIn(() => _worker.api.verifyEmail(userId, secret.trim()));
+    return _signIn(
+      (guestToken) => _worker.api.verifyEmail(
+        userId,
+        secret.trim(),
+        guestToken: guestToken,
+      ),
+    );
   }
 
   // ─── Google ───
@@ -266,13 +293,17 @@ class AppwriteAuthService with AdminFunctionsMixin {
       rethrow;
     }
     final code = parseWorkerOAuthCallback(result);
-    await _signIn(() => _worker.api.exchange(code));
+    await _signIn(
+      (guestToken) => _worker.api.exchange(code, guestToken: guestToken),
+    );
   }
 
   /// Finishes a web Google sign-in from the `olitun_code` redirect param.
   Future<bool> exchangeLoginCode(String code) async {
     try {
-      await _signIn(() => _worker.api.exchange(code));
+      await _signIn(
+        (guestToken) => _worker.api.exchange(code, guestToken: guestToken),
+      );
       return true;
     } catch (e) {
       AppLogger.warning(

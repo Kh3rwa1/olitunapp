@@ -19,6 +19,7 @@ import '../../quiz/domain/listening_quiz_generator.dart';
 import '../../../shared/models/catalog/category_entity.dart';
 import '../../../shared/models/catalog/lesson_entity.dart';
 import '../../../shared/widgets/paywall/paywall_bottom_sheet.dart';
+import 'lesson_analytics.dart';
 import '../../categories/presentation/providers/category_notifier.dart';
 import '../domain/lesson_progression.dart';
 import 'providers/lesson_progression_provider.dart';
@@ -57,6 +58,7 @@ class _LessonBlockDetailScreenState
   String? _playingId;
   final Set<int> _dismissedQuizBlockIndices = {};
   bool _hasAutoPlayedInitial = false;
+  bool _startTracked = false;
 
   @override
   void initState() {
@@ -372,6 +374,10 @@ class _LessonBlockDetailScreenState
             updateLastOpenedLesson(ref, lesson.id);
           }
         });
+        if (!_startTracked) {
+          _startTracked = true;
+          trackLessonStarted(ref, lesson, completedLessonIds);
+        }
 
         final rawBlocks = lesson.blocks;
         final hasAuthoredQuiz = rawBlocks.any((b) => b.type == 'quiz');

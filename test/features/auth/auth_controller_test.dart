@@ -116,6 +116,46 @@ void main() {
       expect(captured['learning_goals'], ['alphabet', 'numbers']);
     });
 
+    test('never overwrites settings it could not read first', () async {
+      when(() => repo.isLoggedIn()).thenAnswer((_) async => const Right(true));
+      when(
+        () => repo.getUserPrefs(),
+      ).thenAnswer((_) async => const Left(ServerFailure(message: 'down')));
+
+      await controller().syncLearningGoals(['reading']);
+      await controller().syncOnboardingPreferences(
+        targetLanguage: 'sat',
+        teachingLanguage: 'bn',
+      );
+
+      verifyNever(() => repo.updateUserPrefs(any()));
+    });
+
+    test('setup keeps everything else saved on the account', () async {
+      when(() => repo.isLoggedIn()).thenAnswer((_) async => const Right(true));
+      when(() => repo.getUserPrefs()).thenAnswer(
+        (_) async => const Right(<String, dynamic>{
+          'learning_goals': ['reading'],
+          'stars': 42,
+        }),
+      );
+      when(
+        () => repo.updateUserPrefs(any()),
+      ).thenAnswer((_) async => const Right(null));
+
+      await controller().syncOnboardingPreferences(
+        targetLanguage: 'sat',
+        teachingLanguage: 'bn',
+      );
+
+      expect(verify(() => repo.updateUserPrefs(captureAny())).captured.single, {
+        'learning_goals': ['reading'],
+        'stars': 42,
+        'selected_target_language': 'sat',
+        'teaching_language': 'bn',
+      });
+    });
+
     test('tolerates repository errors so onboarding can complete', () async {
       when(
         () => repo.isLoggedIn(),

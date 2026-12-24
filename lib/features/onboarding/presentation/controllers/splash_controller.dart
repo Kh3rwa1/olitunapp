@@ -113,8 +113,9 @@ class SplashController {
           } catch (e) {
             AppLogger.debug('Refreshing auth state failed: $e', name: 'Splash');
           }
-          ref.read(onboardingProvider.notifier).completeOnboarding();
-          targetLocation = '/';
+          // Closing the app during setup must not skip it: the learner would
+          // silently get English lessons.
+          targetLocation = ref.read(onboardingProvider) ? '/onboarding' : '/';
         } else {
           AppLogger.debug('Splash: User unauthenticated, routing to /welcome');
           targetLocation = '/welcome';

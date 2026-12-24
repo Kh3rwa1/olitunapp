@@ -46,10 +46,11 @@ class AuthController {
       final loggedIn = await repo.isLoggedIn();
       if (!loggedIn.getOrElse((_) => false)) return;
 
-      final prefsResult = await repo.getUserPrefs();
-      final newPrefs = Map<String, dynamic>.from(
-        prefsResult.getOrElse((_) => <String, dynamic>{}),
-      )..['learning_goals'] = goals;
+      final saved = (await repo.getUserPrefs()).toNullable();
+      // The write replaces everything, so never write over an unread copy.
+      if (saved == null) return;
+      final newPrefs = Map<String, dynamic>.from(saved)
+        ..['learning_goals'] = goals;
       await repo.updateUserPrefs(newPrefs);
     } catch (e) {
       // Guest mode or network unavailable — goals stay in local settings,
@@ -61,26 +62,23 @@ class AuthController {
     }
   }
 
-  /// Persists full onboarding choices (target language, teaching language, goals)
-  /// into user prefs when signed in.
+  /// Persists the setup choices into user prefs when signed in. Anything else
+  /// already saved on the account is kept.
   Future<void> syncOnboardingPreferences({
     required String targetLanguage,
     required String teachingLanguage,
-    required List<String> goals,
   }) async {
     try {
       final repo = _ref.read(authRepositoryProvider);
       final loggedIn = await repo.isLoggedIn();
       if (!loggedIn.getOrElse((_) => false)) return;
 
-      final prefsResult = await repo.getUserPrefs();
-      final newPrefs =
-          Map<String, dynamic>.from(
-              prefsResult.getOrElse((_) => <String, dynamic>{}),
-            )
-            ..['selected_target_language'] = targetLanguage
-            ..['teaching_language'] = teachingLanguage
-            ..['learning_goals'] = goals;
+      final saved = (await repo.getUserPrefs()).toNullable();
+      // The write replaces everything, so never write over an unread copy.
+      if (saved == null) return;
+      final newPrefs = Map<String, dynamic>.from(saved)
+        ..['selected_target_language'] = targetLanguage
+        ..['teaching_language'] = teachingLanguage;
       await repo.updateUserPrefs(newPrefs);
     } catch (e) {
       AppLogger.warning(

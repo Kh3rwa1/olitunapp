@@ -240,11 +240,25 @@ class WorkerAuthApi {
     await _send('POST', '/email/start', body: {'email': email});
   }
 
-  Future<Map<String, dynamic>> verifyEmail(String email, String code) =>
-      _send('POST', '/email/verify', body: {'email': email, 'code': code});
+  /// [guestToken] is this device's guest refresh token, if it has one: the
+  /// Worker moves that guest's progress onto the account being signed in to.
+  Future<Map<String, dynamic>> verifyEmail(
+    String email,
+    String code, {
+    String? guestToken,
+  }) => _send(
+    'POST',
+    '/email/verify',
+    body: {'email': email, 'code': code, 'guestToken': ?guestToken},
+  );
 
-  Future<Map<String, dynamic>> exchange(String code) =>
-      _send('POST', '/exchange', body: {'code': code});
+  /// See [verifyEmail] for [guestToken].
+  Future<Map<String, dynamic>> exchange(String code, {String? guestToken}) =>
+      _send(
+        'POST',
+        '/exchange',
+        body: {'code': code, 'guestToken': ?guestToken},
+      );
 
   Future<Map<String, dynamic>> migrateAppwrite(String session) =>
       _send('POST', '/appwrite/migrate', body: {'session': session});

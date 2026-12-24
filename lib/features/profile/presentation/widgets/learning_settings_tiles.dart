@@ -7,6 +7,7 @@ import '../../../../core/analytics/analytics_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/providers/language_settings_providers.dart';
+import '../../../../shared/providers/local_settings_provider.dart';
 import 'settings_widgets.dart';
 
 /// "Teaching language" tile for Settings → Appearance. The teaching
@@ -194,6 +195,63 @@ class LessonAudioModeTile extends ConsumerWidget {
               ),
             const SizedBox(height: 24),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Daily goal" tile: minutes of practice per day.
+class DailyGoalTile extends ConsumerWidget {
+  const DailyGoalTile({super.key});
+
+  static const _options = [3, 5, 10, 15];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final current = ref.watch(dailyGoalMinutesProvider);
+
+    return SettingTile(
+      icon: Icons.timer_rounded,
+      title: l10n.dailyGoalLabel,
+      subtitle: l10n.minutesPerDay(current),
+      isDark: isDark,
+      onTap: () => showModalBottomSheet<void>(
+        useRootNavigator: true,
+        context: context,
+        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        builder: (sheetContext) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 20),
+              Text(
+                l10n.dailyGoalLabel,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? Colors.white : Colors.black,
+                ),
+              ),
+              const SizedBox(height: 12),
+              for (final minutes in _options)
+                _SelectionOption(
+                  label: l10n.minutesPerDay(minutes),
+                  selected: minutes == current,
+                  isDark: isDark,
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    updateDailyGoalMinutes(ref, minutes);
+                  },
+                ),
+              const SizedBox(height: 24),
+            ],
+          ),
         ),
       ),
     );

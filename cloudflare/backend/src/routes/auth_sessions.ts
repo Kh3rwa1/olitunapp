@@ -3,6 +3,7 @@ import type { App, Bindings } from '../env';
 import { newUserId, randomDigits, randomToken, sha256Hex, signState, verifyState } from '../lib/worker_tokens';
 import {
   AuthError,
+  claimGuestData,
   findOrCreateUserByEmail,
   getActiveUserByEmail,
   getUser,
@@ -86,6 +87,20 @@ function messageFor(code: string): string {
 
 async function readJson(c: any): Promise<any> {
   return c.req.json().catch(() => ({}));
+}
+
+/**
+ * Best effort: a failed merge must not cost the learner a sign-in whose
+ * one-time code is already spent. Deleted accounts are left to issueSession.
+ */
+async function carryGuestOver(db: D1Database, body: any, user: AuthUserRow): Promise<boolean> {
+  if (!body?.guestToken || user.status !== 'active') return false;
+  try {
+    return await claimGuestData(db, body.guestToken, user.id);
+  } catch (err) {
+    console.error('guest merge failed', err instanceof Error ? err.message : String(err));
+    return false;
+  }
 }
 
 async function limitByIp(c: any, scope: string): Promise<void> {
@@ -394,7 +409,8 @@ export function registerAuthSessionRoutes(app: App): void {
         source: 'email',
         lookupAppwriteId: (e) => lookupAppwriteUser(c.env, e),
       });
-      return c.json({ ok: true, ...(await issueSession(c.env.DB, secret, user)) });
+      const guestMerged = await carryGuestOver(c.env.DB, body, user);
+      return c.json({ ok: true, guestMerged, ...(await issueSession(c.env.DB, secret, user)) });
     } catch (err) {
       return fail(c, err);
     }
@@ -473,7 +489,8 @@ export function registerAuthSessionRoutes(app: App): void {
       if (!row || new Date(row.expires_at).getTime() <= Date.now()) throw new AuthError('INVALID_LOGIN_CODE', 401);
       const user = await getUser(c.env.DB, row.user_id);
       if (!user) throw new AuthError('INVALID_LOGIN_CODE', 401);
-      return c.json({ ok: true, ...(await issueSession(c.env.DB, secret, user)) });
+      const guestMerged = await carryGuestOver(c.env.DB, body, user);
+      return c.json({ ok: true, guestMerged, ...(await issueSession(c.env.DB, secret, user)) });
     } catch (err) {
       return fail(c, err);
     }

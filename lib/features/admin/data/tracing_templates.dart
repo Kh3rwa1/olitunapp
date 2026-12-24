@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:itun/shared/models/content_item.dart';
 import 'package:itun/features/lessons/data/ol_chiki_strokes.dart';
 
@@ -12,26 +14,38 @@ Map<String, TracingConfig> _buildTracingTemplates() {
     final glyph = entry.key;
     final segments = entry.value;
 
-    final strokes = <TracingStroke>[];
-    for (int i = 0; i < segments.length; i++) {
-      final seg = segments[i];
-      final path = <TracingPoint>[];
-
-      for (int p = 0; p < seg.points.length; p++) {
-        final pt = seg.points[p];
-        final isCp = seg.type == 'cubic' && (p == 1 || p == 2);
-        path.add(TracingPoint(x: pt.dx, y: pt.dy, isControlPoint: isCp));
+    // Segments that continue from the previous one are the same pen stroke.
+    // Curves become short lines, since a stroke may hold several curves.
+    final paths = <List<TracingPoint>>[];
+    Offset? pen;
+    for (final segment in segments) {
+      final pts = segment.points;
+      if (pen != pts.first) {
+        paths.add([TracingPoint(x: pts.first.dx, y: pts.first.dy)]);
       }
+      final steps = segment.type == 'cubic' ? 3 : 1;
+      for (var i = 1; i <= steps; i++) {
+        final t = i / steps, u = 1 - t;
+        final at = segment.type == 'cubic'
+            ? pts[0] * (u * u * u) +
+                  pts[1] * (3 * u * u * t) +
+                  pts[2] * (3 * u * t * t) +
+                  pts[3] * (t * t * t)
+            : pts.last;
+        paths.last.add(TracingPoint(x: at.dx, y: at.dy));
+      }
+      pen = pts.last;
+    }
 
-      strokes.add(
+    final strokes = [
+      for (var i = 0; i < paths.length; i++)
         TracingStroke(
           id: 'stroke_${glyph}_$i',
           order: i,
-          path: path,
+          path: paths[i],
           hintText: 'Stroke ${i + 1}',
         ),
-      );
-    }
+    ];
 
     map[glyph] = TracingConfig(glyph: glyph, strokes: strokes);
   }

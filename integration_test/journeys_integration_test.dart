@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:itun/core/api/edge_json_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:itun/core/storage/hive_service.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -11,6 +14,16 @@ import 'package:itun/features/home/presentation/home_screen.dart';
 import 'package:itun/features/lessons/presentation/lessons_screen.dart';
 import 'package:itun/features/legal/presentation/legal_document_screen.dart';
 import 'package:itun/l10n/generated/app_localizations.dart';
+
+/// These tests only check that screens render, so they stay offline and use the
+/// bundled content. A real request still connecting when a test ends makes
+/// dart:io throw "Connection attempt cancelled" and fail the finished test.
+List<Override> _overrides(SharedPreferences prefs) => [
+  sharedPreferencesProvider.overrideWithValue(prefs),
+  edgeHttpClientProvider.overrideWithValue(
+    MockClient((_) async => http.Response('offline', 503)),
+  ),
+];
 
 void main() {
   group('Screen rendering smoke suite (not backend E2E)', () {
@@ -50,7 +63,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+          overrides: _overrides(prefs),
           child: MaterialApp.router(
             routerConfig: router,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -84,7 +97,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            overrides: _overrides(prefs),
             child: MaterialApp.router(
               routerConfig: router,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -115,7 +128,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            overrides: _overrides(prefs),
             child: MaterialApp.router(
               routerConfig: router,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -146,7 +159,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            overrides: _overrides(prefs),
             child: MaterialApp.router(
               routerConfig: router,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -177,7 +190,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            overrides: _overrides(prefs),
             child: MaterialApp.router(
               routerConfig: router,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -209,7 +222,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            overrides: _overrides(prefs),
             child: MaterialApp.router(
               routerConfig: router,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -240,7 +253,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            overrides: _overrides(prefs),
             child: MaterialApp.router(
               routerConfig: router,
               localizationsDelegates: AppLocalizations.localizationsDelegates,

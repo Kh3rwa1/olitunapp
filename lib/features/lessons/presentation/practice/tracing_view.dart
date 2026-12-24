@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -207,18 +209,23 @@ class _TracingViewState extends State<TracingView>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final practiceChar = normalizePracticeCharacter(widget.letterChar);
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final boardSize = constraints.biggest.shortestSide.clamp(260.0, 560.0);
-        _lastBoardSize = boardSize;
-        final startPoint = _getStartPoint(boardSize);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+      child: Column(
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // The space left inside the padding, so the board stays square and
+                // the strokes line up with the letter.
+                final boardSize = math.min(
+                  constraints.biggest.shortestSide,
+                  560.0,
+                );
+                _lastBoardSize = boardSize;
+                final startPoint = _getStartPoint(boardSize);
 
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
+                return Center(
                   child: Stack(
                     children: [
                       Container(
@@ -294,34 +301,37 @@ class _TracingViewState extends State<TracingView>
                               Positioned(
                                 left: startPoint.dx - 16,
                                 top: startPoint.dy - 16,
-                                child: AnimatedBuilder(
-                                  animation: _pulseAnimation,
-                                  builder: (context, child) {
-                                    return Transform.scale(
-                                      scale: _pulseAnimation.value,
-                                      child: Container(
-                                        width: 32,
-                                        height: 32,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AppColors.primary.withValues(
-                                            alpha: 0.3,
+                                // Touches must reach the tracing area below.
+                                child: IgnorePointer(
+                                  child: AnimatedBuilder(
+                                    animation: _pulseAnimation,
+                                    builder: (context, child) {
+                                      return Transform.scale(
+                                        scale: _pulseAnimation.value,
+                                        child: Container(
+                                          width: 32,
+                                          height: 32,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: AppColors.primary.withValues(
+                                              alpha: 0.3,
+                                            ),
+                                            border: Border.all(
+                                              color: AppColors.primary,
+                                              width: 3,
+                                            ),
                                           ),
-                                          border: Border.all(
-                                            color: AppColors.primary,
-                                            width: 3,
+                                          child: const Center(
+                                            child: Icon(
+                                              Icons.touch_app_rounded,
+                                              color: AppColors.primary,
+                                              size: 16,
+                                            ),
                                           ),
                                         ),
-                                        child: const Center(
-                                          child: Icon(
-                                            Icons.touch_app_rounded,
-                                            color: AppColors.primary,
-                                            size: 16,
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  },
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
                           ],
@@ -338,78 +348,74 @@ class _TracingViewState extends State<TracingView>
                         ),
                     ],
                   ),
-                ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(
+              context,
+            )!.traceAccuracy(_feedbackText(), (_progress * 100).round()),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: _showCelebration
+                  ? AppColors.primary
+                  : (isDark ? Colors.white70 : Colors.black54),
+            ),
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(100),
+            child: LinearProgressIndicator(
+              minHeight: 9,
+              value: _progress,
+              backgroundColor: isDark
+                  ? Colors.white.withValues(alpha: 0.08)
+                  : Colors.black12,
+              valueColor: AlwaysStoppedAnimation<Color>(
+                _showCelebration ? AppColors.quizCorrect : AppColors.primary,
               ),
-              const SizedBox(height: 8),
-              Text(
-                AppLocalizations.of(
-                  context,
-                )!.traceAccuracy(_feedbackText(), (_progress * 100).round()),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: _showCelebration
-                      ? AppColors.primary
-                      : (isDark ? Colors.white70 : Colors.black54),
-                ),
-              ),
-              const SizedBox(height: 10),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: LinearProgressIndicator(
-                  minHeight: 9,
-                  value: _progress,
-                  backgroundColor: isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : Colors.black12,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    _showCelebration
-                        ? AppColors.quizCorrect
-                        : AppColors.primary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Undo button
-                  if (_points.isNotEmpty && !_showCelebration)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: FilledButton.icon(
-                        onPressed: _undoLastStroke,
-                        icon: const Icon(Icons.undo_rounded, size: 18),
-                        label: Text(AppLocalizations.of(context)!.undo),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: isDark
-                              ? AppColors.darkSurfaceElevated
-                              : Colors.grey.shade200,
-                          foregroundColor: isDark
-                              ? Colors.white70
-                              : Colors.black87,
-                        ),
-                      ),
-                    ),
-                  // Clear button
-                  FilledButton.icon(
-                    onPressed: _clearCanvas,
-                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                    label: Text(_showCelebration ? 'Try Again' : 'Clear'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Undo button
+              if (_points.isNotEmpty && !_showCelebration)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: FilledButton.icon(
+                    onPressed: _undoLastStroke,
+                    icon: const Icon(Icons.undo_rounded, size: 18),
+                    label: Text(AppLocalizations.of(context)!.undo),
                     style: FilledButton.styleFrom(
                       backgroundColor: isDark
                           ? AppColors.darkSurfaceElevated
-                          : Colors.grey.shade100,
+                          : Colors.grey.shade200,
                       foregroundColor: isDark ? Colors.white70 : Colors.black87,
                     ),
                   ),
-                ],
+                ),
+              // Clear button
+              FilledButton.icon(
+                onPressed: _clearCanvas,
+                icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                label: Text(_showCelebration ? 'Try Again' : 'Clear'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: isDark
+                      ? AppColors.darkSurfaceElevated
+                      : Colors.grey.shade100,
+                  foregroundColor: isDark ? Colors.white70 : Colors.black87,
+                ),
               ),
             ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

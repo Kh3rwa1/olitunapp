@@ -129,7 +129,6 @@ void main() {
   late _FakeStore store;
   late http.Client okClient;
   late List<(String, Map<String, dynamic>)> analyticsEvents;
-  late ProviderContainer container;
 
   setUp(() async {
     store = _FakeStore();
@@ -138,10 +137,6 @@ void main() {
           http.Response.bytes(Uint8List.fromList(List.filled(32, 7)), 200),
     );
     analyticsEvents = [];
-  });
-
-  tearDown(() async {
-    container.dispose();
   });
 
   Future<ProviderContainer> makeContainer({
@@ -166,13 +161,14 @@ void main() {
       store: store,
       httpClient: client ?? okClient,
     );
-    container = ProviderContainer(
+    final container = ProviderContainer(
       overrides: [
         featureFlagsProvider.overrideWithValue(flags),
         audioDownloadManagerProvider.overrideWithValue(manager),
         learningAnalyticsServiceProvider.overrideWithValue(analytics),
       ],
     );
+    addTearDown(container.dispose);
     return container;
   }
 

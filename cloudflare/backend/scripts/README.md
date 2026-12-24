@@ -88,3 +88,23 @@ Then, when ready:
 
 `GET /api/v1/auth/config` reports which methods are live; the app hides the
 others.
+
+## compress_audio_in_r2.mjs
+
+Converts the public WAV lesson audio in R2 to MP3 under the same keys, so no
+URL, D1 row or installed app changes. Measured December 2026: 1,567 clips,
+122 MB to 16 MB. Originals are kept at `audio_wav_originals/<fileId>`. Needs
+ffmpeg, ffprobe and an R2 token with Object Read & Write (`R2_ACCOUNT_ID`,
+`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`).
+
+```sh
+cd cloudflare/backend
+node scripts/compress_audio_in_r2.mjs --dry-run
+node scripts/compress_audio_in_r2.mjs --limit 5   # listen to these in the app
+node scripts/compress_audio_in_r2.mjs
+node scripts/compress_audio_in_r2.mjs --restore   # undo
+```
+
+Devices that already cached a WAV keep it; new downloads get the MP3.
+
+Tests: `node --test scripts/compress_audio_in_r2.test.mjs`.

@@ -6,6 +6,7 @@ import '../../../../core/motion/motion.dart';
 import '../../../onboarding/providers/onboarding_provider.dart';
 import '../controllers/auth_controller.dart';
 import '../../../../core/auth/auth_providers.dart';
+import '../widgets/google_sign_in_button.dart';
 import 'widgets/email_request_form.dart';
 import 'widgets/otp_verify_form.dart';
 import 'package:itun/core/logging/app_logger.dart';
@@ -171,6 +172,9 @@ class _EmailAuthScreenState extends ConsumerState<EmailAuthScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final offerGoogle =
+        ref.watch(isGuestUserProvider) &&
+        (ref.watch(signInOptionsProvider).asData?.value.google ?? false);
 
     return Scaffold(
       backgroundColor: isDark ? const Color(0xFF0A0E14) : Colors.white,
@@ -191,6 +195,9 @@ class _EmailAuthScreenState extends ConsumerState<EmailAuthScreen> {
                 _successMessage = null;
                 _otpController.clear();
               });
+            } else if (context.canPop()) {
+              // A guest who came here from inside the app.
+              context.pop();
             } else {
               context.go('/welcome');
             }
@@ -213,14 +220,24 @@ class _EmailAuthScreenState extends ConsumerState<EmailAuthScreen> {
                   onVerifyCode: _handleVerifyCode,
                   onResendCode: _handleSendCode,
                 )
-              : EmailRequestForm(
-                  emailController: _emailController,
-                  emailFocus: _emailFocus,
-                  emailFieldKey: _emailFieldKey,
-                  isLoading: _isLoading,
-                  errorMessage: _errorMessage,
-                  successMessage: _successMessage,
-                  onSendCode: _handleSendCode,
+              : Column(
+                  children: [
+                    EmailRequestForm(
+                      emailController: _emailController,
+                      emailFocus: _emailFocus,
+                      emailFieldKey: _emailFieldKey,
+                      isLoading: _isLoading,
+                      errorMessage: _errorMessage,
+                      successMessage: _successMessage,
+                      onSendCode: _handleSendCode,
+                    ),
+                    // Guests skip the welcome screen, so offer Google here.
+                    if (offerGoogle) ...[
+                      const SizedBox(height: 20),
+                      GoogleSignInButton(isDark: isDark),
+                      const SizedBox(height: 24),
+                    ],
+                  ],
                 ),
         ),
       ),

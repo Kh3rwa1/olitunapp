@@ -29,6 +29,13 @@ final currentUserProvider = FutureProvider<UserEntity?>((ref) async {
   return result.getOrElse((_) => null);
 });
 
+/// Whether the learner is on a guest session. A guest counts as signed in
+/// ([isAuthenticatedProvider] is true) but has no email on the account.
+final isGuestUserProvider = Provider<bool>((ref) {
+  final user = ref.watch(currentUserProvider).valueOrNull;
+  return user != null && user.email.trim().isEmpty;
+});
+
 /// Sign-in methods the Worker can serve right now (all shown while unknown).
 final signInOptionsProvider = FutureProvider<WorkerAuthConfig>((ref) {
   return ref.watch(appwriteAuthServiceProvider).signInOptions();

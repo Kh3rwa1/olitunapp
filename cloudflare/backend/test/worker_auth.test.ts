@@ -85,6 +85,82 @@ describe('guest sessions', () => {
   });
 });
 
+describe('guest progress carries over at sign-in', () => {
+  const guest = async () => (await callJson('/api/v1/auth/guest', { method: 'POST' })).body;
+  const savePrefs = (token: string, prefs: unknown) =>
+    callJson('/api/v1/auth/prefs', { method: 'PUT', as: bearer(token), json: { prefs } });
+  const prefsOf = async (token: string) => (await callJson('/api/v1/auth/prefs', { as: bearer(token) })).body.prefs;
+
+  async function verifyWith(address: string, guestToken: unknown) {
+    const mail = fakeEmail();
+    await env.DB.prepare('DELETE FROM auth_email_codes WHERE email = ?').bind(address).run();
+    // Its own IP, so these sign-ins do not use up the shared rate limit.
+    const headers = { 'cf-connecting-ip': uid('ip') };
+    await callJson('/api/v1/auth/email/start', { method: 'POST', headers, json: { email: address }, env: { EMAIL: mail.binding as any } });
+    const res = await callJson('/api/v1/auth/email/verify', {
+      method: 'POST',
+      headers,
+      json: { email: address, code: mail.lastCode(), guestToken },
+    });
+    expect(res.status).toBe(200);
+    return res.body;
+  }
+
+  it('moves progress to a new account and retires the guest', async () => {
+    const g = await guest();
+    await savePrefs(g.accessToken, { stars: 42 });
+    const account = await verifyWith(email(), g.refreshToken);
+    expect(account.guestMerged).toBe(true);
+    expect(account.user).toMatchObject({ isGuest: false });
+    expect(await prefsOf(account.accessToken)).toEqual({ stars: 42 });
+    expect((await callJson('/api/v1/auth/refresh', { method: 'POST', json: { refreshToken: g.refreshToken } })).status).toBe(401);
+  });
+
+  it('never overwrites progress an existing account already has', async () => {
+    const address = email();
+    const first = await verifyWith(address, undefined);
+    await savePrefs(first.accessToken, { stars: 500 });
+    const g = await guest();
+    await savePrefs(g.accessToken, { stars: 1 });
+    const again = await verifyWith(address, g.refreshToken);
+    expect(await prefsOf(again.accessToken)).toEqual({ stars: 500 });
+  });
+
+  it('refuses a forged token, a revoked one, and a real account', async () => {
+    const g = await guest();
+    await savePrefs(g.accessToken, { stars: 7 });
+    const [sid] = g.refreshToken.split('.');
+    for (const bad of [`${sid}.forged`, 'nope', { a: 1 }, 'x'.repeat(600)]) {
+      expect((await verifyWith(email(), bad)).guestMerged).toBe(false);
+    }
+    expect(await prefsOf(g.accessToken)).toEqual({ stars: 7 });
+
+    await callJson('/api/v1/auth/logout', { method: 'POST', json: { refreshToken: g.refreshToken } });
+    expect((await verifyWith(email(), g.refreshToken)).guestMerged).toBe(false);
+
+    const victim = await verifyWith(email(), undefined);
+    await savePrefs(victim.accessToken, { stars: 99 });
+    expect((await verifyWith(email(), victim.refreshToken)).guestMerged).toBe(false);
+    expect(await prefsOf(victim.accessToken)).toEqual({ stars: 99 });
+  });
+
+  it('works through the Google login-code exchange too', async () => {
+    const g = await guest();
+    await savePrefs(g.accessToken, { stars: 3 });
+    const account = await verifyWith(email(), undefined);
+    const code = uid('logincode');
+    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)));
+    const hash = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+    await env.DB.prepare('INSERT INTO auth_login_codes (code_hash, user_id, expires_at) VALUES (?, ?, ?)')
+      .bind(hash, account.user.id, new Date(Date.now() + 60_000).toISOString())
+      .run();
+    const res = await callJson('/api/v1/auth/exchange', { method: 'POST', json: { code, guestToken: g.refreshToken } });
+    expect(res.status).toBe(200);
+    expect(res.body.guestMerged).toBe(true);
+    expect(await prefsOf(res.body.accessToken)).toEqual({ stars: 3 });
+  });
+});
+
 describe('refresh and logout', () => {
   it('refreshes without rotating, and logout ends the session', async () => {
     const { body } = await callJson('/api/v1/auth/guest', { method: 'POST' });

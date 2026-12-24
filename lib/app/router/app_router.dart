@@ -146,6 +146,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: state.uri.path,
         isAuth: ref.read(isAuthenticatedProvider).asData?.value,
         showOnboarding: ref.read(onboardingProvider),
+        isGuest: ref.read(isGuestUserProvider),
         isWeb: kIsWeb,
       );
     },

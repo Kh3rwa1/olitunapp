@@ -65,6 +65,7 @@ String? authAndOnboardingRedirectFor({
   required String path,
   required bool? isAuth,
   required bool showOnboarding,
+  bool isGuest = false,
   bool isWeb = true,
 }) {
   // On non-web (mobile) devices, the admin portal is completely disabled.
@@ -80,8 +81,10 @@ String? authAndOnboardingRedirectFor({
       path == '/terms' ||
       (isWeb && path.startsWith('/admin'));
 
-  // Authenticated users should not stay on login or welcome screens
-  if (isAuth == true && (path == '/welcome' || path == '/login')) {
+  // Signed-in users should not stay on login or welcome screens. Guests may
+  // open /login: that is how they save their progress to a real account.
+  if (isAuth == true &&
+      (path == '/welcome' || (path == '/login' && !isGuest))) {
     return showOnboarding ? '/onboarding' : '/';
   }
 

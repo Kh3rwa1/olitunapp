@@ -68,6 +68,12 @@ class LearningAnalyticsEvents {
   static const audioModeSelected = 'audio_mode_selected';
   static const onboardingCompleted = 'onboarding_completed';
 
+  // First-run funnel: welcome -> start -> language -> first lesson
+  static const welcomeViewed = 'welcome_viewed';
+  static const guestStartTapped = 'guest_start_tapped';
+  static const guestStartFailed = 'guest_start_failed';
+  static const onboardingViewed = 'onboarding_viewed';
+
   // Audio playback funnel (spec §16 — multilingual audio phases)
   static const targetAudioPlayed = 'target_audio_played';
   static const targetSlowAudioPlayed = 'target_slow_audio_played';

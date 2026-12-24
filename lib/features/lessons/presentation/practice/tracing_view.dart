@@ -183,7 +183,7 @@ class _TracingViewState extends State<TracingView>
     if (_score.precision < 0.58) {
       return 'Stay closer to the guide line';
     }
-    if (_score.coverage < 0.72) {
+    if (_score.coverage < TraceScore.autoAdvanceCoverage) {
       return 'Good start. Keep tracing to finish the shape';
     }
     return 'Nice control. Complete the last bit cleanly';

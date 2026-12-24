@@ -246,4 +246,24 @@ void main() {
       );
     });
   });
+
+  group('guests and the sign-in screen', () {
+    String? go(String path, {required bool isGuest}) =>
+        authAndOnboardingRedirectFor(
+          path: path,
+          isAuth: true,
+          showOnboarding: false,
+          isGuest: isGuest,
+          isWeb: false,
+        );
+
+    test('a guest can open /login to save their progress', () {
+      expect(go('/login', isGuest: true), isNull);
+    });
+
+    test('a real account is still sent home', () {
+      expect(go('/login', isGuest: false), '/');
+      expect(go('/welcome', isGuest: true), '/');
+    });
+  });
 }

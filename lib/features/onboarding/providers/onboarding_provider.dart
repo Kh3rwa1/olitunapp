@@ -17,3 +17,6 @@ class OnboardingNotifier extends Notifier<bool> {
     await ref.read(sharedPreferencesProvider).setBool('show_onboarding', false);
   }
 }
+
+/// Set when setup finishes, so Home opens the first lesson once it is loaded.
+final openFirstLessonProvider = StateProvider<bool>((ref) => false);

@@ -201,6 +201,10 @@ List<Offset> samplePath(Path path, {int samplesPerMetric = 48}) {
 class TraceScore {
   static const double autoAdvanceThreshold = 0.70;
 
+  /// Most of the letter must be drawn. [overall] alone reaches 0.70 with only
+  /// half of it traced, because neat ink and a good start also score.
+  static const double autoAdvanceCoverage = 0.82;
+
   final double overall;
   final double coverage;
   final double precision;
@@ -230,7 +234,8 @@ class TraceScore {
         startAccuracy >= 0.45;
   }
 
-  bool get shouldAutoAdvance => overall >= autoAdvanceThreshold;
+  bool get shouldAutoAdvance =>
+      overall >= autoAdvanceThreshold && coverage >= autoAdvanceCoverage;
 }
 
 double computeTraceProgress({

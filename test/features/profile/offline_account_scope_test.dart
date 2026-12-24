@@ -281,4 +281,67 @@ void main() {
       expect(prefs.getString('user_stats_a'), isNull);
     },
   );
+
+  group('a guest signing in to an existing account', () {
+    Map<String, dynamic> cloud(int epoch) => {
+      'other': 'kept',
+      'user_progress_data': _encode(
+        _stats.copyWith(completedLessons: {'account-lesson'}, syncEpoch: epoch),
+      ),
+    };
+
+    Future<void> signInAsGuestThenAccount() async {
+      await _login(prefs, 'g1');
+      await prefs.setString(
+        AccountScope.capture(prefs).statsKey,
+        _encode(_stats),
+      );
+      await AccountScope.carryGuestStats(
+        prefs,
+        guestId: 'g1',
+        accountId: 'real',
+      );
+      await _login(prefs, 'real');
+    }
+
+    // Epoch 3: the account was reset before, which must not discard the guest.
+    for (final epoch in [0, 3]) {
+      test('keeps the progress of both (account epoch $epoch)', () async {
+        await signInAsGuestThenAccount();
+        when(auth.getUserPrefs).thenAnswer((_) async => Right(cloud(epoch)));
+
+        final stats = (await repo.getUserStats()).toNullable()!;
+        expect(stats.completedLessons, {'lesson-a', 'account-lesson'});
+        expect(stats.syncEpoch, epoch);
+
+        final sent =
+            verify(() => auth.updateUserPrefs(captureAny())).captured.single
+                as Map<String, dynamic>;
+        expect(sent['other'], 'kept');
+        expect(sent['user_progress_data'], contains('lesson-a'));
+
+        // Handed over once.
+        expect(
+          prefs.getString(AccountScope.capture(prefs).carriedGuestStatsKey),
+          isNull,
+        );
+      });
+    }
+
+    test('waits for a connection instead of dropping it', () async {
+      await signInAsGuestThenAccount();
+      await repo.getUserStats(); // offline
+      when(auth.getUserPrefs).thenAnswer((_) async => Right(cloud(0)));
+      final stats = (await repo.getUserStats()).toNullable()!;
+      expect(stats.completedLessons, {'lesson-a', 'account-lesson'});
+    });
+
+    test('does not leak into any other account', () async {
+      await signInAsGuestThenAccount();
+      await _login(prefs, 'someone-else');
+      when(auth.getUserPrefs).thenAnswer((_) async => Right(cloud(0)));
+      final stats = (await repo.getUserStats()).toNullable()!;
+      expect(stats.completedLessons, {'account-lesson'});
+    });
+  });
 }

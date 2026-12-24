@@ -242,6 +242,30 @@ export async function refreshSession(db: D1Database, secret: string, refreshToke
   return { ...(await mintAccessToken(secret, user.id, session.id)), refreshToken, user: toPublicUser(user) };
 }
 
+/**
+ * Moves a guest's progress onto the account they just signed in to.
+ * [guestToken] is the guest session's own refresh token, so only the device
+ * that holds the guest session can claim its data. Real accounts are never
+ * merged this way. Where both have a row, the account's own row wins.
+ */
+export async function claimGuestData(db: D1Database, guestToken: unknown, toUserId: string): Promise<boolean> {
+  if (typeof guestToken !== 'string' || !guestToken || guestToken.length > 512) return false;
+  const [sessionId] = guestToken.split('.');
+  const session = await db.prepare('SELECT * FROM auth_sessions WHERE id = ?').bind(sessionId).first<SessionRow>();
+  if (!session || session.revoked_at || session.refresh_hash !== (await sha256Hex(guestToken))) return false;
+  if (new Date(session.expires_at).getTime() <= Date.now()) return false;
+  const guest = await getUser(db, session.user_id);
+  if (!guest || guest.status !== 'active' || guest.is_guest !== 1 || guest.id === toUserId) return false;
+
+  await mergeUserData(db, guest.id, toUserId);
+  const now = nowIso();
+  await db.batch([
+    db.prepare("UPDATE auth_users SET status = 'merged', updated_at = ? WHERE id = ?").bind(now, guest.id),
+    db.prepare('UPDATE auth_sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL').bind(now, guest.id),
+  ]);
+  return true;
+}
+
 export async function revokeSession(db: D1Database, sessionId: string): Promise<void> {
   await db
     .prepare('UPDATE auth_sessions SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL')

@@ -10,7 +10,6 @@ import 'package:itun/core/languages/providers/target_language_provider.dart';
 import 'package:itun/core/storage/hive_service.dart';
 import 'package:itun/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:itun/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:itun/features/onboarding/providers/onboarding_draft.dart';
 import 'package:itun/shared/providers/providers.dart';
 import 'package:itun/l10n/generated/app_localizations.dart';
 
@@ -22,7 +21,6 @@ class _DelayedAuthController extends Fake implements AuthController {
   Future<void> syncOnboardingPreferences({
     required String targetLanguage,
     required String teachingLanguage,
-    required List<String> goals,
   }) {
     calls++;
     return completion.future;
@@ -52,7 +50,6 @@ void main() {
   }) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    await const OnboardingDraft(teachingLanguage: 'en').save(prefs);
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -92,6 +89,8 @@ void main() {
       ),
     );
     await flush(tester);
+    await tester.tap(find.text('English'));
+    await tester.pump();
     return prefs;
   }
 
@@ -103,7 +102,7 @@ void main() {
     addTearDown(visible.dispose);
     final prefs = await pumpFlow(tester, auth, visible);
 
-    await tester.tap(find.text('Skip'));
+    await tester.tap(find.text('Start Learning'));
     await flush(tester);
     expect(auth.calls, 1);
     visible.value = false;
@@ -114,7 +113,6 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Left onboarding'), findsOneWidget);
     expect(prefs.getBool('show_onboarding'), isNull);
-    expect(OnboardingDraft.load(prefs), isNotNull);
   });
 
   testWidgets('leaving during language persistence stops later widget work', (
@@ -131,7 +129,7 @@ void main() {
       targetLanguage: targetLanguage,
     );
 
-    await tester.tap(find.text('Skip'));
+    await tester.tap(find.text('Start Learning'));
     await tester.pump();
     visible.value = false;
     await tester.pump();
@@ -143,26 +141,39 @@ void main() {
     expect(prefs.getBool('show_onboarding'), isNull);
   });
 
-  testWidgets('repeated completion taps perform one sync and clear the draft', (
-    tester,
-  ) async {
+  testWidgets('repeated completion taps perform one sync', (tester) async {
     final auth = _DelayedAuthController();
     final visible = ValueNotifier(true);
     addTearDown(visible.dispose);
     final prefs = await pumpFlow(tester, auth, visible);
 
-    await tester.tap(find.text('Skip'));
-    await tester.tap(find.text('Skip'));
+    await tester.tap(find.text('Start Learning'));
+    await tester.tap(find.text('Start Learning'), warnIfMissed: false);
     await flush(tester);
     expect(auth.calls, 1);
-    expect(find.text('Saving…'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
     auth.completion.complete();
     await flush(tester);
 
     expect(tester.takeException(), isNull);
     expect(auth.calls, 1);
     expect(prefs.getBool('show_onboarding'), isFalse);
-    expect(OnboardingDraft.load(prefs), isNull);
+    expect(find.text('Home'), findsOneWidget);
+  });
+
+  testWidgets('a hanging connection cannot trap the learner in setup', (
+    tester,
+  ) async {
+    final auth = _DelayedAuthController(); // never completes
+    final visible = ValueNotifier(true);
+    addTearDown(visible.dispose);
+    final prefs = await pumpFlow(tester, auth, visible);
+
+    await tester.tap(find.text('Start Learning'));
+    await tester.pump(const Duration(seconds: 5));
+    await flush(tester);
+
+    expect(prefs.getBool('show_onboarding'), isFalse);
     expect(find.text('Home'), findsOneWidget);
   });
 }

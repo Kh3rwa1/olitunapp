@@ -5,7 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/minimum_tap_target.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
-// STEP: TEACHING / MOTHER TONGUE LANGUAGE (MANDATORY)
+/// Teaching / mother tongue language, the one required choice.
 class OnboardingTeachingLanguageStep extends StatelessWidget {
   const OnboardingTeachingLanguageStep({
     super.key,
@@ -33,39 +33,6 @@ class OnboardingTeachingLanguageStep extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  AppLocalizations.of(context)!.requiredLabel,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                AppLocalizations.of(context)!.stepOneOfFive,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white54 : AppColors.textTertiaryLight,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
           Text(
             AppLocalizations.of(context)!.onboardingStepLanguageTitle,
             style: TextStyle(

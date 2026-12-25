@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 
 /**
@@ -96,4 +100,51 @@ Signer #1 certificate SHA-256 digest: AABBCCDDEEFF00112233445566778899AABBCCDDEE
 Signer #2 certificate SHA-256 digest: 11223344556677889900AABBCCDDEEFF11223344556677889900AABBCCDDEEFF
 `;
   assert.throws(() => parseApkSignerCertOutput(multipleSigners), /Expected exactly 1 signer certificate, found 2/);
+});
+
+// ==========================================
+// THE REAL SCRIPT, ON REAL APP BUNDLES
+// ==========================================
+
+test('App bundles: only the one signed with the expected key passes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'aab-'));
+  const run = (command, ...args) =>
+    execFileSync(command, args, { cwd: dir, encoding: 'utf8', stdio: 'pipe' });
+  const makeKey = (alias) =>
+    run('keytool', '-genkeypair', '-alias', alias, '-keyalg', 'RSA', '-dname', `CN=${alias}`,
+      '-validity', '365', '-keystore', 'keys.p12', '-storetype', 'PKCS12', '-storepass', 'throwaway');
+  const sign = (file, alias) =>
+    run('jarsigner', '-keystore', 'keys.p12', '-storepass', 'throwaway', file, alias);
+  const fingerprint = (alias) =>
+    run('keytool', '-J-Duser.language=en', '-list', '-v', '-alias', alias,
+      '-keystore', 'keys.p12', '-storepass', 'throwaway').match(/SHA256: ([0-9A-F:]+)/)[1];
+  const verify = (file, expected) =>
+    spawnSync('bash', ['scripts/verify_android_signing_certificate.sh', join(dir, file), expected], {
+      encoding: 'utf8',
+    });
+
+  try {
+    makeKey('upload');
+    makeKey('other');
+    writeFileSync(join(dir, 'app.txt'), 'app');
+    writeFileSync(join(dir, 'extra.txt'), 'added after signing');
+    for (const file of ['good.aab', 'wrong.aab', 'unsigned.aab', 'tampered.aab']) {
+      run('jar', 'cf', file, 'app.txt');
+    }
+    sign('good.aab', 'upload');
+    sign('wrong.aab', 'other');
+    sign('tampered.aab', 'upload');
+    run('jar', 'uf', 'tampered.aab', 'extra.txt');
+
+    const expected = fingerprint('upload');
+    const good = verify('good.aab', expected);
+    assert.equal(good.status, 0, good.stdout + good.stderr);
+    assert.match(verify('wrong.aab', expected).stdout, /certificate mismatch/);
+    for (const file of ['wrong.aab', 'unsigned.aab', 'tampered.aab']) {
+      assert.equal(verify(file, expected).status, 1, file);
+    }
+    assert.equal(verify('good.aab', '').status, 1, 'no expected certificate');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

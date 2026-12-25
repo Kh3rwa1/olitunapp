@@ -1,15 +1,22 @@
-name: Build Release APK
+name: Build Android Release
 
+# release-please.yml calls this for every release. It cannot rely on the tag:
+# tags pushed with GITHUB_TOKEN never start another workflow.
 on:
+  workflow_call:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    name: Build & Release APK
+    name: Build signed bundle and APK
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -32,61 +39,76 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Decode Keystore
+      - name: Require signing secrets
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_EXPECTED_CERT_SHA256: ${{ secrets.ANDROID_EXPECTED_CERT_SHA256 }}
         run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
-          fi
+          missing=0
+          for variable in ANDROID_KEYSTORE_BASE64 ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD ANDROID_STORE_PASSWORD ANDROID_EXPECTED_CERT_SHA256; do
+            if [ -z "${!variable:-}" ]; then
+              echo "::error::Repository secret $variable is missing"
+              missing=1
+            fi
+          done
+          exit "$missing"
 
-      - name: Create key.properties
+      - name: Install Android NDK (with retries)
+        run: bash scripts/ci/install_android_ndk.sh
+
+      - name: Configure signing
         env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
         run: |
-          if [ -n "$ANDROID_KEY_ALIAS" ]; then
-            cat <<EOF > android/key.properties
-            storePassword=$ANDROID_STORE_PASSWORD
-            keyPassword=$ANDROID_KEY_PASSWORD
-            keyAlias=$ANDROID_KEY_ALIAS
-            storeFile=upload-keystore.jks
-            EOF
-          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$ANDROID_STORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
 
-      - name: Install Android NDK (with retries)
-        run: bash scripts/ci/install_android_ndk.sh
-      - name: Build APK (Release)
+      # Both come from the same script and settings, so the APK tested on a
+      # phone is the app that goes to Google Play.
+      - name: Build Play bundle and test APK
         env:
-          APPWRITE_ENDPOINT: ${{ secrets.APPWRITE_ENDPOINT }}
-          APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID }}
+          APPWRITE_ENDPOINT: ${{ secrets.APPWRITE_ENDPOINT || vars.APPWRITE_ENDPOINT }}
+          APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID || vars.APPWRITE_PROJECT_ID }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-          SENTRY_ENV: production
-          ANDROID_EXPECTED_CERT_SHA256: ${{ secrets.ANDROID_EXPECTED_CERT_SHA256 }}
         run: |
-          for variable in APPWRITE_ENDPOINT APPWRITE_PROJECT_ID ANDROID_EXPECTED_CERT_SHA256; do
-            if [ -z "${!variable:-}" ]; then
-              echo "::error::$variable is required for a production release APK"
-              exit 1
-            fi
-          done
-          flutter build apk --release \
-            --dart-define=APP_ENV=production \
-            --dart-define=APPWRITE_ENDPOINT="$APPWRITE_ENDPOINT" \
-            --dart-define=APPWRITE_PROJECT_ID="$APPWRITE_PROJECT_ID" \
-            --dart-define=CLOUDFLARE_API_URL=https://olitun.in \
-            --dart-define=SENTRY_DSN="${SENTRY_DSN:-}" \
-            --dart-define=SENTRY_ENV="${SENTRY_ENV:-production}"
-          bash scripts/verify_android_signing_certificate.sh build/app/outputs/flutter-apk/app-release.apk "$ANDROID_EXPECTED_CERT_SHA256"
-          (cd build/app/outputs/flutter-apk && sha256sum app-release.apk > app-release.apk.sha256)
+          bash scripts/build_playstore_bundle.sh appbundle
+          bash scripts/build_playstore_bundle.sh apk
 
       - name: Cleanup Signing Material
         if: always()
         run: rm -f android/app/upload-keystore.jks android/key.properties
 
-      - name: Upload APK artifact
+      - name: Verify signing certificate
+        env:
+          ANDROID_EXPECTED_CERT_SHA256: ${{ secrets.ANDROID_EXPECTED_CERT_SHA256 }}
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/bundle/release/app-release.aab build/app/outputs/flutter-apk/app-release.apk dist/
+          bash scripts/verify_android_signing_certificate.sh dist/app-release.aab
+          bash scripts/verify_android_signing_certificate.sh dist/app-release.apk
+          (cd dist && sha256sum app-release.aab app-release.apk > SHA256SUMS)
+
+      - name: Upload bundle and APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4.4.3
         with:
-          name: app-release
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: android-release
+          path: dist/
+          if-no-files-found: error
+
+      - name: Summary
+        run: |
+          {
+            echo "## Android $(sed -n 's/^version: //p' pubspec.yaml)"
+            echo "Download **android-release** below. Install \`app-release.apk\` on a phone to test, then upload \`app-release.aab\` to Play Console."
+          } >> "$GITHUB_STEP_SUMMARY"

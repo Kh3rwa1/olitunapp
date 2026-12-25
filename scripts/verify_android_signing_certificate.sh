@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APK_PATH="${1:-}"
+ARTIFACT="${1:-}"
 EXPECTED_CERT="${2:-${ANDROID_EXPECTED_CERT_SHA256:-}}"
 
-if [ -z "$APK_PATH" ]; then
-  echo "❌ ERROR: Path to APK file is required as first argument."
+if [ -z "$ARTIFACT" ]; then
+  echo "❌ ERROR: Path to an APK or AAB is required as first argument."
   exit 1
 fi
 
-if [ ! -f "$APK_PATH" ]; then
-  echo "❌ ERROR: APK file not found at '$APK_PATH'."
+if [ ! -f "$ARTIFACT" ]; then
+  echo "❌ ERROR: File not found at '$ARTIFACT'."
   exit 1
 fi
 
@@ -27,28 +27,55 @@ if [[ ! "$NORMALIZED_EXPECTED" =~ ^[0-9A-F]{64}$ ]]; then
   exit 1
 fi
 
-echo "🔍 Verifying APK signature and certificate for '$APK_PATH'..."
+echo "🔍 Verifying signature and certificate for '$ARTIFACT'..."
 
-# Verify signature validity
-if ! apksigner verify --verbose "$APK_PATH" > /tmp/apksigner_verify.log 2>&1; then
-  echo "❌ ERROR: APK signature verification failed!"
-  cat /tmp/apksigner_verify.log
-  exit 1
+LOG_DIR="$(mktemp -d)"
+trap 'rm -rf "$LOG_DIR"' EXIT
+CERTS_LOG="$LOG_DIR/certs.log"
+
+if [[ "$ARTIFACT" == *.aab ]]; then
+  # App bundles are signed as plain JARs; apksigner does not read them.
+  # jarsigner exits 0 for an unsigned file, so its report is checked instead.
+  if ! LC_ALL=C jarsigner -J-Duser.language=en -verify "$ARTIFACT" > "$LOG_DIR/verify.log" 2>&1 ||
+    ! grep -q '^jar verified\.' "$LOG_DIR/verify.log" ||
+    grep -qi 'unsigned entries' "$LOG_DIR/verify.log"; then
+    echo "❌ ERROR: App bundle signature verification failed!"
+    cat "$LOG_DIR/verify.log"
+    exit 1
+  fi
+  if ! keytool -J-Duser.language=en -printcert -jarfile "$ARTIFACT" > "$CERTS_LOG" 2>&1; then
+    echo "❌ ERROR: Failed to extract certificates from the app bundle."
+    cat "$CERTS_LOG"
+    exit 1
+  fi
+  SIGNER_CERTS=$(grep -E '^[[:space:]]*SHA256:' "$CERTS_LOG" | awk '{print $NF}' || true)
+else
+  # apksigner ships in the SDK's build-tools, which are usually not on PATH.
+  APKSIGNER="$(command -v apksigner || true)"
+  if [ -z "$APKSIGNER" ]; then
+    SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+    APKSIGNER="$(find "$SDK_ROOT/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -1 || true)"
+  fi
+  if [ -z "$APKSIGNER" ]; then
+    echo "❌ ERROR: apksigner not found on PATH or in the Android SDK build-tools."
+    exit 1
+  fi
+  if ! "$APKSIGNER" verify --verbose "$ARTIFACT" > "$LOG_DIR/verify.log" 2>&1; then
+    echo "❌ ERROR: APK signature verification failed!"
+    cat "$LOG_DIR/verify.log"
+    exit 1
+  fi
+  if ! "$APKSIGNER" verify --print-certs "$ARTIFACT" > "$CERTS_LOG" 2>&1; then
+    echo "❌ ERROR: Failed to extract certificates from APK."
+    cat "$CERTS_LOG"
+    exit 1
+  fi
+  SIGNER_CERTS=$(grep -i "certificate SHA-256 digest:" "$CERTS_LOG" | awk '{print $NF}' || true)
 fi
-
-# Extract signer certs
-if ! apksigner verify --print-certs "$APK_PATH" > /tmp/apksigner_certs.log 2>&1; then
-  echo "❌ ERROR: Failed to extract certificates from APK."
-  cat /tmp/apksigner_certs.log
-  exit 1
-fi
-
-# Parse SHA-256 fingerprints from apksigner output
-SIGNER_CERTS=$(grep -i "certificate SHA-256 digest:" /tmp/apksigner_certs.log | awk '{print $NF}' || true)
 
 if [ -z "$SIGNER_CERTS" ]; then
-  echo "❌ ERROR: No SHA-256 certificate digest found in apksigner output."
-  cat /tmp/apksigner_certs.log
+  echo "❌ ERROR: No SHA-256 certificate digest found in the signature."
+  cat "$CERTS_LOG"
   exit 1
 fi
 
@@ -68,10 +95,10 @@ fi
 if [ "$NORMALIZED_ACTUAL" != "$NORMALIZED_EXPECTED" ]; then
   ACTUAL_PREFIX="${NORMALIZED_ACTUAL:0:8}...${NORMALIZED_ACTUAL: -8}"
   EXPECTED_PREFIX="${NORMALIZED_EXPECTED:0:8}...${NORMALIZED_EXPECTED: -8}"
-  echo "❌ ERROR: APK signing certificate mismatch!"
+  echo "❌ ERROR: Signing certificate mismatch!"
   echo "   Expected: $EXPECTED_PREFIX"
   echo "   Actual:   $ACTUAL_PREFIX"
   exit 1
 fi
 
-echo "✅ APK production signing certificate verified successfully (Signer SHA-256 matches expected production certificate)."
+echo "✅ Production signing certificate verified successfully (Signer SHA-256 matches expected production certificate)."

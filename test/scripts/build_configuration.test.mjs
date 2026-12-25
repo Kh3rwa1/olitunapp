@@ -22,3 +22,14 @@ for (const path of buildFiles) {
     assert.doesNotMatch(source, /\/functions\/[^/\s]+\/executions/);
   });
 }
+
+test('every Release Please release builds the signed Play bundle', () => {
+  const release = fs.readFileSync('.github/workflows/release-please.yml', 'utf8');
+  const build = fs.readFileSync('.github/workflows/build-apk.yml', 'utf8');
+  assert.match(release, /release_created: \$\{\{ steps\.release\.outputs\.release_created \}\}/);
+  assert.match(release, /if: needs\.release-please\.outputs\.release_created == 'true'/);
+  assert.match(release, /uses: \.\/\.github\/workflows\/build-apk\.yml/);
+  assert.match(build, /^ {2}workflow_call:$/m);
+  assert.match(build, /build_playstore_bundle\.sh appbundle/);
+  assert.match(build, /verify_android_signing_certificate\.sh dist\/app-release\.aab/);
+});

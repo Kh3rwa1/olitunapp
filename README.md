@@ -217,7 +217,7 @@ sign in to a real Appwrite project, or point `APPWRITE_ENDPOINT` in
 | --- | --- |
 | Worker | `deploy-worker.yml` on push to `main` (paths `cloudflare/backend/**`): runs Worker CI (`worker-ci.yml`), applies `schema.sql` to D1, uploads a new version, smoke-tests it, then promotes it. |
 | Web | `deploy-web.yml` on push to `main`: `scripts/build_web.sh` then `wrangler pages deploy build/web` (Cloudflare Pages project `olitunapp`). Headers, including the CSP, come from `web/_headers`. |
-| Android | `scripts/build_playstore_bundle.sh` builds the signed Play Store `.aab` locally (Worker-only defines; needs `android/key.properties`). `build-apk.yml` builds a signed APK on `v*` tags. |
+| Android | `scripts/build_playstore_bundle.sh` builds the signed Play Store `.aab` (Worker-only defines; needs `android/key.properties`). `build-apk.yml` runs it for every Release Please release (or by hand) and uploads the signed `.aab` and a matching test APK as the `android-release` artifact. |
 
 See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the full release flow.
 

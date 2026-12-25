@@ -61,8 +61,14 @@ const releaseWorkflow = readFileSync(
   '.github/workflows/build-apk.yml',
   'utf8',
 );
-if (!releaseWorkflow.includes('--dart-define=APP_ENV=production')) {
-  throw new Error('Production APK builds must set APP_ENV=production.');
+// The workflow builds only through this script, so its settings are checked.
+const releaseScript = readFileSync('scripts/build_playstore_bundle.sh', 'utf8');
+if (
+  releaseWorkflow.includes('flutter build') ||
+  !releaseWorkflow.includes('scripts/build_playstore_bundle.sh') ||
+  !releaseScript.includes('--dart-define=APP_ENV=production')
+) {
+  throw new Error('Production Android builds must set APP_ENV=production.');
 }
 
 console.log(

@@ -1,13 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Usage: build_playstore_bundle.sh [appbundle|apk]
+# appbundle (default) is what Google Play takes. apk is the same app, with the
+# same settings, for installing on a phone to test.
+TARGET="${1:-appbundle}"
+case "$TARGET" in
+  appbundle) OUTPUT="build/app/outputs/bundle/release/app-release.aab" ;;
+  apk) OUTPUT="build/app/outputs/flutter-apk/app-release.apk" ;;
+  *) echo "Usage: $0 [appbundle|apk]" >&2; exit 2 ;;
+esac
+
 # Ensure Flutter and Dart are in PATH
 if ! command -v flutter &>/dev/null; then
   export PATH="/opt/homebrew/share/flutter/bin:/opt/homebrew/bin:$PATH"
 fi
 
 echo "=================================================="
-echo "  Building Olitun Production Play Store App Bundle"
+echo "  Building Olitun Production Release: $TARGET"
 echo "=================================================="
 
 # Check signing keystore
@@ -33,7 +43,7 @@ SENTRY_ENV="${SENTRY_ENV:-production}"
 BUILD_SHA=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 BUILT_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
-flutter build appbundle --release \
+flutter build "$TARGET" --release \
   --dart-define=APP_ENV=production \
   --dart-define=APPWRITE_ENDPOINT="$APPWRITE_ENDPOINT" \
   --dart-define=APPWRITE_PROJECT_ID="$APPWRITE_PROJECT_ID" \
@@ -45,6 +55,6 @@ flutter build appbundle --release \
   --dart-define=BUILT_AT="$BUILT_AT"
 
 echo "=================================================="
-echo "  Play Store App Bundle Built Successfully!"
-echo "  Output: build/app/outputs/bundle/release/app-release.aab"
+echo "  Built Successfully!"
+echo "  Output: $OUTPUT"
 echo "=================================================="

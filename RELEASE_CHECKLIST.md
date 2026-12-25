@@ -8,8 +8,8 @@ Every release must complete and verify the following gates before distributing a
 | --- | --- |
 | Worker (`cloudflare/backend`) | Merge to `main` → `deploy-worker.yml` runs Worker CI (`worker-ci.yml`), applies `schema.sql` to D1, uploads a version, smoke-tests it, then promotes it. |
 | Web | Merge to `main` → `deploy-web.yml` runs `scripts/build_web.sh` and deploys `build/web` to Cloudflare Pages (`olitunapp`). |
-| Android (Play) | `scripts/build_playstore_bundle.sh` builds the signed `.aab` locally; upload to Play Console. |
-| Tag | `release-checklist.yml` (manual) checks CI + security for the commit, runs the backend health check (`staging-health.yml`), builds web + APK, then tags `v<version>`; `build-apk.yml` builds the signed APK for the tag. |
+| Android (Play) | Merge the Release Please PR → `release-please.yml` calls `build-apk.yml`, which uploads the signed `.aab` and a matching test APK as the `android-release` artifact. Test the APK on a phone, then upload the `.aab` to Play Console. `scripts/build_playstore_bundle.sh` does the same build locally. |
+| Tag | `release-checklist.yml` (manual) checks CI + security for the commit, runs the backend health check (`staging-health.yml`), builds web + APK, then tags `v<version>`. |
 
 Deploy the Worker before (or with) any app release that calls new routes.
 
@@ -78,6 +78,7 @@ Deploy the Worker before (or with) any app release that calls new routes.
   - `ANDROID_KEY_ALIAS`
   - `ANDROID_KEY_PASSWORD`
   - `ANDROID_STORE_PASSWORD`
+  - `ANDROID_EXPECTED_CERT_SHA256` (SHA-256 of the upload key certificate)
 
 ---
 

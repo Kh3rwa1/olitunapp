@@ -44,7 +44,7 @@
 | :--- | :--- | :--- |
 | `.github/workflows/flutter-ci.yml` | Full CI, static analysis, unit/widget tests, builds, release gate | `actions/checkout`, `subosito/flutter-action`, `actions/setup-node`, `actions/upload-artifact`, `actions/download-artifact`, `actions/setup-java` |
 | `.github/workflows/security-scan.yml` | Security gate, Gitleaks, OSV scanner, CodeQL SAST | `actions/checkout`, `gitleaks/gitleaks-action`, `subosito/flutter-action`, `google/osv-scanner-action`, `github/codeql-action` |
-| `.github/workflows/build-apk.yml` | Android APK release artifact build | `actions/checkout`, `actions/setup-java`, `subosito/flutter-action`, `actions/upload-artifact` |
+| `.github/workflows/build-apk.yml` | Signed Android bundle + APK release build | `actions/checkout`, `actions/setup-java`, `subosito/flutter-action`, `actions/upload-artifact` |
 | `.github/workflows/release-please.yml` | Automated changelog and version release management | `googleapis/release-please-action` |
 | `.github/workflows/release-checklist.yml` | Manual / release verification checklist runner | `actions/checkout`, `actions/setup-java`, `subosito/flutter-action`, `actions/upload-artifact`, `actions/download-artifact` |
 | `.github/workflows/staging-health.yml` | Staging environment health and permission checks | `actions/checkout`, `subosito/flutter-action` |

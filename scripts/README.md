@@ -11,7 +11,7 @@ Appwrite.
 |--------|---------|
 | `build_web.sh` | Production web build (Worker-only defines), service-worker patch + verification, copies `web/_headers` and `web/_redirects`. Used by `deploy-web.yml`. |
 | `deploy_web_cloudflare.sh` | Manual fallback: `build_web.sh` + `wrangler pages deploy`. |
-| `build_playstore_bundle.sh` | Signed Play Store `.aab` (needs `android/key.properties`). |
+| `build_playstore_bundle.sh` | Signed Play Store `.aab`, or `apk` for a matching test APK (needs `android/key.properties`). |
 | `patch_service_worker.{dart,mjs}`, `verify_service_worker_patch.{dart,mjs}`, `verify_pwa_offline.dart` | Service-worker patching and offline checks for `build/web`. |
 | `verify_android_signing_certificate.sh` | Compares an APK's signing certificate with the expected SHA-256. |
 | `verify_release_artifacts.sh` | Checksums and non-empty checks for CI release artifacts. |

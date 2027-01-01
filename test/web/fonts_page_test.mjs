@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { inflateRawSync } from 'node:zlib';
 
 const web = new URL('../../web/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, web), 'utf8');
@@ -67,9 +68,10 @@ test('English keys type Ol Chiki, and every letter has a key', () => {
   assert.equal(toOlChiki('johar'), 'ᱡᱚᱦᱟᱨ');
   assert.equal(toOlChiki('ᱡᱚᱦᱟᱨ 2027!'), 'ᱡᱚᱦᱟᱨ 2027!');
   assert.match(toOlChiki('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'), /^[\u1c5a-\u1c7d]{52}$/);
+  assert.equal(toOlChiki('.:~_|\\'), 'ᱹᱺᱻᱼ᱾᱿');
   const made = Object.values(KEYS);
   assert.equal(new Set(made).size, made.length, 'no two keys make the same letter');
-  for (let code = 0x1c5a; code <= 0x1c77; code++) {
+  for (let code = 0x1c5a; code <= 0x1c7f; code++) {
     assert.ok(made.includes(String.fromCodePoint(code)), `U+${code.toString(16)}`);
   }
 });
@@ -109,4 +111,19 @@ test('opening the fonts page never replaces the offline app', () => {
     assert.equal(handled(path), false, path);
   }
   for (const path of ['/', '/quizzes', '/fontsize']) assert.equal(handled(path), true, path);
+});
+
+test('the Windows keyboard has the same keys and fonts as the page', () => {
+  assert.match(read('fonts/index.html'), /href="\/fonts\/files\/Olitun-Keyboard-Windows\.zip" download/);
+  const zip = readFileSync(new URL('fonts/files/Olitun-Keyboard-Windows.zip', web));
+  const start = 30 + zip.readUInt16LE(26) + zip.readUInt16LE(28);
+  const program = inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(18)));
+  const { KEYS } = vm.runInNewContext(`${read('fonts/typing.js')}; ({ KEYS })`);
+  // In the program each key is its letter, a gap byte, then the Ol Chiki letter.
+  const keys = Buffer.concat(Object.entries(KEYS).map(([key, letter]) =>
+    Buffer.from([key.charCodeAt(0), 0, letter.charCodeAt(0) & 0xff, letter.charCodeAt(0) >> 8])));
+  assert.ok(program.includes(keys), 'run tools/windows-keyboard/build.sh');
+  for (const file of readdirSync(new URL('fonts/files/', web)).filter((name) => name.endsWith('.ttf'))) {
+    assert.ok(program.includes(readFileSync(new URL(`fonts/files/${file}`, web))), file);
+  }
 });

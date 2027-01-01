@@ -1,0 +1,26 @@
+#include <windows.h>
+1 ICON "icon.ico"
+#include "fonts.rc"
+1 RT_MANIFEST "app.manifest"
+1 VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Olitun"
+      VALUE "FileDescription", "Olitun Keyboard - Ol Chiki typing and fonts"
+      VALUE "FileVersion", "1.1.0"
+      VALUE "LegalCopyright", "Copyright (c) 2027 Olitun"
+      VALUE "OriginalFilename", "Olitun-Keyboard.exe"
+      VALUE "ProductName", "Olitun Keyboard"
+      VALUE "ProductVersion", "1.1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

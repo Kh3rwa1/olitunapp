@@ -6,6 +6,6 @@ const source = readFileSync(new URL('../../web/fonts/typing.js', import.meta.url
 const keys = vm.runInNewContext(`${source}; KEYS`);
 console.log('static const struct { char key; WCHAR letter; } KEYS[] = {');
 for (const [key, letter] of Object.entries(keys)) {
-  console.log(`  { '${key.replace('\\', '\\\\')}', 0x${letter.codePointAt(0).toString(16)} },`);
+  console.log(`  { ${key.charCodeAt(0)}, 0x${letter.codePointAt(0).toString(16)} },`);
 }
 console.log('};');

@@ -62,6 +62,18 @@ test('the style sheet and the ZIP hold exactly the fonts on the page', () => {
   assert.deepEqual(packed.sort(), [...files, 'LICENSE.txt'].sort());
 });
 
+test('English keys type Ol Chiki, and every letter has a key', () => {
+  const { KEYS, toOlChiki } = vm.runInNewContext(`${read('fonts/typing.js')}; ({ KEYS, toOlChiki })`);
+  assert.equal(toOlChiki('johar'), 'ᱡᱚᱦᱟᱨ');
+  assert.equal(toOlChiki('ᱡᱚᱦᱟᱨ 2027!'), 'ᱡᱚᱦᱟᱨ 2027!');
+  assert.match(toOlChiki('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'), /^[\u1c5a-\u1c7d]{52}$/);
+  const made = Object.values(KEYS);
+  assert.equal(new Set(made).size, made.length, 'no two keys make the same letter');
+  for (let code = 0x1c5a; code <= 0x1c77; code++) {
+    assert.ok(made.includes(String.fromCodePoint(code)), `U+${code.toString(16)}`);
+  }
+});
+
 test('the page obeys the script policy and its files exist', () => {
   const html = read('fonts/index.html');
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|\son\w+=/);
@@ -69,7 +81,7 @@ test('the page obeys the script policy and its files exist', () => {
     assert.ok(existsSync(new URL(path, web)), path);
   }
   assert.match(html, /mailto:support@olitun\.in/);
-  for (const file of ['index.html', 'fonts.js', 'posters.js']) {
+  for (const file of ['index.html', 'fonts.js', 'posters.js', 'typing.js']) {
     assert.doesNotMatch(read(`fonts/${file}`), /[\u0980-\u09ff]/, `${file} is in English`);
   }
 });

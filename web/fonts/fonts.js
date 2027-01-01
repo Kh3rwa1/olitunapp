@@ -155,6 +155,12 @@ $('kb').onclick = () => {
 input.onfocus = () => { if (untouched) input.select(); };
 input.oninput = () => {
   untouched = false;
+  const text = toOlChiki(input.value);
+  if (text !== input.value) {
+    const caret = input.selectionEnd;
+    input.value = text;
+    input.setSelectionRange(caret, caret);
+  }
   clearTimeout(timer);
   timer = setTimeout(refresh, 75);
 };
@@ -196,6 +202,8 @@ $('color').oninput = () => { inkChoice = $('color').value; refresh(); };
 function addKey(label, text, title) {
   const key = document.createElement('button');
   key.textContent = label;
+  const english = Object.keys(KEYS).find((name) => KEYS[name] === text);
+  if (english) key.dataset.english = english;
   if (title) key.title = title;
   else key.className = 'wide';
   key.onmousedown = (event) => event.preventDefault();

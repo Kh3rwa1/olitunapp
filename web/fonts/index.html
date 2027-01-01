@@ -27,12 +27,13 @@
 
   <div class="panel">
     <div class="flex">
-      <input id="text" spellcheck="false" autocomplete="off" value="ᱡᱚᱦᱟᱨ" lang="sat-Olck" aria-label="Type or paste Ol Chiki" maxlength="140">
+      <input id="text" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" aria-describedby="hint" value="ᱡᱚᱦᱟᱨ" lang="sat-Olck" aria-label="Type or paste Ol Chiki" maxlength="140">
       <button id="kb" aria-pressed="false" aria-controls="board">Ol Chiki keyboard</button>
       <button id="clear">Clear</button>
       <button id="reset">Reset</button>
       <button id="copy">Copy text</button>
     </div>
+    <p id="hint">English letters turn into Ol Chiki as you type: johar becomes <span lang="sat-Olck">ᱡᱚᱦᱟᱨ</span>. Open the keyboard to see which key makes which letter. Capital letters make the extra ones.</p>
     <div id="board" hidden></div>
     <div class="controls">
       <label>Size <input id="slider" type="range" min="55" max="104" value="100"><output id="pct" for="slider">100%</output></label>
@@ -61,7 +62,7 @@
   </section>
 
   <aside>
-    <p>To write your own words, use an Ol Chiki Unicode keyboard or open the keyboard above. Tap a poster to see it larger. The TTF button downloads the font to install. The PNG button saves the poster, or only the words on a clear background.</p>
+    <p><b>To use a font in Word, Canva or another app:</b> install the font, type your words here, press Copy text, paste them there, then choose the font. Tap a poster to see it larger. The TTF button downloads the font to install. The PNG button saves the poster, or only the words on a clear background.</p>
     <p>The coloured flowers in Dare, Ratang and Singi appear on this page and in saved pictures. The installed fonts use one colour.</p>
     <p>© 2027 Olitun. Contact <a class="link" href="mailto:support@olitun.in">support@olitun.in</a>. <a class="link" href="/fonts/LICENSE.txt">Full licence</a>. <a class="link" href="/">Learn Ol Chiki with Olitun</a>.</p>
   </aside>
@@ -69,6 +70,7 @@
 
 <dialog id="dlg" aria-label="Poster"><div id="dinside"></div><button id="close" aria-label="Close">×</button></dialog>
 <script src="/fonts/posters.js" defer></script>
+<script src="/fonts/typing.js" defer></script>
 <script src="/fonts/fonts.js" defer></script>
 </body>
 </html>

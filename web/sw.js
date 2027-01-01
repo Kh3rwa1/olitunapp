@@ -220,6 +220,18 @@ self.addEventListener('message', (event) => {
   }
 });
 
+// Plain web pages that are not the Flutter app. networkFirstNavigation stores
+// whatever it loads as the app shell, so without this, opening /fonts would
+// make the installed app start as the fonts page when offline.
+function isStandalonePage(pathname) {
+  return (
+    pathname === '/fonts' ||
+    pathname.startsWith('/fonts/') ||
+    pathname === '/delete-account' ||
+    pathname === '/delete-account.html'
+  );
+}
+
 async function networkFirstNavigation(request) {
   const cache = await caches.open(STATIC_CACHE);
   try {
@@ -396,7 +408,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (isNetworkOnly(url)) return;
+  if (isNetworkOnly(url) || isStandalonePage(url.pathname)) return;
 
   // Navigations: includes "/", "/?source=pwa", "/?shortcut=learn",
   // "/#/bakhed", "/#/profile" (hash is not sent, path is "/").

@@ -33,6 +33,45 @@ extension _LessonBlockDetailNav on _LessonBlockDetailScreenState {
         ).select((s) => s.phase != TypingPhase.idle),
       );
 
+  /// Runs once, before the pages are first shown.
+  void _chooseStartPage(List<LessonBlockEntity> pages) {
+    if (_startPageChosen) return;
+    _startPageChosen = true;
+    final letter = widget.afterLetter;
+    if (letter == null) return;
+    _currentIndex = LetterPractice.pageAfter(letter, pages);
+    _pageController.dispose();
+    _pageController = PageController(initialPage: _currentIndex);
+  }
+
+  bool _isTracing(LessonBlockEntity block) =>
+      block.type == LetterPractice.blockType &&
+      !_tracedLetters.contains(block.textOlChiki);
+
+  Widget _buildLetterPractice(LessonBlockEntity block, int index, bool isDark) {
+    final char = block.textOlChiki!;
+    final audioUrl = block.audioUrl ?? '';
+    return Padding(
+      padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 84),
+      child: _isTracing(block)
+          ? LetterTraceStep(
+              char: char,
+              isDark: isDark,
+              onTraced: () => _finishTracing(char),
+            )
+          : LetterQuestionStep(
+              char: char,
+              options: (block.data!['options'] as List).cast<String>(),
+              isDark: isDark,
+              answered: _answeredLetters.contains(char),
+              onRight: () {
+                _markAnswered(char);
+                if (audioUrl.isNotEmpty) _playAudio(audioUrl, '${char}_$index');
+              },
+            ),
+    );
+  }
+
   /// Next, above the banner ad. Quiz steps bring their own buttons, and
   /// typing practice needs the space for the keyboard.
   Widget _buildBottomBar(
@@ -43,6 +82,23 @@ extension _LessonBlockDetailNav on _LessonBlockDetailScreenState {
   ) {
     final block = blocks[safeIndex];
     final isLast = safeIndex == blocks.length - 1;
+    // No ad beside a tracing board: a finger slipping onto it is a false click.
+    if (block.type == LetterPractice.blockType) {
+      if (_isTracing(block)) {
+        return LetterSkipBar(
+          isDark: isDark,
+          onPressed: () => _finishTracing(block.textOlChiki!),
+        );
+      }
+      if (!_answeredLetters.contains(block.textOlChiki)) {
+        return const SizedBox.shrink();
+      }
+      return LessonNextBar(
+        label: AppLocalizations.of(context)!.nextButton,
+        isDark: isDark,
+        onPressed: () => _goToNext(blocks.length),
+      );
+    }
     final ownsButtons =
         block.type == 'quiz' &&
         (isLast || !_dismissedQuizBlockIndices.contains(safeIndex));

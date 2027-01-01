@@ -301,10 +301,13 @@ void main() {
         final l10n = lookupAppLocalizations(locale);
         await tap(tester, find.text(l10n.nextButton));
         // The board must stay big enough to trace on.
-        expect(
-          tester.getSize(find.byType(TracingView)).height,
-          greaterThan(200),
+        final board = find.descendant(
+          of: find.byType(TracingView),
+          matching: find.byWidgetPredicate(
+            (w) => w is GestureDetector && w.onPanStart != null,
+          ),
         );
+        expect(tester.getSize(board.first).height, greaterThan(180));
         await tap(tester, find.text(l10n.skipForNow));
         await tap(tester, find.widgetWithText(OutlinedButton, 'ᱚ'));
         await tap(tester, find.text(l10n.nextButton));

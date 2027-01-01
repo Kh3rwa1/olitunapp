@@ -96,3 +96,6 @@ build_web_v*.zip
 # --- iOS ephemeral tooling (generated per-machine) ---------------------------
 ios/Flutter/ephemeral/
 
+
+# The font pack people download from olitun.in/fonts.
+!web/fonts/files/Olitun-27-Ol-Chiki-Fonts.zip

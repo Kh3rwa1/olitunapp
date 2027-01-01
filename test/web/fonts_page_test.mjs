@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { inflateRawSync } from 'node:zlib';
 
 const web = new URL('../../web/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, web), 'utf8');
@@ -110,4 +111,19 @@ test('opening the fonts page never replaces the offline app', () => {
     assert.equal(handled(path), false, path);
   }
   for (const path of ['/', '/quizzes', '/fontsize']) assert.equal(handled(path), true, path);
+});
+
+test('the Windows keyboard has the same keys and fonts as the page', () => {
+  assert.match(read('fonts/index.html'), /href="\/fonts\/files\/Olitun-Keyboard-Windows\.zip" download/);
+  const zip = readFileSync(new URL('fonts/files/Olitun-Keyboard-Windows.zip', web));
+  const start = 30 + zip.readUInt16LE(26) + zip.readUInt16LE(28);
+  const program = inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(18)));
+  const { KEYS } = vm.runInNewContext(`${read('fonts/typing.js')}; ({ KEYS })`);
+  // In the program each key is its letter, a gap byte, then the Ol Chiki letter.
+  const keys = Buffer.concat(Object.entries(KEYS).map(([key, letter]) =>
+    Buffer.from([key.charCodeAt(0), 0, letter.charCodeAt(0) & 0xff, letter.charCodeAt(0) >> 8])));
+  assert.ok(program.includes(keys), 'run tools/windows-keyboard/build.sh');
+  for (const file of readdirSync(new URL('fonts/files/', web)).filter((name) => name.endsWith('.ttf'))) {
+    assert.ok(program.includes(readFileSync(new URL(`fonts/files/${file}`, web))), file);
+  }
 });

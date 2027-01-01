@@ -140,7 +140,7 @@ class DesktopSidebar extends ConsumerWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.8,
-                color: isDark ? Colors.white38 : AppColors.webSlateLight,
+                color: isDark ? AppColors.textTertiaryDark : AppColors.webSlate,
               ),
             ),
           ),
@@ -279,7 +279,7 @@ class DesktopSidebar extends ConsumerWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.4,
-                color: isDark ? Colors.white24 : AppColors.webSlateLight,
+                color: isDark ? AppColors.textTertiaryDark : AppColors.webSlate,
               ),
             ),
           ),
@@ -449,8 +449,8 @@ class _SidebarNavItemState extends State<SidebarNavItem> {
                                 color: isActive
                                     ? AppColors.primary.withValues(alpha: 0.9)
                                     : widget.isDark
-                                    ? Colors.white38
-                                    : AppColors.webSlateLight,
+                                    ? AppColors.textTertiaryDark
+                                    : AppColors.webSlate,
                               ),
                             ),
                           ],

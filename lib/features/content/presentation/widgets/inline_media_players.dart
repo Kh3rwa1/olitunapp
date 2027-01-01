@@ -197,8 +197,12 @@ class InlineAudioPlayerState extends State<InlineAudioPlayer> {
                             AppLocalizations.of(
                               context,
                             )!.mediaDuration(widget.media.durationSeconds!),
-                            style: const TextStyle(
-                              color: Colors.grey,
+                            style: TextStyle(
+                              color:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? AppColors.textTertiaryDark
+                                  : AppColors.textTertiaryLight,
                               fontSize: 12,
                             ),
                           ),

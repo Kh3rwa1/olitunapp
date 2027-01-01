@@ -494,7 +494,7 @@
     "reviewFinish": "Finish review",
     "reviewBackHome": "Back to Home",
     "reviewDone": "Done",
-    "reviewCaughtUpShort": "Nothing due. Learn something new below to keep the loop going.",
+    "reviewCaughtUpShort": "Nothing due. Learn something new to keep going.",
     "reviewSummaryScore": "{correct} of {total} correct ({accuracy}%)",
     "@reviewSummaryScore": {
         "placeholders": {

@@ -83,7 +83,7 @@ class OtpVerifyForm extends StatelessWidget {
             text: 'We sent a code to ',
             style: TextStyle(
               fontSize: 15,
-              color: isDark ? Colors.white54 : Colors.black45,
+              color: isDark ? Colors.white54 : AppColors.textTertiaryLight,
               height: 1.5,
             ),
             children: [
@@ -139,7 +139,9 @@ class OtpVerifyForm extends StatelessWidget {
                   : l10n.resendCode,
               style: TextStyle(
                 color: resendCooldown > 0
-                    ? (isDark ? Colors.white24 : Colors.black26)
+                    ? (isDark
+                          ? AppColors.textTertiaryDark
+                          : AppColors.textTertiaryLight)
                     : AppColors.primary,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,

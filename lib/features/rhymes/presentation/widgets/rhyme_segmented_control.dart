@@ -120,8 +120,8 @@ class _SegmentButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final contentColor = selected
-        ? Colors.white
-        : (isDark ? Colors.white70 : Colors.black54);
+        ? AppColors.elevatedButtonFg
+        : (isDark ? Colors.white70 : AppColors.textTertiaryLight);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,

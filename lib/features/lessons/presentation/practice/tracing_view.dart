@@ -106,7 +106,7 @@ class _TracingViewState extends State<TracingView>
 
     setState(() {
       _score = score;
-      _progress = score.overall;
+      _progress = score.shown;
     });
   }
 
@@ -127,7 +127,7 @@ class _TracingViewState extends State<TracingView>
     var didComplete = false;
     setState(() {
       _score = score;
-      _progress = score.overall;
+      _progress = score.shown;
       if (score.shouldAutoAdvance && !_showCelebration) {
         _showCelebration = true;
         didComplete = true;
@@ -180,7 +180,7 @@ class _TracingViewState extends State<TracingView>
     if (_score.startAccuracy < 0.45) {
       return l10n.traceHintCloserStart;
     }
-    if (_score.precision < 0.58) {
+    if (_score.precision < TraceScore.autoAdvancePrecision) {
       return l10n.traceHintStayClose;
     }
     if (_score.coverage < TraceScore.autoAdvanceCoverage) {

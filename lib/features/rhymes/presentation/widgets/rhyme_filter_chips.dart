@@ -133,6 +133,7 @@ class _AnimatedFilterChipState extends State<AnimatedFilterChip>
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 350),
           curve: Curves.easeOutCubic,
+          alignment: Alignment.center,
           padding: EdgeInsets.symmetric(
             horizontal: widget.small ? 14 : 20,
             vertical: widget.small ? 8 : 12,
@@ -181,8 +182,10 @@ class _AnimatedFilterChipState extends State<AnimatedFilterChip>
               fontSize: widget.small ? 12 : 14,
               fontWeight: widget.isSelected ? FontWeight.w700 : FontWeight.w600,
               color: widget.isSelected
-                  ? Colors.white
-                  : (widget.isDark ? Colors.white60 : Colors.black54),
+                  ? AppColors.elevatedButtonFg
+                  : (widget.isDark
+                        ? Colors.white70
+                        : AppColors.textTertiaryLight),
             ),
             child: Text(widget.label),
           ),

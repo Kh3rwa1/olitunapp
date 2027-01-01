@@ -93,7 +93,7 @@ extension _StoryPlayerBodyViews on _StoryPlayerBodyState {
                 style: AppTypography.inter(
                   fontSize: 15,
                   height: 1.5,
-                  color: isActive ? Colors.white60 : Colors.white38,
+                  color: isActive ? Colors.white60 : AppColors.textTertiaryDark,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -260,7 +260,10 @@ extension _StoryPlayerBodyViews on _StoryPlayerBodyState {
                   .cancelStoryDownload(widget.item.id),
               child: Text(
                 AppLocalizations.of(context)!.cancelLower,
-                style: AppTypography.inter(fontSize: 10, color: Colors.white38),
+                style: AppTypography.inter(
+                  fontSize: 10,
+                  color: AppColors.textTertiaryDark,
+                ),
               ),
             ),
           ],
@@ -323,7 +326,7 @@ class _ControlButton extends StatelessWidget {
           label,
           style: AppTypography.inter(
             fontSize: 10,
-            color: enabled ? Colors.white54 : Colors.white24,
+            color: enabled ? Colors.white54 : AppColors.textTertiaryDark,
           ),
         ),
       ],

@@ -165,7 +165,7 @@ class QuizOptionTile extends StatelessWidget {
                                         ? Colors.white
                                         : (isDark
                                               ? Colors.white54
-                                              : Colors.black45)),
+                                              : AppColors.textTertiaryLight)),
                             ),
                           ),
                         ),

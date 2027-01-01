@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../category_gradient.dart';
 import '../../../../shared/widgets/bento_grid.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
@@ -12,23 +12,6 @@ class HeroCategoryCard extends StatelessWidget {
     required this.category,
     required this.isDark,
   });
-
-  LinearGradient _getGradient(String preset) {
-    switch (preset) {
-      case 'skyBlue':
-        return AppColors.skyBlueGradient;
-      case 'peach':
-        return AppColors.peachGradient;
-      case 'mint':
-        return AppColors.mintGradient;
-      case 'sunset':
-        return AppColors.sunsetGradient;
-      case 'purple':
-        return AppColors.purpleGradient;
-      default:
-        return AppColors.heroGradient;
-    }
-  }
 
   IconData _getIcon(String? iconName) {
     switch (iconName) {
@@ -47,7 +30,7 @@ class HeroCategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gradient = _getGradient(category.gradientPreset);
+    final gradient = categoryGradient(category.gradientPreset);
     final floatingIcon = Icon(
       _getIcon(category.iconName),
       size: 120,

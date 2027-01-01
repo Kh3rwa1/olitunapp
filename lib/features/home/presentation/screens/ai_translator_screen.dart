@@ -239,8 +239,9 @@ class _AiTranslatorScreenState extends ConsumerState<AiTranslatorScreen> {
                         decoration: InputDecoration(
                           hintText: 'Type anything in English...',
                           hintStyle: AppTypography.inter(
-                            color: (isDark ? Colors.white : Colors.black)
-                                .withValues(alpha: 0.3),
+                            color: isDark
+                                ? AppColors.textTertiaryDark
+                                : AppColors.textTertiaryLight,
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
                           ),

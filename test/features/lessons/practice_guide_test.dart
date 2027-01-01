@@ -72,7 +72,7 @@ void main() {
         const readyScore = TraceScore(
           overall: 0.70,
           coverage: 0.82,
-          precision: 0.60,
+          precision: 0.64,
           startAccuracy: 0.60,
           completion: 0.60,
         );
@@ -134,5 +134,41 @@ void main() {
     expect(half.overall, greaterThan(TraceScore.autoAdvanceThreshold));
     expect(half.shouldAutoAdvance, isFalse);
     expect(trace(101).shouldAutoAdvance, isTrue);
+  });
+
+  group('a line that ignores the letter', () {
+    final guide = [for (var i = 0; i <= 100; i++) Offset(i * 4.0, 200)];
+
+    test('is not credited as half right', () {
+      final score = computeTraceScore(
+        guidePoints: guide,
+        tracedPoints: [for (var i = 0; i <= 100; i++) Offset(200, i * 4.0)],
+        tolerance: 36,
+      );
+      expect(score.shown, lessThan(0.1));
+    });
+
+    test('scribbling over the whole board does not pass', () {
+      final score = computeTraceScore(
+        guidePoints: guide,
+        tracedPoints: [
+          for (var x = 0; x <= 400; x += 20)
+            for (var y = 0; y <= 400; y += 10)
+              Offset(x.toDouble(), (x ~/ 20).isEven ? y * 1.0 : 400.0 - y),
+        ],
+        tolerance: 36,
+      );
+      expect(score.coverage, greaterThan(0.95));
+      expect(score.shouldAutoAdvance, isFalse);
+    });
+
+    test('a clean trace shows full marks', () {
+      final score = computeTraceScore(
+        guidePoints: guide,
+        tracedPoints: guide,
+        tolerance: 36,
+      );
+      expect(score.shown, 1);
+    });
   });
 }

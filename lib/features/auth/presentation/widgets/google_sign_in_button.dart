@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:itun/core/logging/app_logger.dart';
 
@@ -131,13 +132,10 @@ class _GoogleSignInButtonState extends ConsumerState<GoogleSignInButton> {
               )
             else ...[
               // Google "G" icon
-              Image.asset(
-                'assets/icons/google_logo.png',
+              SvgPicture.asset(
+                'assets/icons/google_logo.svg',
                 width: 22,
                 height: 22,
-                fit: BoxFit.contain,
-                cacheWidth: (22 * MediaQuery.devicePixelRatioOf(context))
-                    .round(),
               ),
               const SizedBox(width: 12),
               Text(

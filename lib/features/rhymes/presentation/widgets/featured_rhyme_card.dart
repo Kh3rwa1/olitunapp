@@ -272,7 +272,7 @@ class _FeaturedRhymeCardState extends ConsumerState<FeaturedRhymeCard>
                                 ),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white,
-                                  foregroundColor: color,
+                                  foregroundColor: AppColors.brandTextLight,
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 24,
                                     vertical: 14,

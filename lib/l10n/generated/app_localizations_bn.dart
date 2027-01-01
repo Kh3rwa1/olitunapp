@@ -938,7 +938,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reviewCaughtUpShort =>
-      'কিছু বাকি নেই। লুপ চালিয়ে যেতে নিচে নতুন কিছু শিখুন।';
+      'কিছু বাকি নেই। এগিয়ে যেতে নতুন কিছু শিখুন।';
 
   @override
   String reviewSummaryScore(int correct, int total, int accuracy) {
@@ -1276,7 +1276,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String errorLoadingContent(String error) {
-    return 'Error loading content: $error';
+    return 'বিষয়বস্তু লোড করতে ত্রুটি: $error';
   }
 
   @override
@@ -1287,7 +1287,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String mediaDuration(int seconds) {
-    return 'Duration: ${seconds}s';
+    return 'সময়কাল: $seconds সেকেন্ড';
   }
 
   @override
@@ -1295,7 +1295,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String errorLoadingDetails(String error) {
-    return 'Error loading details: $error';
+    return 'বিবরণ লোড করতে ত্রুটি: $error';
   }
 
   @override
@@ -1303,7 +1303,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String culturalNoteSource(String source) {
-    return 'Source: $source';
+    return 'উৎস: $source';
   }
 
   @override
@@ -1335,13 +1335,13 @@ class AppLocalizationsBn extends AppLocalizations {
       'প্রথম অক্ষর দিয়ে শুরু করুন — ছোট পা, প্রতিদিন।';
 
   @override
-  String get aiTranslatorTitle => 'AI Translator';
+  String get aiTranslatorTitle => 'এআই অনুবাদক';
 
   @override
   String get voiceSpeakWithConfidence => 'আত্মবিশ্বাসের সাথে কথা বলুন';
 
   @override
-  String get aiStudioPromoBadge => 'NEW • AI STUDIO';
+  String get aiStudioPromoBadge => 'নতুন • এআই স্টুডিও';
 
   @override
   String get aiStudioPromoSubtitle => 'আপনার স্বপ্নের ভাষা তৈরি করুন।';
@@ -1363,7 +1363,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String stepOfPath(int step, int total) {
-    return 'Step $step of $total: ';
+    return 'ধাপ $step / $total: ';
   }
 
   @override
@@ -1381,10 +1381,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get close => 'বন্ধ করুন';
 
   @override
-  String get aiVoicePromoBadge => 'NEW • AI VOICE';
+  String get aiVoicePromoBadge => 'নতুন • এআই কণ্ঠ';
 
   @override
-  String get aiVoiceTitle => 'AI Voice';
+  String get aiVoiceTitle => 'এআই কণ্ঠ';
 
   @override
   String get aiVoicePromoSubtitle => 'যা খুশি টাইপ করুন — সাঁওতালিতে শুনুন।';
@@ -1423,7 +1423,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String youScoredOutOf(int score, int total) {
-    return 'You scored $score out of $total';
+    return 'আপনি $total-এর মধ্যে $score পেয়েছেন';
   }
 
   @override
@@ -1472,7 +1472,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String completeBlockerFirst(String blocker) {
-    return 'Complete “$blocker” first to crack it open.';
+    return 'এটি খুলতে আগে “$blocker” শেষ করুন।';
   }
 
   @override
@@ -1508,7 +1508,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String sentencePronunciation(String pronunciation) {
-    return 'Pronunciation: $pronunciation';
+    return 'উচ্চারণ: $pronunciation';
   }
 
   @override
@@ -1591,7 +1591,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get learnOlChiki => 'ওল চিকি শিখুন';
 
   @override
-  String get spaceKey => 'SPACE';
+  String get spaceKey => 'স্পেস';
 
   @override
   String get practicedSuccessfully => 'সফলভাবে অভ্যাস করা হয়েছে';
@@ -1639,12 +1639,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String packsComingSoon(String name) {
-    return '$name content & audio packs are coming soon!';
+    return '$name-এর বিষয়বস্তু ও অডিও প্যাক শীঘ্রই আসছে!';
   }
 
   @override
   String learningLanguageSetTo(String name, String script) {
-    return 'Learning language set to $name ($script)';
+    return 'শেখার ভাষা $name ($script) নির্বাচিত হয়েছে';
   }
 
   @override
@@ -1655,15 +1655,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String lettersCount(int count) {
-    return '$count letters';
+    return '$countটি অক্ষর';
   }
 
   @override
-  String get demoLabel => 'DEMO';
+  String get demoLabel => 'ডেমো';
 
   @override
   String masteryAccuracy(int percent) {
-    return 'Accuracy: $percent%';
+    return 'নির্ভুলতা: $percent%';
   }
 
   @override
@@ -1674,12 +1674,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String roadToLevel(String level) {
-    return 'Road to $level';
+    return '$level-এর পথে';
   }
 
   @override
   String badgeUnlockHint(String name, String target) {
-    return 'To unlock the $name badge: $target';
+    return '$name ব্যাজ পেতে: $target';
   }
 
   @override
@@ -1687,7 +1687,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String unlockBadge(String name) {
-    return 'Unlock the $name Badge';
+    return '$name ব্যাজ অর্জন করুন';
   }
 
   @override
@@ -1717,7 +1717,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String since(String date) {
-    return 'Since $date';
+    return '$date থেকে';
   }
 
   @override
@@ -1790,7 +1790,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String translation(String text) {
-    return 'Translation: \"$text\"';
+    return 'অনুবাদ: \"$text\"';
   }
 
   @override
@@ -1856,7 +1856,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String questionsWithLevel(int count, String level) {
-    return '$count questions • $level';
+    return '$countটি প্রশ্ন • $level';
   }
 
   @override
@@ -1864,7 +1864,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String questionsCount(int count) {
-    return '$count questions';
+    return '$countটি প্রশ্ন';
   }
 
   @override
@@ -1909,7 +1909,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String failedToJoinWaitlist(String error) {
-    return 'Failed to join waitlist: $error';
+    return 'অপেক্ষার তালিকায় যোগ দেওয়া যায়নি: $error';
   }
 
   @override
@@ -1966,19 +1966,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get shareCardTagline => 'OLITUN • ᱚᱞ ᱪᱤᱠᱤ';
 
   @override
-  String get shareCardFooter => 'Learn Santali (Ol Chiki) • olitun.app';
+  String get shareCardFooter => 'সাঁওতালি শিখুন (অলচিকি) • olitun.app';
 
   @override
   String get shareTextCopied => 'শেয়ারের টেক্সট ক্লিপবোর্ডে কপি হয়েছে। 📋';
 
   @override
   String tracingPracticeGlyph(String glyph) {
-    return 'Tracing practice — $glyph';
+    return 'লেখার অনুশীলন — $glyph';
   }
 
   @override
   String mastery(int current, int required) {
-    return 'Mastery: $current/$required';
+    return 'দক্ষতা: $current/$required';
   }
 
   @override
@@ -1987,7 +1987,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String practiceModeLabel(String mode) {
-    return 'Practice • $mode';
+    return 'অনুশীলন • $mode';
   }
 
   @override

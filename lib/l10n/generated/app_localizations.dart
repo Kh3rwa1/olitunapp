@@ -1805,7 +1805,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewCaughtUpShort.
   ///
   /// In en, this message translates to:
-  /// **'Nothing due. Learn something new below to keep the loop going.'**
+  /// **'Nothing due. Learn something new to keep going.'**
   String get reviewCaughtUpShort;
 
   /// No description provided for @reviewSummaryScore.

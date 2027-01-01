@@ -952,7 +952,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewCaughtUpShort =>
-      'Nothing due. Learn something new below to keep the loop going.';
+      'Nothing due. Learn something new to keep going.';
 
   @override
   String reviewSummaryScore(int correct, int total, int accuracy) {

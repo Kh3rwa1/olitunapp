@@ -349,8 +349,8 @@ class StudioWorkspaceBody extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               color: isDark
-                  ? Colors.white.withValues(alpha: 0.35)
-                  : Colors.black38,
+                  ? AppColors.textTertiaryDark
+                  : AppColors.textTertiaryLight,
             ),
             textAlign: TextAlign.center,
           ),
@@ -391,8 +391,8 @@ class StudioWorkspaceBody extends StatelessWidget {
             style: TextStyle(
               fontSize: 10,
               color: isDark
-                  ? Colors.white.withValues(alpha: 0.35)
-                  : Colors.black38,
+                  ? AppColors.textTertiaryDark
+                  : AppColors.textTertiaryLight,
             ),
             textAlign: TextAlign.center,
           ),

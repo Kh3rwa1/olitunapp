@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:itun/core/theme/app_colors.dart';
 
 import 'onboarding_ambient.dart';
 
@@ -49,7 +50,7 @@ class OnboardingStepScaffold extends StatelessWidget {
               subtitle!,
               style: TextStyle(
                 fontSize: 14,
-                color: isDark ? Colors.white54 : Colors.black45,
+                color: isDark ? Colors.white54 : AppColors.textTertiaryLight,
               ),
             ),
           ],

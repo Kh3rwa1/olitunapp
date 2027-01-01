@@ -128,11 +128,13 @@ class BintiGuruLanding extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
             AppLocalizations.of(context)!.howItWorks,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w900,
               letterSpacing: 2.0,
-              color: Colors.grey,
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.textTertiaryDark
+                  : AppColors.textTertiaryLight,
             ),
           ),
         ),

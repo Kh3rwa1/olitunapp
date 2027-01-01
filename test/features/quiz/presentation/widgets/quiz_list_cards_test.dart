@@ -77,7 +77,7 @@ void main() {
     expect(find.text('Alphabet Basics'), findsOneWidget);
     expect(find.text('2 questions'), findsOneWidget);
     expect(find.text('⭐'), findsOneWidget);
-    expect(find.byIcon(Icons.numbers_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.translate_rounded), findsOneWidget);
   });
 
   testWidgets(
@@ -97,9 +97,32 @@ void main() {
 
       expect(find.text('Quiz 4'), findsOneWidget);
       expect(find.text('0 questions'), findsOneWidget);
-      expect(find.byIcon(Icons.spellcheck_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.quiz_rounded), findsOneWidget);
     },
   );
+
+  test('the picture on a quiz matches its title', () {
+    expect(
+      {
+        for (final title in [
+          'Arithmetic Mastery',
+          'Greetings & Basics Quiz',
+          'Family & Relationships Quiz',
+          'Colors Quiz',
+          'Something Else',
+        ])
+          title: BentoQuizCard.iconFor(title),
+      },
+      {
+        'Arithmetic Mastery': Icons.calculate_rounded,
+        'Greetings & Basics Quiz': Icons.waving_hand_rounded,
+        'Family & Relationships Quiz': Icons.family_restroom_rounded,
+        'Colors Quiz': Icons.palette_rounded,
+        'Something Else': Icons.quiz_rounded,
+      },
+    );
+    expect(BentoQuizCard.iconFor(null), Icons.quiz_rounded);
+  });
 
   for (final title in [
     'Greetings & Basics Quiz',

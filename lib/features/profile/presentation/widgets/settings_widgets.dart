@@ -122,7 +122,9 @@ class SettingTile extends StatelessWidget {
                     subtitle,
                     style: TextStyle(
                       fontSize: 13,
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      color: isDark
+                          ? Colors.white54
+                          : AppColors.textTertiaryLight,
                     ),
                   ),
                 ],
@@ -201,7 +203,9 @@ class ToggleTile extends StatelessWidget {
                     subtitle,
                     style: TextStyle(
                       fontSize: 13,
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      color: isDark
+                          ? Colors.white54
+                          : AppColors.textTertiaryLight,
                     ),
                   ),
                 ],

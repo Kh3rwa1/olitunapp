@@ -70,7 +70,7 @@ class ReviewPromptCard extends StatelessWidget {
               icon: const Icon(Icons.volume_up_rounded, size: 36),
               style: IconButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: AppColors.elevatedButtonFg,
                 padding: const EdgeInsets.all(20),
               ),
             )
@@ -289,7 +289,9 @@ class ReviewTypingArea extends StatelessWidget {
               fontFamily: 'OlChiki',
               fontSize: 30,
               color: typed.isEmpty
-                  ? (isDark ? Colors.white30 : Colors.black26)
+                  ? (isDark
+                        ? AppColors.textTertiaryDark
+                        : AppColors.textTertiaryLight)
                   : (isDark ? Colors.white : AppColors.webInk),
             ),
           ),
@@ -334,7 +336,7 @@ class ReviewCheckButton extends StatelessWidget {
         onPressed: enabled ? onSubmit : null,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.elevatedButtonFg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -513,7 +515,7 @@ class ReviewActionBar extends StatelessWidget {
               onPressed: onNext,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: AppColors.elevatedButtonFg,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(18),
                 ),

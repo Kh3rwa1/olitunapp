@@ -52,7 +52,10 @@ class PremiumBakhedContentSurface extends StatelessWidget {
           return Center(
             child: Text(
               AppLocalizations.of(context)!.noLearningContent,
-              style: AppTypography.inter(color: Colors.white38, fontSize: 14),
+              style: AppTypography.inter(
+                color: AppColors.textTertiaryDark,
+                fontSize: 14,
+              ),
             ),
           );
         }
@@ -111,7 +114,10 @@ class PremiumBakhedCulturalNotes extends StatelessWidget {
       return Center(
         child: Text(
           AppLocalizations.of(context)!.culturalNotesPreparing,
-          style: AppTypography.inter(color: Colors.white38, fontSize: 15),
+          style: AppTypography.inter(
+            color: AppColors.textTertiaryDark,
+            fontSize: 15,
+          ),
         ),
       );
     }
@@ -172,7 +178,7 @@ class PremiumBakhedCulturalNotes extends StatelessWidget {
                   AppLocalizations.of(context)!.culturalNoteSource(note.source),
                   style: AppTypography.inter(
                     fontSize: 11,
-                    color: Colors.white38,
+                    color: AppColors.textTertiaryDark,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
@@ -202,7 +208,10 @@ class PremiumBakhedVocabularyList extends ConsumerWidget {
       return Center(
         child: Text(
           AppLocalizations.of(context)!.noVocabularyItems,
-          style: AppTypography.inter(color: Colors.white38, fontSize: 15),
+          style: AppTypography.inter(
+            color: AppColors.textTertiaryDark,
+            fontSize: 15,
+          ),
         ),
       );
     }
@@ -323,7 +332,10 @@ class PremiumBakhedSyncedLyrics extends ConsumerWidget {
         return Center(
           child: Text(
             AppLocalizations.of(context)!.lyricsBeingAdded,
-            style: AppTypography.inter(color: Colors.white38, fontSize: 15),
+            style: AppTypography.inter(
+              color: AppColors.textTertiaryDark,
+              fontSize: 15,
+            ),
           ),
         );
       }
@@ -479,7 +491,7 @@ class PremiumBakhedSyncedLyrics extends ConsumerWidget {
                         line.meaning,
                         style: AppTypography.inter(
                           fontSize: 13,
-                          color: Colors.white38,
+                          color: AppColors.textTertiaryDark,
                           fontStyle: FontStyle.italic,
                         ),
                       ),

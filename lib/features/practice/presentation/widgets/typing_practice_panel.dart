@@ -387,7 +387,7 @@ class _TypingPracticePanelState extends ConsumerState<TypingPracticePanel>
                             style: TextStyle(
                               fontSize: 13,
                               color: isDark
-                                  ? Colors.grey.shade400
+                                  ? AppColors.textTertiaryDark
                                   : Colors.grey.shade600,
                             ),
                           ),
@@ -511,7 +511,7 @@ class _TypingPracticePanelState extends ConsumerState<TypingPracticePanel>
       fontSize: 26,
       letterSpacing: 4.0,
       fontWeight: FontWeight.bold,
-      color: isDark ? Colors.white24 : Colors.black26,
+      color: isDark ? AppColors.textTertiaryDark : AppColors.textTertiaryLight,
     );
 
     // Render successfully typed characters

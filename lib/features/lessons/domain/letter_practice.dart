@@ -1,11 +1,9 @@
 import '../../../shared/models/catalog/lesson_entity.dart';
 
-/// Adds a "trace it, then recognise it" page after every letter of the vowels
+/// Adds a "trace it, then recognise it" page after every letter of an alphabet
 /// lesson. Derived on the device: lesson content never contains these pages.
 abstract final class LetterPractice {
   static const blockType = 'letter_practice';
-
-  static const _vowels = {'ᱚ', 'ᱟ', 'ᱤ', 'ᱩ', 'ᱮ', 'ᱳ'};
 
   // "ᱚ" or "ᱚ - ᱚᱞ", never a sentence that merely starts with a letter.
   static final _letterText = RegExp(
@@ -18,11 +16,11 @@ abstract final class LetterPractice {
       : null;
 
   /// [blocks] with practice pages, or unchanged when this is not a lesson
-  /// about the vowels. An introduction moves behind the letters, so the
+  /// about letters. An introduction moves behind the letters, so the
   /// lesson opens with a letter instead of a paragraph.
   static List<LessonBlockEntity> addTo(List<LessonBlockEntity> blocks) {
     final letters = blocks.map(letterOf).nonNulls.toSet().toList();
-    if (letters.length < 3 || !_vowels.containsAll(letters)) return blocks;
+    if (letters.length < 3) return blocks;
 
     final intro = blocks.takeWhile((b) => letterOf(b) == null).toList();
     final last = blocks.lastIndexWhere((b) => letterOf(b) != null);

@@ -271,16 +271,19 @@ class StreakCalendar extends ConsumerWidget {
                                                   : FontWeight.w700,
                                               color: isFuture
                                                   ? (isDark
-                                                        ? Colors.white24
-                                                        : Colors.black26)
+                                                        ? AppColors
+                                                              .textTertiaryDark
+                                                        : AppColors
+                                                              .textTertiaryLight)
                                                   : (isToday
                                                         ? (isDark
                                                               ? Colors.white
                                                               : Colors.black87)
                                                         : (isDark
-                                                              ? Colors.white24
-                                                              : Colors
-                                                                    .black26)),
+                                                              ? AppColors
+                                                                    .textTertiaryDark
+                                                              : AppColors
+                                                                    .textTertiaryLight)),
                                             ),
                                           ),
                                   ),
@@ -354,9 +357,11 @@ class StreakCalendar extends ConsumerWidget {
     required bool isFuture,
   }) {
     if (isActive) return AppColors.accentOchre;
-    if (isFuture) return isDark ? Colors.white24 : Colors.black26;
+    if (isFuture) {
+      return isDark ? AppColors.textTertiaryDark : AppColors.textTertiaryLight;
+    }
     if (isToday) return isDark ? Colors.white : Colors.black87;
-    return isDark ? Colors.white54 : Colors.black45;
+    return isDark ? Colors.white70 : AppColors.textTertiaryLight;
   }
 
   String _weekdayLetter(int weekday) {
@@ -455,7 +460,7 @@ class _StreakBadge extends StatelessWidget {
                       ? (isDark
                             ? AppColors.santaliOchreLight
                             : AppColors.accentOchreDark)
-                      : (isDark ? Colors.white54 : Colors.black45),
+                      : (isDark ? Colors.white54 : AppColors.textTertiaryLight),
                   letterSpacing: 0.3,
                 ),
               ),

@@ -407,7 +407,9 @@ class LessonBlockCardContent extends ConsumerWidget {
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.2,
-                      color: isDark ? Colors.white38 : AppColors.webSlateLight,
+                      color: isDark
+                          ? AppColors.textTertiaryDark
+                          : AppColors.webSlate,
                     ),
                   ),
                 if (isDesktop) const SizedBox(height: 8),

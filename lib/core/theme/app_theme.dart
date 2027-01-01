@@ -69,7 +69,7 @@ class AppTheme {
         secondaryContainer: AppColors.brandBlueDark,
         tertiary: AppColors.accentGold,
         error: AppColors.error,
-        onPrimary: Colors.white,
+        onPrimary: AppColors.elevatedButtonFg,
         onSecondary: Colors.white,
         onError: Colors.white,
       ),

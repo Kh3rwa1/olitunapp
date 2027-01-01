@@ -85,7 +85,7 @@ class CategoryEmptyState extends StatelessWidget {
                   : 'Check back soon for new content',
               style: TextStyle(
                 fontSize: 14,
-                color: isDark ? Colors.white54 : Colors.black45,
+                color: isDark ? Colors.white54 : AppColors.textTertiaryLight,
               ),
             ),
             2,

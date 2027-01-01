@@ -90,7 +90,9 @@ class LearningPathCard extends ConsumerWidget {
                           AppLocalizations.of(context)!.learningPathSubtitle,
                           style: TextStyle(
                             fontSize: 12,
-                            color: isDark ? Colors.white60 : Colors.black45,
+                            color: isDark
+                                ? Colors.white60
+                                : AppColors.textTertiaryLight,
                           ),
                         ),
                       ],

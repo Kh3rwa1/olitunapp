@@ -66,7 +66,9 @@ class SettingsScreen extends ConsumerWidget {
               l10n.customizeExperience,
               style: AppTypography.inter(
                 fontSize: 14,
-                color: isDark ? Colors.white38 : Colors.black38,
+                color: isDark
+                    ? AppColors.textTertiaryDark
+                    : AppColors.textTertiaryLight,
               ),
             ),
           ),

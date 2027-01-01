@@ -95,18 +95,33 @@ class OnboardingTeachingLanguageStep extends StatelessWidget {
                   child: Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(10),
+                        width: 44,
+                        height: 44,
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: isSelected
                               ? AppColors.primary.withValues(alpha: 0.2)
-                              : (isDark ? Colors.white10 : Colors.black12),
+                              : (isDark
+                                    ? Colors.white10
+                                    : AppColors.lightSurfaceVariant),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
-                          Icons.translate_rounded,
-                          color: isSelected
-                              ? AppColors.primary
-                              : (isDark ? Colors.white70 : Colors.black54),
+                        // The language's own first letter.
+                        child: ExcludeSemantics(
+                          child: Text(
+                            name.characters.first,
+                            textScaler: TextScaler.noScaling,
+                            style: TextStyle(
+                              fontSize: 20,
+                              height: 1.2,
+                              fontWeight: FontWeight.w700,
+                              color: isSelected
+                                  ? (isDark
+                                        ? AppColors.primary
+                                        : AppColors.brandTextLight)
+                                  : (isDark ? Colors.white : Colors.black87),
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -156,7 +171,7 @@ class OnboardingTeachingLanguageStep extends StatelessWidget {
                             ? const Icon(
                                 Icons.check,
                                 size: 16,
-                                color: Colors.white,
+                                color: AppColors.elevatedButtonFg,
                               )
                             : null,
                       ),

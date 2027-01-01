@@ -112,7 +112,7 @@ class ContentCompletionSheet extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 12,
-                color: isDark ? Colors.white54 : Colors.black45,
+                color: isDark ? Colors.white54 : AppColors.textTertiaryLight,
               ),
             ),
           ],

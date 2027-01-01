@@ -44,6 +44,18 @@ class WcagAudit {
     return hsl.toColor();
   }
 
+  /// [gradient] deepened until white text reads on every part of it.
+  static LinearGradient readableGradient(LinearGradient gradient) =>
+      LinearGradient(
+        begin: gradient.begin,
+        end: gradient.end,
+        stops: gradient.stops,
+        colors: [
+          for (final color in gradient.colors)
+            readableInk(color, isDark: false),
+        ],
+      );
+
   static bool hasMinimumTapTarget(Size size) {
     return size.width >= minTapTargetDp && size.height >= minTapTargetDp;
   }

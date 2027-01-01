@@ -136,14 +136,12 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
           isDark: isDark,
           onPressed: () => _goTo(_Step.question),
         ),
-        _Step.question =>
-          _answered
-              ? LessonNextBar(
-                  label: l10n.nextButton,
-                  isDark: isDark,
-                  onPressed: () => _goTo(_Step.done),
-                )
-              : null,
+        _Step.question => LessonNextBar(
+          label: l10n.nextButton,
+          isDark: isDark,
+          visible: _answered,
+          onPressed: () => _goTo(_Step.done),
+        ),
         _Step.done => LessonNextBar(
           label: l10n.continueLearning,
           isDark: isDark,

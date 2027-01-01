@@ -76,7 +76,7 @@ class EmailRequestForm extends StatelessWidget {
           l10n.magicCodeDescription,
           style: TextStyle(
             fontSize: 15,
-            color: isDark ? Colors.white54 : Colors.black45,
+            color: isDark ? Colors.white54 : AppColors.textTertiaryLight,
             height: 1.5,
           ),
         ).animate().fadeIn(delay: 200.ms, duration: 500.ms),

@@ -46,7 +46,7 @@ class ListeningQuestionCard extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(28),
           decoration: BoxDecoration(
-            gradient: AppColors.heroGradient,
+            gradient: AppColors.heroGradientDeep,
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
@@ -61,10 +61,10 @@ class ListeningQuestionCard extends StatelessWidget {
               Text(
                 question.promptLatin ??
                     'Listen and choose the correct meaning:',
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white.withValues(alpha: 0.85),
+                  color: Colors.white,
                 ),
                 textAlign: TextAlign.center,
               ),

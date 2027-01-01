@@ -258,7 +258,7 @@ class NextMilestoneCard extends ConsumerWidget {
                                         fontWeight: FontWeight.w500,
                                         color: isDark
                                             ? Colors.white54
-                                            : Colors.black45,
+                                            : AppColors.textTertiaryLight,
                                       ),
                                     ),
                                   ],
@@ -437,8 +437,8 @@ class NextMilestoneCard extends ConsumerWidget {
                                               fontSize: 9,
                                               fontWeight: FontWeight.w800,
                                               color: isDark
-                                                  ? Colors.white38
-                                                  : Colors.black38,
+                                                  ? AppColors.textTertiaryDark
+                                                  : AppColors.textTertiaryLight,
                                               letterSpacing: 0.3,
                                             ),
                                           ),

@@ -221,7 +221,7 @@ class DesktopRightPanel extends ConsumerWidget {
                 fontSize: 10.5,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.6,
-                color: isDark ? Colors.white38 : AppColors.webSlateLight,
+                color: isDark ? AppColors.textTertiaryDark : AppColors.webSlate,
               ),
             ),
             const SizedBox(height: 12),
@@ -485,8 +485,8 @@ class _StatTileState extends State<_StatTile> {
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
                 color: widget.isDark
-                    ? Colors.white.withValues(alpha: 0.45)
-                    : AppColors.webSlateLight,
+                    ? AppColors.textTertiaryDark
+                    : AppColors.webSlate,
               ),
             ),
           ],

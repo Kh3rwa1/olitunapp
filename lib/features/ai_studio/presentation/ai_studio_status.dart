@@ -110,7 +110,7 @@ class StudioStatusBadge extends StatelessWidget {
               label,
               style: TextStyle(
                 color: state == StudioLiveState.idle
-                    ? (isDark ? Colors.white54 : Colors.black45)
+                    ? (isDark ? Colors.white54 : AppColors.textTertiaryLight)
                     : color,
                 fontSize: 8.5,
                 fontWeight: FontWeight.w800,

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../core/ads/widgets/banner_ad_widget.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../../core/languages/providers/target_language_provider.dart';
@@ -25,6 +26,7 @@ import '../domain/lesson_progression.dart';
 import 'providers/lesson_progression_provider.dart';
 import 'widgets/lesson_block_detail/lesson_block_item_view.dart';
 import 'widgets/lesson_block_detail/lesson_block_top_nav_bar.dart';
+import 'widgets/lesson_block_detail/lesson_next_bar.dart';
 import 'widgets/category_lessons/locked_lesson_view.dart';
 import 'widgets/category_lessons/purchase_locked_lesson_view.dart';
 import 'widgets/lesson_block_widgets.dart';
@@ -464,12 +466,6 @@ class _LessonBlockDetailScreenState
                 end: Alignment.bottomRight,
               );
 
-        final isDesktopWeb =
-            kIsWeb ||
-            defaultTargetPlatform == TargetPlatform.macOS ||
-            defaultTargetPlatform == TargetPlatform.windows ||
-            defaultTargetPlatform == TargetPlatform.linux;
-
         final shortcuts = <ShortcutActivator, VoidCallback>{
           const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
               _goToNext(contentBlocks.length),
@@ -492,8 +488,11 @@ class _LessonBlockDetailScreenState
             focusNode: _focusNode,
             autofocus: true,
             child: Scaffold(
-              bottomNavigationBar: const BannerAdWidget(
-                placement: 'lesson_block_bottom',
+              bottomNavigationBar: _buildBottomBar(
+                contentBlocks,
+                safeIndex,
+                isDark,
+                lesson,
               ),
               body: AnimatedContainer(
                 duration: const Duration(milliseconds: 500),
@@ -506,7 +505,12 @@ class _LessonBlockDetailScreenState
                         controller: _pageController,
                         onPageChanged: _onPageChanged,
                         itemCount: contentBlocks.length,
-                        physics: _resolveScrollPhysics(currentBlock, safeIndex),
+                        physics:
+                            _isTypingActive(
+                              _typingArgs(currentBlock, safeIndex),
+                            )
+                            ? const NeverScrollableScrollPhysics()
+                            : const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
                           final block = contentBlocks[index];
                           final pageRawColor =
@@ -542,32 +546,7 @@ class _LessonBlockDetailScreenState
                         },
                       ),
                     ),
-                    if (isDesktopWeb && safeIndex > 0)
-                      Positioned(
-                        left: 24,
-                        top: 0,
-                        bottom: 0,
-                        child: Center(
-                          child: IconButton.filledTonal(
-                            tooltip: 'Previous block (Left arrow)',
-                            onPressed: _goToPrevious,
-                            icon: const Icon(Icons.arrow_back_ios_new_rounded),
-                          ),
-                        ),
-                      ),
-                    if (isDesktopWeb && safeIndex < contentBlocks.length - 1)
-                      Positioned(
-                        right: 24,
-                        top: 0,
-                        bottom: 0,
-                        child: Center(
-                          child: IconButton.filledTonal(
-                            tooltip: 'Next block (Right arrow / Enter)',
-                            onPressed: () => _goToNext(contentBlocks.length),
-                            icon: const Icon(Icons.arrow_forward_ios_rounded),
-                          ),
-                        ),
-                      ),
+                    ..._buildSideArrows(safeIndex, contentBlocks.length),
                     Positioned(
                       top: MediaQuery.paddingOf(context).top + 8,
                       left: 0,

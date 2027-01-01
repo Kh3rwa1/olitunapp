@@ -75,7 +75,7 @@ class _StartLearningButtonState extends ConsumerState<StartLearningButton> {
         onPressed: _isLoading ? null : _start,
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.primaryDark,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.elevatedButtonFg,
           disabledBackgroundColor: AppColors.primaryDark,
           minimumSize: const Size.fromHeight(60),
           shape: RoundedRectangleBorder(
@@ -88,7 +88,7 @@ class _StartLearningButtonState extends ConsumerState<StartLearningButton> {
                 width: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  color: Colors.white,
+                  color: AppColors.elevatedButtonFg,
                 ),
               )
             : Text(

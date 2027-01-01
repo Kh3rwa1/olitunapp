@@ -103,6 +103,10 @@ class AppTheme {
     required Color snackBarBg,
     required Color disabledText,
   }) {
+    // The bright brand green is unreadable as text on a light surface.
+    final brandText = brightness == Brightness.light
+        ? AppColors.brandTextLight
+        : AppColors.primary;
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
@@ -157,7 +161,7 @@ class AppTheme {
       // Outlined Button Theme
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: brandText,
           side: const BorderSide(color: AppColors.primary, width: 1.5),
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
           shape: RoundedRectangleBorder(
@@ -175,7 +179,7 @@ class AppTheme {
       // Text Button Theme
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: brandText,
           textStyle: const TextStyle(
             fontFamily: _fontFamily,
             fontFamilyFallback: _fontFallback,

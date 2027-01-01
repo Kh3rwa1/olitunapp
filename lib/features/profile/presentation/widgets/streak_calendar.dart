@@ -108,7 +108,9 @@ class StreakCalendar extends ConsumerWidget {
                     icon: const Icon(Icons.play_arrow_rounded, size: 18),
                     label: Text(l10n.streakStartLearning),
                     style: TextButton.styleFrom(
-                      foregroundColor: AppColors.primary,
+                      foregroundColor: isDark
+                          ? AppColors.primary
+                          : AppColors.brandTextLight,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       minimumSize: const Size(44, 44),
                     ),

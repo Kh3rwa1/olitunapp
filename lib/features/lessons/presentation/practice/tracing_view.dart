@@ -170,23 +170,23 @@ class _TracingViewState extends State<TracingView>
     return null;
   }
 
-  String _feedbackText() {
+  String _feedbackText(AppLocalizations l10n) {
     if (_showCelebration) {
-      return 'Great trace. Moving to the next one...';
+      return l10n.traceHintDone;
     }
     if (_points.isEmpty) {
-      return 'Tap the start point and trace the shape';
+      return l10n.traceHintStart;
     }
     if (_score.startAccuracy < 0.45) {
-      return 'Start closer to the glowing dot, then follow the path';
+      return l10n.traceHintCloserStart;
     }
     if (_score.precision < 0.58) {
-      return 'Stay closer to the guide line';
+      return l10n.traceHintStayClose;
     }
     if (_score.coverage < TraceScore.autoAdvanceCoverage) {
-      return 'Good start. Keep tracing to finish the shape';
+      return l10n.traceHintKeepGoing;
     }
-    return 'Nice control. Complete the last bit cleanly';
+    return l10n.traceHintAlmost;
   }
 
   Offset? _getStartPoint(double boardSize) {
@@ -354,15 +354,16 @@ class _TracingViewState extends State<TracingView>
           ),
           const SizedBox(height: 8),
           Text(
-            AppLocalizations.of(
-              context,
-            )!.traceAccuracy(_feedbackText(), (_progress * 100).round()),
+            AppLocalizations.of(context)!.traceAccuracy(
+              _feedbackText(AppLocalizations.of(context)!),
+              (_progress * 100).round(),
+            ),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: _showCelebration
-                  ? AppColors.primary
+                  ? (isDark ? AppColors.primary : AppColors.brandTextLight)
                   : (isDark ? Colors.white70 : Colors.black54),
             ),
           ),
@@ -404,7 +405,11 @@ class _TracingViewState extends State<TracingView>
               FilledButton.icon(
                 onPressed: _clearCanvas,
                 icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                label: Text(_showCelebration ? 'Try Again' : 'Clear'),
+                label: Text(
+                  _showCelebration
+                      ? AppLocalizations.of(context)!.tryAgain
+                      : AppLocalizations.of(context)!.clear,
+                ),
                 style: FilledButton.styleFrom(
                   backgroundColor: isDark
                       ? AppColors.darkSurfaceElevated
@@ -455,6 +460,8 @@ class _CelebrationOverlayState extends State<_CelebrationOverlay>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? AppColors.primary : AppColors.brandTextLight;
     return AnimatedBuilder(
       animation: _scaleAnimation,
       builder: (context, child) {
@@ -472,10 +479,10 @@ class _CelebrationOverlayState extends State<_CelebrationOverlay>
                 const SizedBox(height: 12),
                 Text(
                   AppLocalizations.of(context)!.niceWork,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
-                    color: AppColors.primary,
+                    color: textColor,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -484,7 +491,7 @@ class _CelebrationOverlayState extends State<_CelebrationOverlay>
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary.withValues(alpha: 0.8),
+                    color: textColor,
                   ),
                 ),
               ],

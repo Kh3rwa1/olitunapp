@@ -74,6 +74,9 @@ class LearningAnalyticsEvents {
   static const guestStartFailed = 'guest_start_failed';
   static const onboardingViewed = 'onboarding_viewed';
 
+  /// metadata.step: meet, trace, question or done.
+  static const firstLetterStep = 'first_letter_step';
+
   // Audio playback funnel (spec §16 — multilingual audio phases)
   static const targetAudioPlayed = 'target_audio_played';
   static const targetSlowAudioPlayed = 'target_slow_audio_played';

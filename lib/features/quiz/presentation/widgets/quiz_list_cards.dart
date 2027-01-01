@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import '../../../../core/accessibility/wcag_audit.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/models/content_models.dart';
 import '../../../../shared/widgets/bento_grid.dart';
@@ -219,10 +220,15 @@ class BentoQuizCard extends StatelessWidget {
     Icons.quiz_rounded,
   ];
 
+  /// Room for a three-line title, growing with the reader's text size.
+  static double phoneHeight(BuildContext context) =>
+      136 + MediaQuery.textScalerOf(context).scale(78);
+
   @override
   Widget build(BuildContext context) {
     final badgeColor = _badgeColors[index % 4];
     final icon = _icons[index % 4];
+    final ink = WcagAudit.readableInk(badgeColor, isDark: isDark);
 
     return BentoCell(
       padding: const EdgeInsets.all(16),
@@ -258,8 +264,8 @@ class BentoQuizCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
 
-          // Title
-          Flexible(
+          // Title: takes all the free height.
+          Expanded(
             child: Text(
               quiz.title ?? 'Quiz ${index + 2}',
               style: TextStyle(
@@ -267,7 +273,7 @@ class BentoQuizCard extends StatelessWidget {
                 fontWeight: FontWeight.w800,
                 color: isDark ? Colors.white : Colors.black87,
               ),
-              maxLines: 2,
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -289,12 +295,12 @@ class BentoQuizCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white54 : badgeColor,
+                color: isDark ? Colors.white70 : ink,
               ),
             ),
           ),
 
-          const Spacer(),
+          const SizedBox(height: 8),
 
           // Level + Arrow
           Row(
@@ -313,11 +319,7 @@ class BentoQuizCard extends StatelessWidget {
                       : badgeColor.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(
-                  Icons.play_arrow_rounded,
-                  size: 18,
-                  color: badgeColor,
-                ),
+                child: Icon(Icons.play_arrow_rounded, size: 18, color: ink),
               ),
             ],
           ),

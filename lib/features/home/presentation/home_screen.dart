@@ -97,7 +97,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
-  /// Setup ends in the first lesson, not on a dashboard. Home stays
+  /// Setup ends in the first letter, not on a dashboard. Home stays
   /// underneath, so Back works. Someone signing back in to an account with
   /// progress, or who already opened something else, is left alone.
   void _openFirstLesson(LessonEntity lesson, {required bool isNewLearner}) {
@@ -105,7 +105,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (!mounted || !ref.read(openFirstLessonProvider)) return;
       ref.read(openFirstLessonProvider.notifier).state = false;
       if (isNewLearner && (ModalRoute.of(context)?.isCurrent ?? false)) {
-        context.push('/lesson/${lesson.id}/block/0');
+        context.push('/first-letter/${lesson.id}');
       }
     });
   }
@@ -298,7 +298,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           style: TextStyle(
                             color: isDark
                                 ? Colors.white
-                                : AppColors.primaryDark,
+                                : AppColors.brandTextLight,
                             fontWeight: FontWeight.w800,
                             fontSize: 14,
                           ),
@@ -307,7 +307,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       const SizedBox(width: 8),
                       Icon(
                         Icons.chevron_right_rounded,
-                        color: isDark ? Colors.white70 : AppColors.primaryDark,
+                        color: isDark
+                            ? Colors.white70
+                            : AppColors.brandTextLight,
                         size: 20,
                       ),
                     ],

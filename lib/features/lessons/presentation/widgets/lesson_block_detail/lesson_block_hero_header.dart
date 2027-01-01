@@ -18,6 +18,7 @@ class LessonBlockHeroHeader extends StatelessWidget {
     required this.glyph,
     required this.isLongText,
     required this.animationUrl,
+    this.heroLetter,
     this.fontFamily,
   });
 
@@ -28,6 +29,10 @@ class LessonBlockHeroHeader extends StatelessWidget {
   final Color blendColor;
   final String displayText;
   final String glyph;
+
+  /// The single letter this step teaches, shown large instead of the faint
+  /// background [glyph].
+  final String? heroLetter;
   final bool isLongText;
   final String? animationUrl;
   final String? fontFamily;
@@ -41,6 +46,51 @@ class LessonBlockHeroHeader extends StatelessWidget {
     final titleTextColor = (animationUrl != null)
         ? Colors.white
         : (isDark ? Colors.white : AppColors.textPrimaryLight);
+
+    final letter = heroLetter;
+    if (animationUrl == null && (letter != null || glyph.isEmpty)) {
+      // No picture: the title flows below the top bar at its own height, so
+      // it can neither leave an empty gap nor run into the letter.
+      return Padding(
+        padding: EdgeInsets.fromLTRB(
+          24,
+          MediaQuery.paddingOf(context).top + 96,
+          24,
+          12,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (letter != null) ...[
+              // The card below already reads this letter out.
+              ExcludeSemantics(
+                child: Text(
+                  letter,
+                  textAlign: TextAlign.center,
+                  textScaler: TextScaler.noScaling,
+                  style: TextStyle(
+                    fontSize: topHeight * 0.4,
+                    fontWeight: FontWeight.w900,
+                    fontFamily: fontFamily,
+                    color: titleTextColor,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+            ],
+            Text(
+              displayText,
+              style: TextStyle(
+                fontSize: isLongText ? 20 : 32,
+                fontWeight: FontWeight.w900,
+                color: titleTextColor,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
 
     return Container(
       height: topHeight,

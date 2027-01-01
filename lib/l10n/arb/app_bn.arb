@@ -722,7 +722,7 @@
     "morePaths": "আরও পথ",
     "plusTenXp": "+10 XP",
     "strokeOrderHint": "স্ট্রোক ক্রম মনে রাখার চেষ্টা করুন",
-    "traceAccuracy": "{feedback}  Accuracy: {percent}%",
+    "traceAccuracy": "{feedback}  নির্ভুলতা: {percent}%",
     "niceWork": "চমৎকার!",
     "youScoredOutOf": "You scored {score} out of {total}",
     "percentFormat": "{percent}%",
@@ -746,7 +746,7 @@
     "audioPlaybackHint": "অডিও চালাতে ট্যাপ করুন",
     "finishReviewing": "পর্যালোচনা শেষ করুন",
     "takeQuizNow": "এখনই কুইজ নিন",
-    "stepOfTotal": "STEP {step} OF {total}",
+    "stepOfTotal": "ধাপ {step} / {total}",
     "checkConnectionPeriod": "আপনার সংযোগ যাচাই করুন এবং আবার চেষ্টা করুন।",
     "sentencePronunciation": "Pronunciation: {pronunciation}",
     "santaliLearner": "সাঁওতালি শিক্ষার্থী",
@@ -1334,5 +1334,16 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "nextButton": "পরবর্তী",
+    "firstLetterMeet": "আপনার প্রথম ওলচিকি অক্ষর",
+    "firstLetterTrace": "আঙুল দিয়ে ট্রেস করুন",
+    "firstLetterQuestion": "আপনি এইমাত্র কোন অক্ষর শিখলেন?",
+    "firstLetterDone": "আপনি আপনার প্রথম ওলচিকি অক্ষর শিখে ফেলেছেন!",
+    "traceHintStart": "শুরুর বিন্দু ছুঁয়ে আকারটির উপর আঙুল চালান",
+    "traceHintCloserStart": "জ্বলজ্বলে বিন্দুর কাছ থেকে শুরু করে রেখা ধরে চলুন",
+    "traceHintStayClose": "রেখার আরও কাছে থাকুন",
+    "traceHintKeepGoing": "ভালো শুরু। আকার শেষ না হওয়া পর্যন্ত চালিয়ে যান",
+    "traceHintAlmost": "খুব ভালো। আর একটু বাকি",
+    "traceHintDone": "দারুণ হয়েছে!"
 }

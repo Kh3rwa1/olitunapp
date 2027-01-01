@@ -326,7 +326,9 @@ class ProfileHeroCard extends ConsumerWidget {
                     style: AppTypography.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: isDark
+                          ? AppColors.primary
+                          : AppColors.brandTextLight,
                     ),
                   ),
                 ],

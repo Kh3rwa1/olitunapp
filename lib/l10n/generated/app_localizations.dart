@@ -4027,6 +4027,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{stars} stars · {minutes} min logged'**
   String dailyPracticeSummaryStars(int stars, int minutes);
+
+  /// No description provided for @nextButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextButton;
+
+  /// No description provided for @firstLetterMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first Ol Chiki letter'**
+  String get firstLetterMeet;
+
+  /// No description provided for @firstLetterTrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace it with your finger'**
+  String get firstLetterTrace;
+
+  /// No description provided for @firstLetterQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which letter did you just learn?'**
+  String get firstLetterQuestion;
+
+  /// No description provided for @firstLetterDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You learned your first Ol Chiki letter!'**
+  String get firstLetterDone;
+
+  /// No description provided for @traceHintStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the start point and trace the shape'**
+  String get traceHintStart;
+
+  /// No description provided for @traceHintCloserStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start closer to the glowing dot, then follow the path'**
+  String get traceHintCloserStart;
+
+  /// No description provided for @traceHintStayClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay closer to the guide line'**
+  String get traceHintStayClose;
+
+  /// No description provided for @traceHintKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Good start. Keep tracing to finish the shape'**
+  String get traceHintKeepGoing;
+
+  /// No description provided for @traceHintAlmost.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice control. Complete the last bit cleanly'**
+  String get traceHintAlmost;
+
+  /// No description provided for @traceHintDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Great trace!'**
+  String get traceHintDone;
 }
 
 class _AppLocalizationsDelegate

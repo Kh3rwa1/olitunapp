@@ -436,9 +436,8 @@ class _AiTranslatorScreenState extends ConsumerState<AiTranslatorScreen> {
                 child: IgnorePointer(
                   ignoring: !_showTranslateButton,
                   child: DuoButton(
-                    text: _isLoading
-                        ? 'MAGIC IN PROGRESS...'
-                        : 'TRANSLATE MAGIC',
+                    text: AppLocalizations.of(context)!.aiStudioToolTranslate,
+                    isLoading: _isLoading,
                     onPressed: _translate,
                     height: 60,
                     borderRadius: 20,

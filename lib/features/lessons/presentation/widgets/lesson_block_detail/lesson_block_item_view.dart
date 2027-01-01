@@ -226,6 +226,15 @@ class LessonBlockItemView extends ConsumerWidget {
         ? cleanScript.characters.first
         : '';
 
+    // "ᱚ" or "ᱚ - ᱚᱞ" teaches one letter: show that letter big.
+    final heroLetter =
+        visualMediaUrl == null &&
+            RegExp(
+              r'^[\u1C50-\u1C7F](\s*$|\s*[-–—:=]\s*\S)',
+            ).hasMatch(cleanScript)
+        ? cleanScript.characters.first
+        : null;
+
     final displayText = display.title;
     final isLongText = displayText.length > 18 || displayText.contains('\n');
 
@@ -280,6 +289,7 @@ class LessonBlockItemView extends ConsumerWidget {
                     blendColor: blendColor,
                     displayText: displayText,
                     glyph: glyph,
+                    heroLetter: heroLetter,
                     isLongText: isLongText,
                     animationUrl: visualMediaUrl,
                     fontFamily: manifest.primaryFontFamily,

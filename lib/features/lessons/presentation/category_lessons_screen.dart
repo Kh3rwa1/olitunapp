@@ -567,7 +567,9 @@ class _CategoryLessonsScreenState extends ConsumerState<CategoryLessonsScreen> {
                         icon: const Icon(Icons.refresh_rounded),
                         label: Text(AppLocalizations.of(context)!.retry),
                         style: TextButton.styleFrom(
-                          foregroundColor: AppColors.primary,
+                          foregroundColor: isDark
+                              ? AppColors.primary
+                              : AppColors.brandTextLight,
                         ),
                       ),
                     ],

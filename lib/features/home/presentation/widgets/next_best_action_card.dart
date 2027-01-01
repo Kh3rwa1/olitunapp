@@ -167,6 +167,8 @@ class NextBestActionCard extends ConsumerWidget {
       };
     }
 
+    // White on the light-mode green is only 1.9:1.
+    final onCard = isDark ? Colors.white : AppColors.elevatedButtonFg;
     final card = Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -197,7 +199,7 @@ class NextBestActionCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(icon, color: Colors.white.withValues(alpha: 0.9), size: 18),
+              Icon(icon, color: onCard, size: 18),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -208,7 +210,7 @@ class NextBestActionCard extends ConsumerWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.2,
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: onCard,
                   ),
                 ),
               ),
@@ -219,12 +221,12 @@ class NextBestActionCard extends ConsumerWidget {
             title,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.4,
               height: 1.15,
-              color: Colors.white,
+              color: onCard,
             ),
           ),
           const SizedBox(height: 6),
@@ -236,7 +238,7 @@ class NextBestActionCard extends ConsumerWidget {
               fontSize: 14,
               height: 1.4,
               fontWeight: FontWeight.w500,
-              color: Colors.white.withValues(alpha: 0.88),
+              color: onCard,
             ),
           ),
           const SizedBox(height: 18),

@@ -1418,7 +1418,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String traceAccuracy(String feedback, int percent) {
-    return '$feedback  Accuracy: $percent%';
+    return '$feedback  ସଠିକତା: $percent%';
   }
 
   @override
@@ -1502,7 +1502,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String stepOfTotal(int step, int total) {
-    return 'STEP $step OF $total';
+    return 'ପଦକ୍ଷେପ $step / $total';
   }
 
   @override
@@ -2234,4 +2234,38 @@ class AppLocalizationsOr extends AppLocalizations {
   String dailyPracticeSummaryStars(int stars, int minutes) {
     return '+$stars ଷ୍ଟାର · $minutes ମିନିଟ୍ ଲେଖାଗଲା';
   }
+
+  @override
+  String get nextButton => 'ପରବର୍ତ୍ତୀ';
+
+  @override
+  String get firstLetterMeet => 'ଆପଣଙ୍କ ପ୍ରଥମ ଓଲଚିକି ଅକ୍ଷର';
+
+  @override
+  String get firstLetterTrace => 'ଆଙ୍ଗୁଠିରେ ଟ୍ରେସ୍ କରନ୍ତୁ';
+
+  @override
+  String get firstLetterQuestion => 'ଆପଣ ଏବେ କେଉଁ ଅକ୍ଷର ଶିଖିଲେ?';
+
+  @override
+  String get firstLetterDone => 'ଆପଣ ନିଜର ପ୍ରଥମ ଓଲଚିକି ଅକ୍ଷର ଶିଖିଲେ!';
+
+  @override
+  String get traceHintStart => 'ଆରମ୍ଭ ବିନ୍ଦୁ ଛୁଇଁ ଆକୃତି ଉପରେ ଆଙ୍ଗୁଠି ଚଲାନ୍ତୁ';
+
+  @override
+  String get traceHintCloserStart =>
+      'ଚମକୁଥିବା ବିନ୍ଦୁ ପାଖରୁ ଆରମ୍ଭ କରି ରେଖା ଅନୁସରଣ କରନ୍ତୁ';
+
+  @override
+  String get traceHintStayClose => 'ରେଖାର ଆହୁରି ପାଖରେ ରୁହନ୍ତୁ';
+
+  @override
+  String get traceHintKeepGoing => 'ଭଲ ଆରମ୍ଭ। ଆକୃତି ଶେଷ ହେବା ପର୍ଯ୍ୟନ୍ତ ଚଲାନ୍ତୁ';
+
+  @override
+  String get traceHintAlmost => 'ବହୁତ ଭଲ। ଆଉ ଟିକିଏ ବାକି ଅଛି';
+
+  @override
+  String get traceHintDone => 'ବହୁତ ସୁନ୍ଦର!';
 }

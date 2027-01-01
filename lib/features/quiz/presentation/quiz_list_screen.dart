@@ -134,9 +134,12 @@ class QuizListScreen extends ConsumerWidget {
                                         ResponsiveLayout.gridColumns(context),
                                     mainAxisSpacing: 16,
                                     crossAxisSpacing: 16,
-                                    childAspectRatio: isDesktop
-                                        ? 1.1
-                                        : (isTablet ? 1.0 : 0.88),
+                                    childAspectRatio: isDesktop ? 1.1 : 1.0,
+                                    // Narrow phone cards are sized by their
+                                    // text, so long titles are not cut.
+                                    mainAxisExtent: isDesktop || isTablet
+                                        ? null
+                                        : BentoQuizCard.phoneHeight(context),
                                   ),
                               itemCount: activeQuizzes.length - 1,
                               itemBuilder: (context, index) {

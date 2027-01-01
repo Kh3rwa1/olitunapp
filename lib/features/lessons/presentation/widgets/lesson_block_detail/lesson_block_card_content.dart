@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:itun/core/accessibility/wcag_audit.dart';
 import 'package:itun/core/ads/widgets/native_ad_widget.dart';
 import 'package:itun/core/languages/ol_chiki_multilingual_helper.dart';
 import 'package:itun/core/languages/providers/target_language_provider.dart';
@@ -103,6 +104,12 @@ class LessonBlockCardContent extends ConsumerWidget {
     final blockAudioId =
         '${block.textOlChiki ?? block.textLatin ?? block.type}_$index';
     final isThisPlaying = isAudioPlaying && playingId == blockAudioId;
+    final ink = WcagAudit.readableInk(accentColor, isDark: isDark);
+    // Listening is secondary: the lesson's one bright button is Next.
+    final quietSurface = isDark
+        ? AppColors.darkSurfaceElevated
+        : AppColors.lightSurfaceVariant;
+    final onQuiet = isDark ? Colors.white : AppColors.textPrimaryLight;
     final isTest = !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
 
     // Side gutter on phones: the card used to touch both screen edges.
@@ -180,7 +187,7 @@ class LessonBlockCardContent extends ConsumerWidget {
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 1.6,
-                                    color: accentColor,
+                                    color: ink,
                                   ),
                                 ),
                               ),
@@ -192,7 +199,7 @@ class LessonBlockCardContent extends ConsumerWidget {
                                       ? Icons.graphic_eq_rounded
                                       : Icons.volume_up_rounded,
                                   size: 13,
-                                  color: accentColor,
+                                  color: ink,
                                 ),
                               ],
                             ],
@@ -205,7 +212,7 @@ class LessonBlockCardContent extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: _resolveFontSize(targetScriptText),
                               fontWeight: FontWeight.w900,
-                              color: isDark ? Colors.white : accentColor,
+                              color: isDark ? Colors.white : ink,
                               fontFamily:
                                   (cleanOlChiki.isNotEmpty ||
                                       manifest.code != 'sat')
@@ -272,7 +279,7 @@ class LessonBlockCardContent extends ConsumerWidget {
                     children: [
                       if (block.audioUrl != null && block.audioUrl!.isNotEmpty)
                         Tactile3DButton(
-                          color: accentColor,
+                          color: quietSurface,
                           onPressed: () =>
                               onPlayAudio(block.audioUrl!, blockAudioId),
                           child: Row(
@@ -282,7 +289,7 @@ class LessonBlockCardContent extends ConsumerWidget {
                                 isThisPlaying
                                     ? Icons.graphic_eq_rounded
                                     : Icons.volume_up_rounded,
-                                color: Colors.white,
+                                color: onQuiet,
                               ),
                               const SizedBox(width: 12),
                               Flexible(
@@ -290,10 +297,10 @@ class LessonBlockCardContent extends ConsumerWidget {
                                   buttonText,
                                   overflow: TextOverflow.ellipsis,
                                   maxLines: 1,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w900,
-                                    color: Colors.white,
+                                    color: onQuiet,
                                     letterSpacing: 0.5,
                                   ),
                                 ),
@@ -365,25 +372,22 @@ class LessonBlockCardContent extends ConsumerWidget {
                       if ((block.audioUrl == null || block.audioUrl!.isEmpty) &&
                           (!isEligibleForTyping || typingPracticeArgs == null))
                         Tactile3DButton(
-                          color: accentColor,
+                          color: quietSurface,
                           onPressed: null,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(
-                                Icons.volume_off_rounded,
-                                color: Colors.white,
-                              ),
+                              Icon(Icons.volume_off_rounded, color: onQuiet),
                               const SizedBox(width: 12),
                               Flexible(
                                 child: Text(
                                   buttonText,
                                   overflow: TextOverflow.ellipsis,
                                   maxLines: 1,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w900,
-                                    color: Colors.white,
+                                    color: onQuiet,
                                     letterSpacing: 0.5,
                                   ),
                                 ),

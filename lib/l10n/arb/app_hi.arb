@@ -722,7 +722,7 @@
     "morePaths": "और रास्ते",
     "plusTenXp": "+10 XP",
     "strokeOrderHint": "स्ट्रोक क्रम याद रखने का प्रयास करें",
-    "traceAccuracy": "{feedback}  Accuracy: {percent}%",
+    "traceAccuracy": "{feedback}  सटीकता: {percent}%",
     "niceWork": "बढ़िया!",
     "youScoredOutOf": "You scored {score} out of {total}",
     "percentFormat": "{percent}%",
@@ -746,7 +746,7 @@
     "audioPlaybackHint": "ऑडियो चलाने के लिए टैप करें",
     "finishReviewing": "समीक्षा समाप्त करें",
     "takeQuizNow": "अभी क्विज़ लें",
-    "stepOfTotal": "STEP {step} OF {total}",
+    "stepOfTotal": "चरण {step} / {total}",
     "checkConnectionPeriod": "अपना कनेक्शन जाँचें और पुनः प्रयास करें।",
     "sentencePronunciation": "Pronunciation: {pronunciation}",
     "santaliLearner": "संताली सीखने वाला",
@@ -1334,5 +1334,16 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "nextButton": "आगे",
+    "firstLetterMeet": "आपका पहला ओलचिकी अक्षर",
+    "firstLetterTrace": "इसे उँगली से ट्रेस करें",
+    "firstLetterQuestion": "आपने अभी कौन सा अक्षर सीखा?",
+    "firstLetterDone": "आपने अपना पहला ओलचिकी अक्षर सीख लिया!",
+    "traceHintStart": "शुरुआती बिंदु छूकर आकार पर उँगली चलाएँ",
+    "traceHintCloserStart": "चमकते बिंदु के पास से शुरू करें, फिर रेखा पर चलें",
+    "traceHintStayClose": "रेखा के और पास रहें",
+    "traceHintKeepGoing": "अच्छी शुरुआत। आकार पूरा होने तक चलते रहें",
+    "traceHintAlmost": "बहुत अच्छे। बस थोड़ा सा बाकी है",
+    "traceHintDone": "बहुत बढ़िया!"
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:itun/shared/widgets/buttons/pressable_button.dart';
 import 'package:itun/features/home/presentation/screens/ai_translator_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:itun/core/storage/hive_service.dart';
@@ -27,6 +28,6 @@ void main() {
 
     expect(find.text('AI Translator'), findsOneWidget);
     expect(find.text('Speak With\nConfidence'), findsOneWidget);
-    expect(find.text('TRANSLATE MAGIC'), findsOneWidget);
+    expect(find.widgetWithText(DuoButton, 'Translate'), findsOneWidget);
   });
 }

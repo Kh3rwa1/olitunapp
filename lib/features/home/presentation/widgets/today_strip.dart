@@ -144,7 +144,7 @@ class _Pill extends StatelessWidget {
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : AppColors.primaryDark,
+              color: isDark ? Colors.white : AppColors.brandTextLight,
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:itun/features/quiz/presentation/widgets/quiz_list_cards.dart';
@@ -99,4 +100,51 @@ void main() {
       expect(find.byIcon(Icons.spellcheck_rounded), findsOneWidget);
     },
   );
+
+  for (final title in [
+    'Greetings & Basics Quiz',
+    'Family & Relationship Quiz',
+  ]) {
+    testWidgets('BentoQuizCard never cuts "$title" on a small phone', (
+      tester,
+    ) async {
+      final quiz = _quiz();
+      await tester.pumpWidget(
+        _wrap(
+          Align(
+            alignment: Alignment.topLeft,
+            child: Builder(
+              builder: (context) => SizedBox(
+                // Two columns on a 360dp phone.
+                width: 152,
+                height: BentoQuizCard.phoneHeight(context),
+                child: BentoQuizCard(
+                  quiz: QuizModel(
+                    id: 'q',
+                    categoryId: quiz.categoryId,
+                    title: title,
+                    level: quiz.level,
+                    questions: quiz.questions,
+                  ),
+                  index: 1,
+                  isDark: false,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(of: find.text(title), matching: find.byType(RichText)),
+      );
+      expect(paragraph.didExceedMaxLines, isFalse);
+      expect(
+        paragraph.size.height,
+        greaterThanOrEqualTo(
+          paragraph.getMaxIntrinsicHeight(paragraph.size.width) - 0.5,
+        ),
+      );
+    });
+  }
 }

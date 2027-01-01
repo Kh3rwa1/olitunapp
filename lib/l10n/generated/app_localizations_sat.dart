@@ -2228,4 +2228,39 @@ class AppLocalizationsSat extends AppLocalizations {
   String dailyPracticeSummaryStars(int stars, int minutes) {
     return '+$stars ᱤᱯᱤᱞ · $minutes ᱢᱤᱱᱤᱴ ᱚᱞ ᱮᱱᱟ';
   }
+
+  @override
+  String get nextButton => 'ᱫᱚᱥᱟᱨ';
+
+  @override
+  String get firstLetterMeet => 'ᱯᱩᱭᱞᱩ ᱚᱞ ᱪᱤᱠᱤ ᱟᱠᱷᱚᱨ';
+
+  @override
+  String get firstLetterTrace => 'Trace it with your finger';
+
+  @override
+  String get firstLetterQuestion => 'Which letter did you just learn?';
+
+  @override
+  String get firstLetterDone => 'You learned your first Ol Chiki letter!';
+
+  @override
+  String get traceHintStart => 'Tap the start point and trace the shape';
+
+  @override
+  String get traceHintCloserStart =>
+      'Start closer to the glowing dot, then follow the path';
+
+  @override
+  String get traceHintStayClose => 'Stay closer to the guide line';
+
+  @override
+  String get traceHintKeepGoing =>
+      'Good start. Keep tracing to finish the shape';
+
+  @override
+  String get traceHintAlmost => 'Nice control. Complete the last bit cleanly';
+
+  @override
+  String get traceHintDone => 'Great trace!';
 }

@@ -1,12 +1,12 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:itun/core/accessibility/wcag_audit.dart';
 import 'package:itun/core/theme/app_colors.dart';
 import '../../../../../l10n/generated/app_localizations.dart';
 
-/// Floating circular icon button with blur effect.
+/// Circular icon button for the lesson's top bar.
 class LessonBlockFloatingButton extends StatelessWidget {
   const LessonBlockFloatingButton({
     super.key,
@@ -21,23 +21,18 @@ class LessonBlockFloatingButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(50),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.18),
-            shape: BoxShape.circle,
-          ),
-          child: IconButton(
-            icon: Icon(icon, color: Colors.white, size: 22),
-            tooltip: tooltip,
-            onPressed: onPressed,
-            padding: const EdgeInsets.all(11),
-            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-          ),
-        ),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return IconButton(
+      icon: Icon(icon, size: 22),
+      tooltip: tooltip,
+      onPressed: onPressed,
+      padding: const EdgeInsets.all(11),
+      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+      style: IconButton.styleFrom(
+        foregroundColor: isDark ? Colors.white : AppColors.textPrimaryLight,
+        backgroundColor: isDark
+            ? Colors.white.withValues(alpha: 0.12)
+            : AppColors.lightSurfaceVariant,
       ),
     );
   }
@@ -90,9 +85,8 @@ class LessonBlockTopNavBar extends ConsumerWidget {
             vertical: 10,
           ),
           decoration: BoxDecoration(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.35)
-                : Colors.white.withValues(alpha: 0.82),
+            // Opaque: lesson text scrolls underneath.
+            color: isDark ? AppColors.darkSurfaceElevated : Colors.white,
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
               color: isDark
@@ -133,26 +127,35 @@ class LessonBlockTopNavBar extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          AppLocalizations.of(
-                            context,
-                          )!.stepOfTotal(currentStep + 1, totalSteps),
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.2,
-                            color: isDark ? Colors.white60 : AppColors.webSlate,
+                        Expanded(
+                          child: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.stepOfTotal(currentStep + 1, totalSteps),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.2,
+                              color: isDark
+                                  ? Colors.white60
+                                  : AppColors.webSlate,
+                            ),
                           ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         Text(
                           '${(progress * 100).round()}%',
                           style: TextStyle(
                             fontFamily: 'Inter',
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            color: accentColor,
+                            color: WcagAudit.readableInk(
+                              accentColor,
+                              isDark: isDark,
+                            ),
                           ),
                         ),
                       ],

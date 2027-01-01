@@ -1,5 +1,8 @@
-import 'dart:ui';
 import 'dart:math' as math;
+
+import 'package:flutter/painting.dart';
+
+import '../theme/app_colors.dart';
 
 class WcagAudit {
   const WcagAudit._();
@@ -23,6 +26,22 @@ class WcagAudit {
 
   static bool passesLargeText(Color foreground, Color background) {
     return contrastRatio(foreground, background) >= largeTextContrast;
+  }
+
+  /// [accent] as a text colour: the same hue, darkened on light surfaces (or
+  /// lightened on dark ones) until it reads. The margin over
+  /// [normalTextContrast] covers the pale tints text often sits on.
+  static Color readableInk(Color accent, {required bool isDark}) {
+    final surface = isDark
+        ? AppColors.darkSurfaceElevated
+        : AppColors.lightSurface;
+    var hsl = HSLColor.fromColor(accent.withValues(alpha: 1));
+    while (contrastRatio(hsl.toColor(), surface) < normalTextContrast + 0.7) {
+      final next = hsl.lightness + (isDark ? 0.02 : -0.02);
+      if (next <= 0 || next >= 1) break;
+      hsl = hsl.withLightness(next);
+    }
+    return hsl.toColor();
   }
 
   static bool hasMinimumTapTarget(Size size) {

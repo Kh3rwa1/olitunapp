@@ -235,6 +235,7 @@ void main() {
 
       // Tap LISTEN button
       expect(find.text('Listen'), findsOneWidget);
+      await tester.ensureVisible(find.text('Listen'));
       await tester.tap(find.text('Listen'));
       await tester.pump();
 

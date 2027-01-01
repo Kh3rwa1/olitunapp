@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:itun/shared/widgets/buttons/pressable_button.dart';
 import 'package:itun/core/storage/hive_service.dart';
 import 'package:itun/features/home/presentation/screens/ai_translator_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,7 +22,7 @@ void main() {
       await pumpFrames(tester);
       expect(tester.takeException(), isNull);
 
-      final translate = find.text('TRANSLATE MAGIC');
+      final translate = find.widgetWithText(DuoButton, 'Translate');
       await tester.ensureVisible(translate);
       await tester.pump();
       expect(translate.hitTestable(), findsOneWidget);

@@ -10,14 +10,9 @@ import '../../../../../shared/widgets/minimum_tap_target.dart';
 ///
 /// Persistent and always on screen, so it deliberately avoids a
 /// `BackdropFilter`: a full-width blur re-samples everything behind the bar
-/// on every frame the page scrolls or animates. The shell already paints a
-/// readability scrim beneath the bar, so a denser translucent surface keeps
-/// the frosted look at a fraction of the cost.
+/// on every frame the page scrolls or animates. The surface is opaque: a
+/// see-through bar without blur let page text collide with its labels.
 class GlassicBottomNav extends StatelessWidget {
-  /// Surface opacity; raised from the blurred variant's 0.6 to compensate
-  /// for the missing blur so page content stays legible behind the bar.
-  static const double surfaceOpacity = 0.86;
-
   final int selectedIndex;
   final ValueChanged<int> onItemTapped;
   final bool isDark;
@@ -55,9 +50,7 @@ class GlassicBottomNav extends StatelessWidget {
       child: RepaintBoundary(
         child: Container(
           decoration: BoxDecoration(
-            color: (isDark ? Colors.black : Colors.white).withValues(
-              alpha: surfaceOpacity,
-            ),
+            color: isDark ? AppColors.darkSurface : Colors.white,
             borderRadius: BorderRadius.circular(30),
             border: Border.all(
               color: (isDark ? Colors.white : Colors.black).withValues(
@@ -96,6 +89,8 @@ class GlassicBottomNav extends StatelessWidget {
     String label,
   ) {
     final isSelected = selectedIndex == index;
+    final selectedColor = isDark ? AppColors.primary : AppColors.brandTextLight;
+    final unselectedColor = isDark ? Colors.white60 : Colors.black54;
 
     return MinimumTapTarget(
       onTap: () {
@@ -127,9 +122,7 @@ class GlassicBottomNav extends StatelessWidget {
                   ),
                   child: Icon(
                     icon,
-                    color: isSelected
-                        ? AppColors.primary
-                        : (isDark ? Colors.white54 : Colors.black45),
+                    color: isSelected ? selectedColor : unselectedColor,
                     size: isSelected ? 30 : 26,
                   ),
                 )
@@ -144,9 +137,7 @@ class GlassicBottomNav extends StatelessWidget {
               style: AppTypography.inter(
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                color: isSelected
-                    ? AppColors.primary
-                    : (isDark ? Colors.white54 : Colors.black45),
+                color: isSelected ? selectedColor : unselectedColor,
               ),
             ),
           ],

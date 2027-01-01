@@ -66,7 +66,9 @@ class HomeHeader extends ConsumerWidget {
             Expanded(
               child: Eyebrow(
                 l10n.greetingDayPart(dayPart),
-                color: isDark ? AppColors.primaryLight : AppColors.emeraldDeep,
+                color: isDark
+                    ? AppColors.primaryLight
+                    : AppColors.brandTextLight,
               ),
             ),
             if (isDesktop)

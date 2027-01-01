@@ -141,6 +141,12 @@ void main() {
                     Scaffold(body: Text('lesson ${s.pathParameters['id']}')),
               ),
               GoRoute(
+                path: '/first-letter/:id',
+                builder: (_, s) => Scaffold(
+                  body: Text('first letter ${s.pathParameters['id']}'),
+                ),
+              ),
+              GoRoute(
                 path: '/login',
                 builder: (_, _) => const Scaffold(body: Text('login')),
               ),
@@ -154,17 +160,18 @@ void main() {
     return container;
   }
 
-  testWidgets('setup leads straight into the first lesson, once', (
+  testWidgets('setup leads straight into the first letter, once', (
     tester,
   ) async {
     final container = await pumpHome(tester, justFinishedSetup: true);
-    expect(find.text('lesson first'), findsOneWidget);
+    expect(find.text('first letter first'), findsOneWidget);
     expect(container.read(openFirstLessonProvider), isFalse);
   });
 
   testWidgets('an ordinary launch stays on Home', (tester) async {
     await pumpHome(tester, justFinishedSetup: false);
     expect(find.textContaining('lesson '), findsNothing);
+    expect(find.textContaining('first letter '), findsNothing);
   });
 
   testWidgets('someone with progress is not pushed into a lesson', (
@@ -176,6 +183,7 @@ void main() {
       completed: {'first'},
     );
     expect(find.text('lesson second'), findsNothing);
+    expect(find.textContaining('first letter '), findsNothing);
     expect(container.read(openFirstLessonProvider), isFalse);
   });
 

@@ -229,7 +229,9 @@ class NextMilestoneCard extends ConsumerWidget {
                                         fontSize: 10,
                                         fontWeight: FontWeight.w800,
                                         letterSpacing: 1.2,
-                                        color: AppColors.primary,
+                                        color: isDark
+                                            ? AppColors.primary
+                                            : AppColors.brandTextLight,
                                       ),
                                     ),
                                     const SizedBox(height: 2),
@@ -323,7 +325,9 @@ class NextMilestoneCard extends ConsumerWidget {
                                 style: AppTypography.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.primary,
+                                  color: isDark
+                                      ? AppColors.primary
+                                      : AppColors.brandTextLight,
                                 ),
                               ),
                             ],

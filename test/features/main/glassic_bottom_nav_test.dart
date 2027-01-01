@@ -39,6 +39,19 @@ void main() {
         findsWidgets,
       );
 
+      // Nothing behind the bar may show through its labels.
+      final surfaces = tester
+          .widgetList<Container>(
+            find.descendant(
+              of: find.byType(GlassicBottomNav),
+              matching: find.byType(Container),
+            ),
+          )
+          .map((c) => c.decoration)
+          .whereType<BoxDecoration>()
+          .where((d) => d.color != null && d.border != null);
+      expect(surfaces.first.color!.a, 1);
+
       await tester.tap(find.byIcon(Icons.person_rounded));
       expect(taps, [2]);
     });

@@ -87,7 +87,7 @@ class WordOfDayCard extends ConsumerWidget {
                       ),
                       foregroundColor: isDark
                           ? Colors.white
-                          : AppColors.primaryDark,
+                          : AppColors.brandTextLight,
                     ),
                     icon: const Icon(Icons.volume_up_rounded, size: 22),
                   ),
@@ -124,7 +124,7 @@ class WordOfDayCard extends ConsumerWidget {
               style: TextButton.styleFrom(
                 foregroundColor: isDark
                     ? AppColors.primaryLight
-                    : AppColors.emeraldDeep,
+                    : AppColors.brandTextLight,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 8,
                   vertical: 10,

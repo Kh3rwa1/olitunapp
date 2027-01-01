@@ -14,6 +14,9 @@ import 'package:itun/shared/models/catalog/lesson_entity.dart';
 import 'package:itun/shared/providers/providers.dart';
 import 'package:itun/core/audio/audio_service.dart';
 import 'package:itun/features/lessons/presentation/widgets/full_bleed_hero_media.dart';
+import 'package:itun/features/lessons/presentation/widgets/lesson_block_detail/lesson_block_top_nav_bar.dart';
+import 'package:itun/features/lessons/presentation/widgets/lesson_block_detail/lesson_next_bar.dart';
+import 'package:itun/shared/widgets/buttons/pressable_button.dart';
 import 'package:itun/l10n/generated/app_localizations.dart';
 import 'package:itun/features/lessons/data/learner_lesson_detail_provider.dart';
 import 'package:itun/features/lessons/presentation/providers/lesson_notifier.dart';
@@ -656,4 +659,152 @@ void main() {
       expect(find.text('At'), findsNothing);
     },
   );
+
+  Future<void> pumpLesson(
+    WidgetTester tester, {
+    required List<LessonBlockEntity> blocks,
+    Size size = const Size(360, 640),
+  }) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final lessons = [
+      LessonEntity(
+        id: 'lesson_1',
+        categoryId: 'cat_1',
+        titleOlChiki: 'ᱛᱤ',
+        titleLatin: 'Ti',
+        blocks: blocks,
+      ),
+    ];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          learnerLessonsProvider.overrideWithValue(AsyncValue.data(lessons)),
+          lessonsByCategoryProvider(
+            'cat_1',
+          ).overrideWithValue(AsyncValue.data(lessons)),
+          audioServiceProvider.overrideWithValue(MockAudioService()),
+          reduceVisualEffectsProvider.overrideWithValue(false),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LessonBlockDetailScreen(
+            lessonId: 'lesson_1',
+            initialBlockIndex: 0,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  const plain = LessonBlockEntity(
+    type: 'text',
+    textOlChiki: 'ᱚ - ᱚᱞ',
+    textLatin: 'A as in Ol',
+  );
+
+  testWidgets('a phone has a Next button that reaches the quiz step', (
+    tester,
+  ) async {
+    await pumpLesson(tester, blocks: const [plain, plain]);
+    final next = find.text('Next');
+    expect(next, findsOneWidget);
+    expect(find.byTooltip('Next block (Right arrow / Enter)'), findsNothing);
+    final bar = tester.getRect(find.byType(LessonNextBar));
+    final button = tester.getRect(find.byType(PrimaryButton));
+    expect(button.height, greaterThanOrEqualTo(56));
+    // Clear of whatever sits below: the banner ad.
+    expect(bar.bottom - button.bottom, greaterThanOrEqualTo(16));
+
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(find.text('STEP 2 OF 3'), findsOneWidget);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    // The quiz step has its own buttons.
+    expect(find.text('STEP 3 OF 3'), findsOneWidget);
+    expect(next, findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('wide screens keep the side arrows as well', (tester) async {
+    await pumpLesson(
+      tester,
+      blocks: const [plain, plain],
+      size: const Size(1280, 800),
+    );
+    expect(find.text('Next'), findsOneWidget);
+    expect(find.byTooltip('Next block (Right arrow / Enter)'), findsOneWidget);
+  });
+
+  testWidgets('a lesson that does not end in a quiz offers a way out', (
+    tester,
+  ) async {
+    await pumpLesson(
+      tester,
+      blocks: const [
+        LessonBlockEntity(type: 'quiz', data: {'quizId': 'dynamic_quiz_x'}),
+        plain,
+      ],
+    );
+    expect(find.text('Next'), findsNothing);
+    await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('FINISH REVIEWING'), findsOneWidget);
+  });
+
+  testWidgets('a letter step shows its letter big', (tester) async {
+    await pumpLesson(tester, blocks: const [plain]);
+    final letter = find.text('ᱚ');
+    expect(letter, findsOneWidget);
+    expect(tester.getRect(letter).height, greaterThan(60));
+  });
+
+  testWidgets('a long title stays clear of the letter and the top bar', (
+    tester,
+  ) async {
+    for (final script in ['ᱚ - ᱚᱞ', 'ᱚᱞ ᱪᱤᱠᱤ ᱯᱟᱲᱦᱟᱣ']) {
+      final title = ('A long explanation of this letter ' * 5).trim();
+      await pumpLesson(
+        tester,
+        size: const Size(320, 568),
+        blocks: [
+          LessonBlockEntity(
+            type: 'text',
+            textOlChiki: script,
+            textLatin: title,
+          ),
+        ],
+      );
+      final bar = tester.getRect(find.byType(LessonBlockTopNavBar));
+      final text = tester.getRect(find.text(title).first);
+      expect(text.top, greaterThanOrEqualTo(bar.bottom));
+      if (script.startsWith('ᱚ -')) {
+        final letter = tester.getRect(find.text('ᱚ'));
+        expect(letter.top, greaterThanOrEqualTo(bar.bottom));
+        expect(text.top, greaterThanOrEqualTo(letter.bottom));
+      }
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('a word is not mistaken for its first letter', (tester) async {
+    await pumpLesson(
+      tester,
+      blocks: const [
+        LessonBlockEntity(
+          type: 'text',
+          textOlChiki: 'ᱚᱞ ᱪᱤᱠᱤ ᱯᱟᱲᱦᱟᱣ',
+          textLatin: 'Reading',
+        ),
+      ],
+    );
+    expect(find.text('ᱚ'), findsNothing);
+  });
 }

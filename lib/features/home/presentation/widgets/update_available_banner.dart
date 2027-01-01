@@ -80,7 +80,7 @@ class UpdateAvailableBanner extends ConsumerWidget {
           Icon(
             Icons.system_update_alt_rounded,
             size: 18,
-            color: isDark ? Colors.white : AppColors.primaryDark,
+            color: isDark ? Colors.white : AppColors.brandTextLight,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -91,7 +91,7 @@ class UpdateAvailableBanner extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : AppColors.primaryDark,
+                color: isDark ? Colors.white : AppColors.brandTextLight,
               ),
             ),
           ),

@@ -1334,5 +1334,16 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "nextButton": "ᱫᱚᱥᱟᱨ",
+    "firstLetterMeet": "ᱯᱩᱭᱞᱩ ᱚᱞ ᱪᱤᱠᱤ ᱟᱠᱷᱚᱨ",
+    "firstLetterTrace": "Trace it with your finger",
+    "firstLetterQuestion": "Which letter did you just learn?",
+    "firstLetterDone": "You learned your first Ol Chiki letter!",
+    "traceHintStart": "Tap the start point and trace the shape",
+    "traceHintCloserStart": "Start closer to the glowing dot, then follow the path",
+    "traceHintStayClose": "Stay closer to the guide line",
+    "traceHintKeepGoing": "Good start. Keep tracing to finish the shape",
+    "traceHintAlmost": "Nice control. Complete the last bit cleanly",
+    "traceHintDone": "Great trace!"
 }

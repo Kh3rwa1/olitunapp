@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/lessons/presentation/category_lessons_screen.dart';
 import '../../features/lessons/presentation/lesson_block_detail_screen.dart';
+import '../../features/lessons/presentation/first_letter/first_letter_screen.dart';
 import '../../features/lessons/presentation/practice/practice_screen.dart';
 import '../../features/content/presentation/content_detail_screen.dart';
 import '../../features/learn/presentation/screens/content_grid_screen.dart';
@@ -142,6 +143,11 @@ List<RouteBase> buildLearningRoutes({
           blockIndex: blockIndex,
         );
       },
+    ),
+    drillRoute(
+      path: '/first-letter/:lessonId',
+      child: (_, state) =>
+          FirstLetterScreen(lessonId: state.pathParameters['lessonId'] ?? ''),
     ),
     drillRoute(
       path: '/practice/:char/:name',

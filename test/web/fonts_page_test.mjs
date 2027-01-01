@@ -67,9 +67,10 @@ test('English keys type Ol Chiki, and every letter has a key', () => {
   assert.equal(toOlChiki('johar'), 'ᱡᱚᱦᱟᱨ');
   assert.equal(toOlChiki('ᱡᱚᱦᱟᱨ 2027!'), 'ᱡᱚᱦᱟᱨ 2027!');
   assert.match(toOlChiki('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'), /^[\u1c5a-\u1c7d]{52}$/);
+  assert.equal(toOlChiki('.:~_|\\'), 'ᱹᱺᱻᱼ᱾᱿');
   const made = Object.values(KEYS);
   assert.equal(new Set(made).size, made.length, 'no two keys make the same letter');
-  for (let code = 0x1c5a; code <= 0x1c77; code++) {
+  for (let code = 0x1c5a; code <= 0x1c7f; code++) {
     assert.ok(made.includes(String.fromCodePoint(code)), `U+${code.toString(16)}`);
   }
 });

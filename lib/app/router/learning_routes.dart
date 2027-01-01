@@ -62,6 +62,7 @@ List<RouteBase> buildLearningRoutes({
         return LessonBlockDetailScreen(
           lessonId: lessonId,
           initialBlockIndex: blockIndex,
+          afterLetter: state.uri.queryParameters['after'],
         );
       },
     ),

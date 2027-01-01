@@ -23,7 +23,9 @@ import '../../../shared/widgets/paywall/paywall_bottom_sheet.dart';
 import 'lesson_analytics.dart';
 import '../../categories/presentation/providers/category_notifier.dart';
 import '../domain/lesson_progression.dart';
+import '../domain/letter_practice.dart';
 import 'providers/lesson_progression_provider.dart';
+import 'practice/letter_practice_steps.dart';
 import 'widgets/lesson_block_detail/lesson_block_item_view.dart';
 import 'widgets/lesson_block_detail/lesson_block_top_nav_bar.dart';
 import 'widgets/lesson_block_detail/lesson_next_bar.dart';
@@ -40,10 +42,14 @@ class LessonBlockDetailScreen extends ConsumerStatefulWidget {
   final String lessonId;
   final int initialBlockIndex;
 
+  /// A letter the learner has just practised: start right after it.
+  final String? afterLetter;
+
   const LessonBlockDetailScreen({
     super.key,
     required this.lessonId,
     required this.initialBlockIndex,
+    this.afterLetter,
   });
 
   @override
@@ -61,6 +67,11 @@ class _LessonBlockDetailScreenState
   final Set<int> _dismissedQuizBlockIndices = {};
   bool _hasAutoPlayedInitial = false;
   bool _startTracked = false;
+  bool _startPageChosen = false;
+
+  /// Letters traced (or skipped) and letters answered in this visit.
+  final Set<String> _tracedLetters = {};
+  final Set<String> _answeredLetters = {};
 
   @override
   void initState() {
@@ -106,6 +117,10 @@ class _LessonBlockDetailScreenState
     }
   }
 
+  void _finishTracing(String char) => setState(() => _tracedLetters.add(char));
+
+  void _markAnswered(String char) => setState(() => _answeredLetters.add(char));
+
   void _playBlockAudioAtIndex(int index) {
     final hydrated = ref
         .read(learnerLessonDetailProvider(widget.lessonId))
@@ -115,8 +130,9 @@ class _LessonBlockDetailScreenState
         .where((l) => l.id == widget.lessonId)
         .firstOrNull;
     final lesson = hydrated ?? listedLesson;
-    if (lesson != null && index >= 0 && index < lesson.blocks.length) {
-      final block = lesson.blocks[index];
+    final pages = LetterPractice.addTo(lesson?.blocks ?? const []);
+    if (index >= 0 && index < pages.length) {
+      final block = pages[index];
       final audioUrl = block.audioUrl;
       if (audioUrl != null && audioUrl.isNotEmpty) {
         _playAudio(
@@ -381,7 +397,8 @@ class _LessonBlockDetailScreenState
           trackLessonStarted(ref, lesson, completedLessonIds);
         }
 
-        final rawBlocks = lesson.blocks;
+        final rawBlocks = LetterPractice.addTo(lesson.blocks);
+        _chooseStartPage(rawBlocks);
         final hasAuthoredQuiz = rawBlocks.any((b) => b.type == 'quiz');
         final injectListeningQuiz =
             !hasAuthoredQuiz &&
@@ -505,14 +522,19 @@ class _LessonBlockDetailScreenState
                         controller: _pageController,
                         onPageChanged: _onPageChanged,
                         itemCount: contentBlocks.length,
+                        // A finger that traces must not turn the page.
                         physics:
-                            _isTypingActive(
-                              _typingArgs(currentBlock, safeIndex),
-                            )
+                            _isTracing(currentBlock) ||
+                                _isTypingActive(
+                                  _typingArgs(currentBlock, safeIndex),
+                                )
                             ? const NeverScrollableScrollPhysics()
                             : const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
                           final block = contentBlocks[index];
+                          if (block.type == LetterPractice.blockType) {
+                            return _buildLetterPractice(block, index, isDark);
+                          }
                           final pageRawColor =
                               block.data?['themeColor'] as String?;
                           final pageThemeColor = _parseThemeColor(

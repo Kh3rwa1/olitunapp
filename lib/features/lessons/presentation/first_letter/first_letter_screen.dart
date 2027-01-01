@@ -1,22 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:itun/core/accessibility/wcag_audit.dart';
 import 'package:itun/core/analytics/analytics_service.dart';
 import 'package:itun/core/audio/audio_service.dart';
 import 'package:itun/core/theme/app_colors.dart';
 import 'package:itun/core/theme/app_typography.dart';
 import 'package:itun/features/lessons/data/ol_chiki_strokes.dart';
-import 'package:itun/features/profile/presentation/providers/profile_providers.dart';
 import 'package:itun/l10n/generated/app_localizations.dart';
 import 'package:itun/shared/models/content/letter_model.dart';
 import 'package:itun/shared/providers/providers.dart';
+import '../practice/letter_practice_steps.dart';
 import '../practice/practice_guide.dart';
-import '../practice/tracing_view.dart';
 import '../widgets/lesson_block_detail/lesson_block_top_nav_bar.dart';
 import '../widgets/lesson_block_detail/lesson_next_bar.dart';
 
@@ -43,14 +40,13 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
   );
 
   _Step _step = _Step.meet;
-  bool _traced = false;
   bool _autoPlayed = false;
 
   /// Fixed on leaving the first step, so a late content refresh cannot swap
   /// the letter mid-way.
   LetterModel? _chosen;
   List<String> _options = const [];
-  String? _picked;
+  bool _answered = false;
 
   @override
   void initState() {
@@ -110,28 +106,6 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
     _goTo(_Step.trace);
   }
 
-  Future<void> _onTraced(double score) async {
-    if (_traced) return;
-    _traced = true;
-    final stats = ref.read(userStatsProvider.notifier);
-    unawaited(
-      stats.practiceLetter(
-        normalizePracticeCharacter(_chosen!.charOlChiki),
-        score: score,
-      ),
-    );
-    unawaited(stats.addStars(10 + (score * 10).round().clamp(0, 10)));
-    await Future<void>.delayed(const Duration(milliseconds: 1100));
-    if (mounted) _goTo(_Step.question);
-  }
-
-  void _pick(String char) {
-    final isRight = char == normalizePracticeCharacter(_chosen!.charOlChiki);
-    HapticFeedback.selectionClick();
-    setState(() => _picked = char);
-    if (isRight) unawaited(_play(_chosen!));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -140,7 +114,6 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
     final letter = _chosen ?? _letter(letters);
     final char = normalizePracticeCharacter(letter.charOlChiki);
     final hasAudio = (letter.audioUrl ?? '').trim().isNotEmpty;
-    final isRight = _picked == char;
 
     if (_step == _Step.meet && hasAudio && !_autoPlayed) {
       _autoPlayed = true;
@@ -159,22 +132,12 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
           isDark: isDark,
           onPressed: () => _startTracing(letter),
         ),
-        // Nobody gets stuck on a letter they cannot trace.
-        _Step.trace => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: TextButton(
-              onPressed: () => _goTo(_Step.question),
-              style: TextButton.styleFrom(
-                minimumSize: const Size(160, 48),
-                foregroundColor: isDark ? Colors.white70 : Colors.black87,
-              ),
-              child: Text(l10n.skipForNow),
-            ),
-          ),
+        _Step.trace => LetterSkipBar(
+          isDark: isDark,
+          onPressed: () => _goTo(_Step.question),
         ),
         _Step.question =>
-          isRight
+          _answered
               ? LessonNextBar(
                   label: l10n.nextButton,
                   isDark: isDark,
@@ -185,7 +148,9 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
           label: l10n.continueLearning,
           isDark: isDark,
           onPressed: () => context.pushReplacement(
-            '/lesson/${Uri.encodeComponent(widget.lessonId)}/block/0',
+            // The lesson carries on after this letter, not with it again.
+            '/lesson/${Uri.encodeComponent(widget.lessonId)}/block/0'
+            '?after=${Uri.encodeQueryComponent(char)}',
           ),
         ),
       },
@@ -203,7 +168,7 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
             ),
             Expanded(
               child: switch (_step) {
-                _Step.meet => _CenteredStep(
+                _Step.meet => LetterStepLayout(
                   title: l10n.firstLetterMeet,
                   isDark: isDark,
                   children: [
@@ -237,56 +202,21 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
                     ],
                   ],
                 ),
-                // Huge text would leave no room to trace on a small phone.
-                _Step.trace => MediaQuery.withClampedTextScaling(
-                  maxScaleFactor: 1.3,
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 12),
-                      _Title(l10n.firstLetterTrace, isDark: isDark),
-                      Expanded(
-                        child: TracingView(
-                          letterChar: char,
-                          onComplete: _onTraced,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                _Step.question => _CenteredStep(
-                  title: l10n.firstLetterQuestion,
+                _Step.trace => LetterTraceStep(
+                  char: char,
                   isDark: isDark,
-                  children: [
-                    for (final option in _options)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
-                        child: _OptionButton(
-                          char: option,
-                          isDark: isDark,
-                          // null until this one is tapped.
-                          isRight: _picked == option ? option == char : null,
-                          onTap: isRight ? null : () => _pick(option),
-                        ),
-                      ),
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        _picked == null
-                            ? ''
-                            : (isRight ? l10n.niceWork : l10n.tryAgain),
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          color: WcagAudit.readableInk(
-                            isRight ? AppColors.primary : AppColors.error,
-                            isDark: isDark,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                  onTraced: () => _goTo(_Step.question),
                 ),
-                _Step.done => _CenteredStep(
+                _Step.question => LetterQuestionStep(
+                  char: char,
+                  options: _options,
+                  isDark: isDark,
+                  onRight: () {
+                    setState(() => _answered = true);
+                    unawaited(_play(letter));
+                  },
+                ),
+                _Step.done => LetterStepLayout(
                   title: l10n.wellDone,
                   isDark: isDark,
                   children: [
@@ -323,66 +253,6 @@ class _FirstLetterScreenState extends ConsumerState<FirstLetterScreen> {
   }
 }
 
-class _Title extends StatelessWidget {
-  const _Title(this.text, {required this.isDark});
-
-  final String text;
-  final bool isDark;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Semantics(
-        header: true,
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 24,
-            height: 1.25,
-            fontWeight: FontWeight.w900,
-            color: isDark ? Colors.white : AppColors.textPrimaryLight,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Centred when it fits, scrollable when it does not (small phones, large
-/// text).
-class _CenteredStep extends StatelessWidget {
-  const _CenteredStep({
-    required this.title,
-    required this.isDark,
-    required this.children,
-  });
-
-  final String title;
-  final bool isDark;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
-            children: [
-              _Title(title, isDark: isDark),
-              const SizedBox(height: 24),
-              ...children,
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _BigLetter extends StatelessWidget {
   const _BigLetter({required this.char, required this.isDark});
 
@@ -410,64 +280,6 @@ class _BigLetter extends StatelessWidget {
           height: 1,
           color: isDark ? Colors.white : AppColors.textPrimaryLight,
         ),
-      ),
-    );
-  }
-}
-
-class _OptionButton extends StatelessWidget {
-  const _OptionButton({
-    required this.char,
-    required this.isDark,
-    required this.isRight,
-    required this.onTap,
-  });
-
-  final String char;
-  final bool isDark;
-  final bool? isRight;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final mark = switch (isRight) {
-      null => null,
-      true => AppColors.primary,
-      false => AppColors.error,
-    };
-    final text = isDark ? Colors.white : AppColors.textPrimaryLight;
-    return OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(76),
-        backgroundColor: isDark ? AppColors.quizDarkCard : Colors.white,
-        foregroundColor: text,
-        disabledForegroundColor: text,
-        side: BorderSide(
-          color: mark ?? (isDark ? Colors.white24 : Colors.black12),
-          width: mark == null ? 1.5 : 3,
-        ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            char,
-            style: AppTypography.olChiki(
-              fontSize: 46,
-              fontWeight: FontWeight.w700,
-              color: text,
-            ),
-          ),
-          if (isRight != null) ...[
-            const SizedBox(width: 12),
-            Icon(
-              isRight! ? Icons.check_circle_rounded : Icons.cancel_rounded,
-              color: mark,
-            ),
-          ],
-        ],
       ),
     );
   }

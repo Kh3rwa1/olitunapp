@@ -89,7 +89,9 @@ class TypingPracticeDoneCard extends StatelessWidget {
               args.latin,
               style: TextStyle(
                 fontSize: 16,
-                color: isDark ? Colors.grey.shade300 : Colors.grey.shade700,
+                color: isDark
+                    ? AppColors.textTertiaryDark
+                    : Colors.grey.shade700,
               ),
             ),
             const SizedBox(height: 4),
@@ -98,7 +100,9 @@ class TypingPracticeDoneCard extends StatelessWidget {
               args.meaning,
               style: TextStyle(
                 fontSize: 13,
-                color: isDark ? Colors.grey.shade400 : Colors.grey.shade500,
+                color: isDark
+                    ? AppColors.textTertiaryDark
+                    : AppColors.textTertiaryLight,
               ),
             ),
             const SizedBox(height: 20),

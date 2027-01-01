@@ -285,8 +285,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                               fontWeight: FontWeight.w800,
                               letterSpacing: 4,
                               color: isDark
-                                  ? Colors.white.withValues(alpha: 0.4)
-                                  : Colors.black45,
+                                  ? AppColors.textTertiaryDark
+                                  : AppColors.textTertiaryLight,
                             ),
                           )
                           .animate()

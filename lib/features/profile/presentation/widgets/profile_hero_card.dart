@@ -1,3 +1,4 @@
+import 'package:itun/core/accessibility/wcag_audit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:itun/core/theme/app_typography.dart';
@@ -85,7 +86,7 @@ class ProfileHeroCard extends ConsumerWidget {
     );
     final leaderboardShortLabel = leaderboard.when(
       data: (leaderboard) => leaderboard.shortBadgeLabel,
-      error: (_, _) => 'Unavailable',
+      error: (_, _) => 'Leaderboard',
       loading: () => 'Loading…',
     );
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
@@ -289,8 +290,8 @@ class ProfileHeroCard extends ConsumerWidget {
                                 style: AppTypography.inter(
                                   fontSize: 12,
                                   color: isDark
-                                      ? Colors.white30
-                                      : Colors.black38,
+                                      ? AppColors.textTertiaryDark
+                                      : AppColors.textTertiaryLight,
                                 ),
                               ),
                           ],
@@ -317,7 +318,9 @@ class ProfileHeroCard extends ConsumerWidget {
                       style: AppTypography.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white54 : Colors.black45,
+                        color: isDark
+                            ? Colors.white54
+                            : AppColors.textTertiaryLight,
                       ),
                     ),
                   ),
@@ -450,7 +453,10 @@ class _ExpandableLeaderboardBadgeState
                     style: AppTypography.inter(
                       fontSize: _expanded ? 14 : 12,
                       fontWeight: FontWeight.w700,
-                      color: widget.color,
+                      color: WcagAudit.readableInk(
+                        widget.color,
+                        isDark: Theme.of(context).brightness == Brightness.dark,
+                      ),
                     ),
                     child: Text(
                       _expanded ? widget.label : widget.shortLabel,

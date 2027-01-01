@@ -117,7 +117,7 @@ class CategoryHeroHeader extends StatelessWidget {
                                         fontWeight: FontWeight.w800,
                                         letterSpacing: 1.6,
                                         color: Colors.white.withValues(
-                                          alpha: 0.75,
+                                          alpha: 0.9,
                                         ),
                                       ),
                                     ),

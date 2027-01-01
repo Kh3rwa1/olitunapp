@@ -97,7 +97,9 @@ class _EditNameSheetState extends State<EditNameSheet> {
               decoration: InputDecoration(
                 hintText: 'Enter your name',
                 hintStyle: TextStyle(
-                  color: isDark ? Colors.white30 : Colors.black26,
+                  color: isDark
+                      ? AppColors.textTertiaryDark
+                      : AppColors.textTertiaryLight,
                 ),
                 filled: true,
                 fillColor: isDark

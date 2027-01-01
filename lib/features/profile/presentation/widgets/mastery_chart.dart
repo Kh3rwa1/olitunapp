@@ -256,7 +256,9 @@ class _MasteryTimelineChartState extends ConsumerState<MasteryTimelineChart>
                               fontFamily: 'Inter',
                               fontSize: 9,
                               fontWeight: FontWeight.w500,
-                              color: isDark ? Colors.white38 : Colors.black38,
+                              color: isDark
+                                  ? AppColors.textTertiaryDark
+                                  : AppColors.textTertiaryLight,
                             ),
                           ),
                         ],
@@ -319,7 +321,9 @@ class _MasteryTimelineChartState extends ConsumerState<MasteryTimelineChart>
                                 fontFamily: 'Inter',
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
-                                color: isDark ? Colors.white38 : Colors.black38,
+                                color: isDark
+                                    ? AppColors.textTertiaryDark
+                                    : AppColors.textTertiaryLight,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -425,7 +429,9 @@ class MasteryChartPainter extends CustomPainter {
         text: TextSpan(
           text: labels[i],
           style: TextStyle(
-            color: isDark ? Colors.white38 : Colors.black38,
+            color: isDark
+                ? AppColors.textTertiaryDark
+                : AppColors.textTertiaryLight,
             fontSize: 9,
             fontWeight: FontWeight.w600,
             fontFamily: 'Inter',
@@ -524,7 +530,9 @@ class MasteryChartPainter extends CustomPainter {
           style: TextStyle(
             color: isSelected
                 ? AppColors.primary
-                : (isDark ? Colors.white38 : Colors.black45),
+                : (isDark
+                      ? AppColors.textTertiaryDark
+                      : AppColors.textTertiaryLight),
             fontSize: 10,
             fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
             fontFamily: 'Inter',

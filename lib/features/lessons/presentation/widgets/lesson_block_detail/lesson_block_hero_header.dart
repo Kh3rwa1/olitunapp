@@ -186,7 +186,7 @@ class LessonBlockHeroHeader extends StatelessWidget {
                 shadows: animationUrl != null
                     ? [
                         const Shadow(
-                          color: Colors.black38,
+                          color: AppColors.textTertiaryLight,
                           offset: Offset(0, 2),
                           blurRadius: 4,
                         ),

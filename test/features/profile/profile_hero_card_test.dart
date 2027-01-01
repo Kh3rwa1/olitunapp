@@ -179,7 +179,11 @@ void main() {
   ) async {
     await tester.pumpWidget(_wrap(leaderboardError: true));
     await tester.pumpAndSettle();
-    expect(find.text('Unavailable'), findsOneWidget);
+    expect(find.text('Leaderboard'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Leaderboard unavailable')),
+      findsOneWidget,
+    );
     expect(find.textContaining('pts'), findsNothing);
   });
 

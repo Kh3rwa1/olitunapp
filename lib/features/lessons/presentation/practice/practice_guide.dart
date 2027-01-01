@@ -234,8 +234,18 @@ class TraceScore {
         startAccuracy >= 0.45;
   }
 
+  /// Scribbling over the whole board covers the letter too, so the line also
+  /// has to stay near it.
+  static const double autoAdvancePrecision = 0.64;
+
   bool get shouldAutoAdvance =>
-      overall >= autoAdvanceThreshold && coverage >= autoAdvanceCoverage;
+      overall >= autoAdvanceThreshold &&
+      coverage >= autoAdvanceCoverage &&
+      precision >= autoAdvancePrecision;
+
+  /// What the learner sees. [overall] gives credit for merely drawing
+  /// something: one random line across the board read as 48%.
+  double get shown => coverage * precision;
 }
 
 double computeTraceProgress({

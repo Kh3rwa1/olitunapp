@@ -202,7 +202,7 @@ void main() {
 
     await tap(tester, find.widgetWithText(OutlinedButton, 'ᱛ'));
     expect(find.text('Try Again'), findsOneWidget);
-    expect(find.text('Next'), findsNothing);
+    expect(find.text('Next').hitTestable(), findsNothing);
 
     await tap(tester, find.widgetWithText(OutlinedButton, 'ᱚ'));
     expect(find.text('Nice!'), findsOneWidget);

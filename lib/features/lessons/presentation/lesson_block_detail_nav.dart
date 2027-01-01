@@ -90,12 +90,10 @@ extension _LessonBlockDetailNav on _LessonBlockDetailScreenState {
           onPressed: () => _finishTracing(block.textOlChiki!),
         );
       }
-      if (!_answeredLetters.contains(block.textOlChiki)) {
-        return const SizedBox.shrink();
-      }
       return LessonNextBar(
         label: AppLocalizations.of(context)!.nextButton,
         isDark: isDark,
+        visible: _answeredLetters.contains(block.textOlChiki),
         onPressed: () => _goToNext(blocks.length),
       );
     }

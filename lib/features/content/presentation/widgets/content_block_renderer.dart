@@ -131,7 +131,7 @@ class ContentBlockRenderer extends ConsumerWidget {
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: AppColors.heroGradient,
+              gradient: AppColors.heroGradientDeep,
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(

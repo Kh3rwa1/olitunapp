@@ -109,7 +109,7 @@ void main() {
       expect(pages[7].data!['options'], ['ᱩ', 'ᱤ', 'ᱟ']);
     });
 
-    test('the lesson shipped with the app is recognised, others are not', () {
+    test('every letter lesson shipped with the app is recognised', () {
       final lessons =
           jsonDecode(
                 File('assets/seed/alphabet_lessons.json').readAsStringSync(),
@@ -125,7 +125,13 @@ void main() {
             ),
         ];
         final added = LetterPractice.addTo(blocks).length - blocks.length;
-        expect(added, lesson['id'] == 'lesson_alphabet_0' ? 6 : 0);
+        // Six vowels, three groups of eight consonants, then the modifiers,
+        // which are not letters anyone can be quizzed on.
+        expect(added, switch (lesson['id']) {
+          'lesson_alphabet_0' => 6,
+          'lesson_alphabet_4' => 0,
+          _ => 8,
+        }, reason: '${lesson['id']}');
       }
     });
 
@@ -134,7 +140,6 @@ void main() {
         [],
         [_intro],
         [_letter('ᱚ'), _letter('ᱟ')],
-        [_letter('ᱚ'), _letter('ᱟ'), _letter('ᱛ')],
         [_letter('ᱚᱞ'), _letter('ᱟᱭᱳ'), _letter('ᱤᱧ')],
         [_letter('᱑'), _letter('᱒'), _letter('᱓')],
       ]) {
@@ -300,7 +305,7 @@ void main() {
       expect(stats.practiced.last, char);
 
       expect(find.byType(OutlinedButton), findsNWidgets(3));
-      expect(find.text('Next'), findsNothing);
+      expect(find.text('Next').hitTestable(), findsNothing);
       audio.played.clear();
       await tap(tester, option(char));
       expect(find.text('Nice!'), findsOneWidget);
@@ -321,9 +326,12 @@ void main() {
     expect(stats.practiced, isEmpty);
     await tap(tester, option('ᱟ'));
     expect(find.text('Try Again'), findsOneWidget);
-    expect(find.text('Next'), findsNothing);
+    expect(find.text('Next').hitTestable(), findsNothing);
+    expect(find.bySemanticsLabel('Next'), findsNothing);
+    final before = tester.getRect(option('ᱚ'));
     await tap(tester, option('ᱚ'));
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.text('Next').hitTestable(), findsOneWidget);
+    expect(tester.getRect(option('ᱚ')), before, reason: 'answers jumped');
   });
 
   testWidgets('swiping back shows the question as already solved', (

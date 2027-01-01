@@ -181,7 +181,9 @@ class StudioScanInput extends StatelessWidget {
               Text(
                 AppLocalizations.of(context)!.aiStudioUploadFormats,
                 style: TextStyle(
-                  color: isDark ? Colors.white38 : Colors.black38,
+                  color: isDark
+                      ? AppColors.textTertiaryDark
+                      : AppColors.textTertiaryLight,
                   fontSize: 10.5,
                 ),
               ),

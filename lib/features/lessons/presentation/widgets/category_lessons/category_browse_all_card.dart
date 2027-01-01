@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:itun/core/accessibility/wcag_audit.dart';
+import 'package:itun/core/theme/app_colors.dart';
 
 import '../../../../../shared/widgets/eyebrow.dart';
 import '../../../../../core/motion/motion.dart';
@@ -66,7 +68,7 @@ class CategoryBrowseAllCard extends StatelessWidget {
                 children: [
                   Eyebrow(
                     AppLocalizations.of(context)!.browseView,
-                    color: themeColor,
+                    color: WcagAudit.readableInk(themeColor, isDark: isDark),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -86,7 +88,9 @@ class CategoryBrowseAllCard extends StatelessWidget {
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                         fontFamily: scriptFontFamily ?? 'OlChiki',
-                        color: isDark ? Colors.white54 : Colors.black45,
+                        color: isDark
+                            ? Colors.white54
+                            : AppColors.textTertiaryLight,
                       ),
                     ),
                   ],
@@ -95,7 +99,9 @@ class CategoryBrowseAllCard extends StatelessWidget {
                     description,
                     style: TextStyle(
                       fontSize: 12,
-                      color: isDark ? Colors.white38 : Colors.black54,
+                      color: isDark
+                          ? AppColors.textTertiaryDark
+                          : Colors.black54,
                       height: 1.25,
                     ),
                     maxLines: 2,

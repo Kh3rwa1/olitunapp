@@ -213,12 +213,29 @@ class BentoQuizCard extends StatelessWidget {
     AppColors.quizBadgeD,
   ];
 
-  static const List<IconData> _icons = [
-    Icons.abc_rounded,
-    Icons.numbers_rounded,
-    Icons.spellcheck_rounded,
-    Icons.quiz_rounded,
+  /// By topic: a picture that contradicts the title is worse than none.
+  static const _topicIcons = <(String, IconData)>[
+    ('arithmetic|number|count|math', Icons.calculate_rounded),
+    ('alphabet|letter|vowel|consonant|script', Icons.translate_rounded),
+    ('greeting|hello|conversation|phrase', Icons.waving_hand_rounded),
+    ('family|relation', Icons.family_restroom_rounded),
+    ('colou?r', Icons.palette_rounded),
+    ('animal|bird', Icons.pets_rounded),
+    ('food|fruit|vegetable|kitchen', Icons.restaurant_rounded),
+    ('body|health', Icons.accessibility_new_rounded),
+    ('time|day|month|season|calendar', Icons.calendar_month_rounded),
+    ('nature|plant|flower|weather', Icons.park_rounded),
+    ('travel|place|village|home|house', Icons.home_rounded),
+    ('sentence|grammar|verb', Icons.short_text_rounded),
   ];
+
+  static IconData iconFor(String? title) {
+    final text = (title ?? '').toLowerCase();
+    for (final (topic, icon) in _topicIcons) {
+      if (RegExp('\\b($topic)').hasMatch(text)) return icon;
+    }
+    return Icons.quiz_rounded;
+  }
 
   /// Room for a three-line title, growing with the reader's text size.
   static double phoneHeight(BuildContext context) =>
@@ -227,7 +244,7 @@ class BentoQuizCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final badgeColor = _badgeColors[index % 4];
-    final icon = _icons[index % 4];
+    final icon = iconFor(quiz.title);
     final ink = WcagAudit.readableInk(badgeColor, isDark: isDark);
 
     return BentoCell(

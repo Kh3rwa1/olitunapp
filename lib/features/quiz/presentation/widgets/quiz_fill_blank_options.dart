@@ -34,7 +34,9 @@ class QuizFillBlankOptions extends StatelessWidget {
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: isDark ? Colors.white38 : Colors.black38,
+            color: isDark
+                ? AppColors.textTertiaryDark
+                : AppColors.textTertiaryLight,
           ),
         ),
         const SizedBox(height: 20),
@@ -179,7 +181,7 @@ class QuizFillBlankOptions extends StatelessWidget {
                                         ? AppColors.primary
                                         : (isDark
                                               ? Colors.white60
-                                              : Colors.black45),
+                                              : AppColors.textTertiaryLight),
                                   ),
                                 ),
                               ),

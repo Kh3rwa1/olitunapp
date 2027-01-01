@@ -497,10 +497,12 @@ class _MistakeReviewScreenState extends ConsumerState<MistakeReviewScreen> {
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
-            color: Colors.grey,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? AppColors.textTertiaryDark
+                : AppColors.textTertiaryLight,
           ),
         ),
       ],

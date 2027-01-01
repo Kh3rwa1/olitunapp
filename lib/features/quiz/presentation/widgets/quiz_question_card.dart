@@ -65,7 +65,7 @@ class QuizQuestionCard extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 26),
           decoration: BoxDecoration(
-            gradient: AppColors.heroGradient,
+            gradient: AppColors.heroGradientDeep,
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(

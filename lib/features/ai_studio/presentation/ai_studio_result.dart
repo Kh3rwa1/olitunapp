@@ -139,7 +139,7 @@ class StudioResultPanel extends StatelessWidget {
             AppLocalizations.of(context)!.aiStudioJobId(job.id),
             style: TextStyle(
               fontSize: 11,
-              color: isDark ? Colors.white54 : Colors.black45,
+              color: isDark ? Colors.white54 : AppColors.textTertiaryLight,
             ),
           ),
           const SizedBox(height: 6),
@@ -215,7 +215,9 @@ class StudioResultPanel extends StatelessWidget {
                 l10n.aiStudioResultDisclaimer,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: isDark ? Colors.white38 : Colors.black45,
+                  color: isDark
+                      ? AppColors.textTertiaryDark
+                      : AppColors.textTertiaryLight,
                   fontSize: isMobile ? 10.5 : 11,
                 ),
               ),

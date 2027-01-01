@@ -65,7 +65,9 @@ class FillBlankQuestionCard extends StatelessWidget {
               question.promptLatin!,
               style: TextStyle(
                 fontSize: 14,
-                color: isDark ? Colors.white38 : Colors.black38,
+                color: isDark
+                    ? AppColors.textTertiaryDark
+                    : AppColors.textTertiaryLight,
               ),
               textAlign: TextAlign.center,
             ),

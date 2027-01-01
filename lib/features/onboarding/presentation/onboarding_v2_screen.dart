@@ -235,7 +235,9 @@ class _OnboardingV2ScreenState extends ConsumerState<OnboardingV2Screen> {
                             child: Text(
                               l10n.skip,
                               style: TextStyle(
-                                color: isDark ? Colors.white54 : Colors.black45,
+                                color: isDark
+                                    ? Colors.white54
+                                    : AppColors.textTertiaryLight,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),

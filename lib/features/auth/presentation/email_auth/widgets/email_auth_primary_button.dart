@@ -37,7 +37,7 @@ class EmailAuthPrimaryButton extends StatelessWidget {
                   height: 22,
                   width: 22,
                   child: CircularProgressIndicator(
-                    color: Colors.white,
+                    color: AppColors.elevatedButtonFg,
                     strokeWidth: 3,
                   ),
                 )
@@ -46,7 +46,7 @@ class EmailAuthPrimaryButton extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: AppColors.elevatedButtonFg,
                     letterSpacing: 0.5,
                   ),
                 ),

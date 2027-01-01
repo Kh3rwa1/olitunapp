@@ -78,8 +78,8 @@ class HomeHeader extends ConsumerWidget {
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: isDark
-                      ? Colors.white.withValues(alpha: 0.45)
-                      : AppColors.webSlateLight,
+                      ? AppColors.textTertiaryDark
+                      : AppColors.webSlate,
                 ),
               ),
           ],

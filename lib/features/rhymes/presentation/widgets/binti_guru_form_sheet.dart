@@ -205,7 +205,9 @@ class _BintiGuruFormSheetState extends ConsumerState<BintiGuruFormSheet> {
                 AppLocalizations.of(context)!.bintiGuruFormSubtitle,
                 style: TextStyle(
                   fontSize: 12,
-                  color: isDark ? Colors.white38 : Colors.black45,
+                  color: isDark
+                      ? AppColors.textTertiaryDark
+                      : AppColors.textTertiaryLight,
                 ),
               ),
               const SizedBox(height: 24),
@@ -300,7 +302,10 @@ class _BintiGuruFormSheetState extends ConsumerState<BintiGuruFormSheet> {
                             style: TextStyle(
                               fontSize: 13,
                               color: _eventDate == null
-                                  ? Colors.grey
+                                  ? Theme.of(context).brightness ==
+                                            Brightness.dark
+                                        ? AppColors.textTertiaryDark
+                                        : AppColors.textTertiaryLight
                                   : (isDark ? Colors.white : Colors.black),
                             ),
                           ),
@@ -422,10 +427,12 @@ class _BintiGuruFormSheetState extends ConsumerState<BintiGuruFormSheet> {
       padding: const EdgeInsets.only(left: 4, bottom: 8),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.w900,
-          color: Colors.grey,
+          color: Theme.of(context).brightness == Brightness.dark
+              ? AppColors.textTertiaryDark
+              : AppColors.textTertiaryLight,
           letterSpacing: 1.0,
         ),
       ),
@@ -436,7 +443,12 @@ class _BintiGuruFormSheetState extends ConsumerState<BintiGuruFormSheet> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
+      hintStyle: TextStyle(
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.textTertiaryDark
+            : AppColors.textTertiaryLight,
+        fontSize: 13,
+      ),
       filled: true,
       fillColor: isDark
           ? Colors.white.withValues(alpha: 0.03)

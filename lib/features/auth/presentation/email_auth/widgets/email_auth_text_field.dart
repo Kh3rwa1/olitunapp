@@ -39,7 +39,9 @@ class EmailAuthTextField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(
-          color: isDark ? Colors.white24 : Colors.black26,
+          color: isDark
+              ? AppColors.textTertiaryDark
+              : AppColors.textTertiaryLight,
           fontSize: 15,
           letterSpacing: 0,
         ),

@@ -296,7 +296,9 @@ class SkillProgressCard extends StatelessWidget {
             style: AppTypography.inter(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white38 : Colors.black38,
+              color: isDark
+                  ? AppColors.textTertiaryDark
+                  : AppColors.textTertiaryLight,
             ),
             textAlign: TextAlign.center,
             maxLines: 1,

@@ -386,7 +386,9 @@ class _RhymeScreenState extends ConsumerState<RhymeScreen>
             fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 2.5,
-            color: isDark ? Colors.white24 : Colors.black26,
+            color: isDark
+                ? AppColors.textTertiaryDark
+                : AppColors.textTertiaryLight,
           ),
         ).animate().fadeIn(delay: 600.ms, duration: 500.ms).slideX(begin: -0.2),
         const SizedBox(width: 12),
@@ -464,7 +466,9 @@ class _RhymeScreenState extends ConsumerState<RhymeScreen>
                         style: AppTypography.inter(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: isDark ? Colors.white54 : Colors.black45,
+                          color: isDark
+                              ? Colors.white54
+                              : AppColors.textTertiaryLight,
                         ),
                       ),
                     ),

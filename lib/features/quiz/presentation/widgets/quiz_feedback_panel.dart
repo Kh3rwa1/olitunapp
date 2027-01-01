@@ -226,7 +226,9 @@ class _QuizFeedbackPanelState extends State<QuizFeedbackPanel> {
                           Text(
                             '•',
                             style: TextStyle(
-                              color: isDark ? Colors.white30 : Colors.black26,
+                              color: isDark
+                                  ? AppColors.textTertiaryDark
+                                  : AppColors.textTertiaryLight,
                             ),
                           ),
                           const SizedBox(width: 8),

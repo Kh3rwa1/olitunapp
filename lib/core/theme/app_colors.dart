@@ -119,11 +119,11 @@ class AppColors {
   // Text Colors
   static const Color textPrimaryLight = Colors.black;
   static const Color textSecondaryLight = Color(0xFF424242);
-  static const Color textTertiaryLight = Color(0xFF757575);
+  static const Color textTertiaryLight = Color(0xFF666666);
   static const Color textDisabledLight = Color(0xFFBDBDBD);
   static const Color textPrimaryDark = Colors.white;
   static const Color textSecondaryDark = lightBorder;
-  static const Color textTertiaryDark = Color(0xFF9E9E9E);
+  static const Color textTertiaryDark = Color(0xFFA8A8A8);
   static const Color textDisabledDark = Color(0xFF616161);
 
   // Status & Feedback Colors
@@ -235,6 +235,13 @@ class AppColors {
   // Gradients
   static const LinearGradient heroGradient = LinearGradient(
     colors: [primary, primaryDark],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  /// The brand green deepened so white text on it reads (5:1 and up).
+  static const LinearGradient heroGradientDeep = LinearGradient(
+    colors: [brandTextLight, Color(0xFF006238)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -356,7 +363,7 @@ class AppColors {
   // literal-free (see scripts/check_color_literals.mjs).
   static const Color webInk = Color(0xFF0F172A);
   static const Color webSlateDark = Color(0xFF475569);
-  static const Color webSlate = Color(0xFF64748B);
+  static const Color webSlate = Color(0xFF56657A);
   static const Color webSlateLight = Color(0xFF94A3B8);
   static const Color webSlateFaint = Color(0xFFCBD5E1);
   static const Color webBorder = Color(0xFFE3E8F0);

@@ -20,6 +20,7 @@ import '../../../shared/models/catalog/category_entity.dart';
 import '../../../shared/widgets/paywall/paywall_bottom_sheet.dart';
 import '../../categories/presentation/providers/category_notifier.dart';
 import '../domain/lesson_progression.dart';
+import 'category_gradient.dart';
 import 'providers/lesson_notifier.dart';
 import 'providers/lesson_progression_provider.dart';
 import 'widgets/category_lessons/category_browse_all_card.dart';
@@ -108,23 +109,6 @@ class _CategoryLessonsScreenState extends ConsumerState<CategoryLessonsScreen> {
     if (mounted) context.push('/lesson/$lessonId');
   }
 
-  LinearGradient _getGradient(String preset) {
-    switch (preset) {
-      case 'skyBlue':
-        return AppColors.skyBlueGradient;
-      case 'peach':
-        return AppColors.peachGradient;
-      case 'mint':
-        return AppColors.mintGradient;
-      case 'sunset':
-        return AppColors.sunsetGradient;
-      case 'purple':
-        return AppColors.purpleGradient;
-      default:
-        return AppColors.heroGradient;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final categories = ref.watch(categoryNotifierProvider);
@@ -191,7 +175,7 @@ class _CategoryLessonsScreenState extends ConsumerState<CategoryLessonsScreen> {
     final scriptMode = ref.watch(effectiveScriptModeProvider);
     final manifest = ref.watch(activeLanguageManifestProvider);
     ref.watch(effectiveTeachingLanguageProvider);
-    final brandGradient = _getGradient(category.gradientPreset);
+    final brandGradient = categoryGradient(category.gradientPreset);
     final themeColor = brandGradient.colors.first;
 
     return Scaffold(
@@ -548,7 +532,9 @@ class _CategoryLessonsScreenState extends ConsumerState<CategoryLessonsScreen> {
                         AppLocalizations.of(context)!.checkConnection,
                         style: TextStyle(
                           fontSize: 14,
-                          color: isDark ? Colors.white38 : Colors.black38,
+                          color: isDark
+                              ? AppColors.textTertiaryDark
+                              : AppColors.textTertiaryLight,
                         ),
                       ),
                       const SizedBox(height: 20),

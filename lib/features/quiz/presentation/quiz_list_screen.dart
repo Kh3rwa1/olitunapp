@@ -115,8 +115,8 @@ class QuizListScreen extends ConsumerWidget {
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 1.5,
                                     color: isDark
-                                        ? Colors.white38
-                                        : Colors.black38,
+                                        ? AppColors.textTertiaryDark
+                                        : AppColors.textTertiaryLight,
                                   ),
                                 )
                                 .animate()
@@ -291,7 +291,9 @@ class QuizListScreen extends ConsumerWidget {
             AppLocalizations.of(context)!.completeLessonsFirst,
             style: TextStyle(
               fontSize: 14,
-              color: isDark ? Colors.white38 : Colors.black38,
+              color: isDark
+                  ? AppColors.textTertiaryDark
+                  : AppColors.textTertiaryLight,
             ),
           ),
         ],

@@ -278,8 +278,8 @@ class _BentoCategoryCard extends ConsumerWidget {
                   fontWeight: FontWeight.w600,
                   fontFamily: 'OlChiki',
                   color: isDark
-                      ? Colors.white.withValues(alpha: 0.45)
-                      : AppColors.webSlateLight,
+                      ? AppColors.textTertiaryDark
+                      : AppColors.webSlate,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

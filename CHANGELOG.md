@@ -5,6 +5,15 @@ All notable changes to Olitun will be documented in this file.
 This project uses conventional commits and release-please to keep release notes
 and tags consistent.
 
+## [1.5.0](https://github.com/Kh3rwa1/olitunapp/compare/olitun-v1.4.0...olitun-v1.5.0) (2027-01-01)
+
+
+### Features
+
+* **lessons:** add a first-letter flow, a Next button and readable colours ([#490](https://github.com/Kh3rwa1/olitunapp/issues/490)) ([4539a34](https://github.com/Kh3rwa1/olitunapp/commit/4539a345cf86ff5955f591455cef3ea5e45a88b9))
+* **lessons:** trace and recognise every letter in the vowels lesson ([#492](https://github.com/Kh3rwa1/olitunapp/issues/492)) ([1ea2863](https://github.com/Kh3rwa1/olitunapp/commit/1ea28632e4fe8978a8164fbf51d25e1f805eef27))
+* **ui:** readable text, practice for every letter, honest tracing score ([#493](https://github.com/Kh3rwa1/olitunapp/issues/493)) ([ddd2425](https://github.com/Kh3rwa1/olitunapp/commit/ddd24255df91a4c4aa6569dd43b9a4f223252309))
+
 ## [1.4.0](https://github.com/Kh3rwa1/olitunapp/compare/olitun-v1.3.4...olitun-v1.4.0) (2026-12-25)
 
 

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Ol Chiki fonts - Olitun</title>
+  <meta name="description" content="Download new Ol Chiki fonts for Santali. Free for personal, school and community use.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://olitun.in/fonts/">
+  <link rel="icon" href="/favicon.png">
+  <meta property="og:title" content="Free Ol Chiki fonts from Olitun">
+  <meta property="og:description" content="Type in Ol Chiki, pick a font, download it. Free for personal, school and community use.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://olitun.in/fonts/">
+  <meta property="og:image" content="https://olitun.in/icons/Icon-512.png">
+  <link rel="preload" href="/assets/assets/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/icons/Icon-192.png" alt="" width="32" height="32">Olitun</a>
+    <a class="learn" href="/">Learn Ol Chiki</a>
+  </header>
+
+  <main>
+    <h1><span id="count"></span> Ol Chiki fonts</h1>
+    <p class="lead">Made by Olitun for 2027. Free for personal, school and community use. <a href="#licence">To earn money with them, ask us first.</a></p>
+
+    <form class="tester" id="tester">
+      <label for="text">Try your own words</label>
+      <input id="text" lang="sat-Olck" maxlength="80" autocomplete="off" spellcheck="false" value="ᱚᱞ ᱪᱤᱠᱤ">
+      <div class="controls">
+        <div class="samples" role="group" aria-label="Sample text">
+          <button type="button" data-text="ᱚᱞ ᱪᱤᱠᱤ" aria-pressed="true">Name</button>
+          <button type="button" data-text="ᱚᱛᱜᱝᱞᱟᱠᱡᱢᱣᱤᱥᱦᱧᱨᱩᱪᱫᱬᱭᱮᱯᱰᱱᱲᱳᱴᱵᱶᱷ" aria-pressed="false">Letters</button>
+          <button type="button" data-text="᱑᱒᱓᱔᱕᱖᱗᱘᱙᱐" aria-pressed="false">Numbers</button>
+        </div>
+        <label class="size">Size <input id="size" type="range" min="24" max="96" value="48"></label>
+      </div>
+    </form>
+
+    <ul id="fonts" class="fonts"></ul>
+    <p id="status" role="status">Loading the fonts…</p>
+    <noscript><p>Please turn on JavaScript to see the fonts.</p></noscript>
+
+    <section class="help">
+      <h2>How to use a font</h2>
+      <p><strong>Computer:</strong> download it, open the file, then choose Install. It then appears in Word, Photoshop and other programs.</p>
+      <p><strong>Phone:</strong> download it, then add it inside a design app that accepts your own fonts.</p>
+    </section>
+
+    <section class="licence" id="licence">
+      <h2>What you can do</h2>
+      <div class="rules">
+        <div>
+          <h3>Free</h3>
+          <ul>
+            <li>Personal work</li>
+            <li>School work and teaching</li>
+            <li>Community and cultural work that nobody earns from</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ask us first</h3>
+          <ul>
+            <li>Anything sold, or that helps to earn money</li>
+            <li>Business logos, signs and adverts</li>
+            <li>Apps, games and websites</li>
+            <li>Sharing or changing the font files</li>
+          </ul>
+        </div>
+      </div>
+      <p><a class="button" href="mailto:support@olitun.in?subject=Permission%20to%20use%20an%20Olitun%20font&amp;body=Which%20font%3A%0A%0AWhat%20it%20is%20for%3A%0A%0AWhere%20it%20will%20be%20used%3A%0A%0AYour%20name%3A%0A">Ask for permission</a></p>
+      <p class="small">Or write to support@olitun.in. <a href="/fonts/LICENSE.txt">Read the full licence</a>.</p>
+    </section>
+  </main>
+
+  <template id="card">
+    <li class="card">
+      <div class="row">
+        <h2></h2>
+        <a class="button" download></a>
+      </div>
+      <p class="preview" lang="sat-Olck"></p>
+      <p class="small missing" hidden></p>
+    </li>
+  </template>
+  <script src="/fonts/fonts.js" defer></script>
+</body>
+</html>

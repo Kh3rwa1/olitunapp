@@ -1,7 +1,7 @@
 name: itun
 description: Olitun - Premium Ol Chiki (Santali Script) Learning App
 publish_to: 'none'
-version: 1.4.0+26111013
+version: 1.5.0+26111014
 
 environment:
   sdk: ^3.9.0

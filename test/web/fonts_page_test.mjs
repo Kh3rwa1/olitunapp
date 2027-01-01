@@ -81,6 +81,8 @@ test('the page obeys the script policy and its files exist', () => {
     assert.ok(existsSync(new URL(path, web)), path);
   }
   assert.match(html, /mailto:support@olitun\.in/);
+  assert.match(html, /instagram\.com\/jayanta_\.m\/[^>]*>Jayanta Mandi</);
+  assert.match(html, /instagram\.com\/dulor_kisku\/[^>]*>Dulor Kisku</);
   for (const file of ['index.html', 'fonts.js', 'posters.js', 'typing.js']) {
     assert.doesNotMatch(read(`fonts/${file}`), /[\u0980-\u09ff]/, `${file} is in English`);
   }

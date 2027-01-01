@@ -85,6 +85,8 @@ dialog::backdrop{background:#001f0fd9}
 #notice{margin:9px 0 0;color:#a3281f;font-weight:600}
 #notice:empty{display:none}
 .controls label{min-height:44px}
+.credit{margin:-8px 0 18px}
+.credit .link{padding:12px 0;font-weight:600}
 .link{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--brand);text-decoration:underline}
 aside p{max-width:75ch;margin:0 0 12px}
 .licence{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:64px;padding:32px;border-radius:15px;background:#dff3e7}

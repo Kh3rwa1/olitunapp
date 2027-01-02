@@ -37,6 +37,9 @@ flutter build web --release --no-wasm-dry-run --no-web-resources-cdn \
   --dart-define=BUILD_SHA="$BUILD_SHA" \
   --dart-define=BUILT_AT="$BUILT_AT"
 
+# Engine debug names, only read by profilers. They are 8 MB of the upload.
+find build/web/canvaskit -name '*.symbols' -delete
+
 cat <<EOF > build/web/build-info.json
 {
   "sha": "$BUILD_SHA",

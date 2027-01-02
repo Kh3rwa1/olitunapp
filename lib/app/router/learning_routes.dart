@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/cards/presentation/make_picture_screen.dart';
 import '../../features/lessons/presentation/category_lessons_screen.dart';
 import '../../features/lessons/presentation/lesson_block_detail_screen.dart';
 import '../../features/lessons/presentation/first_letter/first_letter_screen.dart';
@@ -32,6 +33,7 @@ List<RouteBase> buildLearningRoutes({
   modalRoute,
 }) {
   return [
+    drillRoute(path: '/picture', child: (_, _) => const MakePictureScreen()),
     drillRoute(path: '/quizzes', child: (_, _) => const QuizListScreen()),
     drillRoute(path: '/mistakes', child: (_, _) => const MistakeReviewScreen()),
     drillRoute(path: '/review', child: (_, _) => const ReviewSessionScreen()),

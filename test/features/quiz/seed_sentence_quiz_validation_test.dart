@@ -17,7 +17,7 @@ import 'package:itun/shared/models/content/quiz_model.dart';
 /// * no lesson in any teaching language produces a lesson-title question;
 /// * every generated multiple-choice question is well-formed;
 /// * the known thin-content lessons are exactly the four grammar lessons
-///   documented in docs/audits/sentence_quiz_generation_audit.md.
+///   documented in docs/history/audits/sentence_quiz_generation_audit.md.
 Future<List<LessonEntity>> _loadSeedLessons() async {
   final raw =
       jsonDecode(

@@ -23,7 +23,7 @@ Base: `0e0730f66c2e596305b7fca1a255255f6adcf7de`.
 - Restore is **not transactional**. Structural validation prevents malformed backups from wiping data, but network failures, backend schema rejection, or a process timeout after deletion may still leave a partial restore. Preserve the outer handler's safety backup and rehearse recovery in isolated staging. This change does not claim atomic replacement, field-by-field live-schema validation, or completed disaster-recovery testing.
 - Complete legacy restore files must include the metadata, counts, and explicit permissions emitted by the current backup builder. Partial exports are intentionally rejected by destructive restore; do not synthesize missing collections as empty.
 - Live buyer/non-buyer authorization, media isolation, refund propagation, account deletion, and real backend concurrency remain unverified here. Provision staging through the existing `docs/STAGING_SETUP.md` process; do not paste credentials into chat or substitute production.
-- Device performance, 200% text, TalkBack/VoiceOver, educator review, and learner pilots are not completed by this PR. Use `docs/EXPERIENCE_EVALUATION_2026_09.md` and `docs/LEARNER_VALIDATION_PACKAGE.md` for the existing procedures.
+- Device performance, 200% text, TalkBack/VoiceOver, educator review, and learner pilots are not completed by this PR. Use `docs/history/EXPERIENCE_EVALUATION_2026_09.md` and `docs/LEARNER_VALIDATION_PACKAGE.md` for the existing procedures.
 - The separate review suggestions concerning large-media delivery, broader localization, configuration defaults, and content-list error presentation are not claimed fixed by this focused PR.
 
 ## Review and release

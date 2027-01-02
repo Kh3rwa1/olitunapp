@@ -2,7 +2,7 @@
 
 ## 1. Reporting a Vulnerability
 
-Email **security@olitun.app** with a comprehensive description of the issue and reproducible steps. Please do not file public GitHub issues for security vulnerabilities. We acknowledge reports within 72 hours.
+Email **support@olitun.in** with "Security" in the subject and a comprehensive description of the issue and reproducible steps. Please do not file public GitHub issues for security vulnerabilities. We acknowledge reports within 72 hours.
 
 ---
 

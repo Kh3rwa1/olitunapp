@@ -27,4 +27,4 @@ Do not abuse the app, bypass access controls, attempt unauthorized function RPCs
 
 ## Ownership
 
-The app, source code, assets, and documentation remain owned by their respective rights holders. Third-party dependencies and open-source models are governed by their respective licenses.
+The source code is open source under the Apache License 2.0, and the 27 Olitun fonts under the SIL Open Font License 1.1. Lesson content, images, recordings and the Olitun name and logo are not covered by those licences; LICENSING.md in the public repository lists what applies to each. Third-party dependencies and open-source models are governed by their respective licenses.

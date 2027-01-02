@@ -44,7 +44,7 @@ Use `docs/STAGING_SETUP.md` and the existing staging workflow. Use isolated stag
 
 ## Device, accessibility, and learning acceptance
 
-Use `docs/EXPERIENCE_EVALUATION_2026_09.md` and `docs/LEARNER_VALIDATION_PACKAGE.md`.
+Use `docs/history/EXPERIENCE_EVALUATION_2026_09.md` and `docs/LEARNER_VALIDATION_PACKAGE.md`.
 
 - [ ] Record startup, frame, memory, and media-loading measurements on representative physical Android devices, including a lower-end device; meet the repository's performance budgets.
 - [ ] Exercise 200% text, screen-reader navigation, focus order, reduced motion, and narrow screens on real devices.

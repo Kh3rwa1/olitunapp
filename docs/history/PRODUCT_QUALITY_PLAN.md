@@ -2,9 +2,9 @@
 
 **Base:** `main` at `c363d2f0` (clean tree, 2026-09-05). Reference `d0ab2339` is
 historical only. This plan reuses existing reports instead of replacing them:
-`docs/PRODUCTION_READINESS_REPORT.md`, `docs/EXPERIENCE_EVALUATION_2026_09.md`,
-`docs/IMPLEMENTATION_STATUS_2026_09_05.md`, `docs/ENGINEERING_BASELINE.md`,
-`docs/PRIORITY_HARDENING_2026_09_05.md`.
+`docs/history/PRODUCTION_READINESS_REPORT.md`, `docs/history/EXPERIENCE_EVALUATION_2026_09.md`,
+`docs/history/IMPLEMENTATION_STATUS_2026_09_05.md`, `docs/history/ENGINEERING_BASELINE.md`,
+`docs/history/PRIORITY_HARDENING_2026_09_05.md`.
 
 ## Baseline (verified by inspection 2026-09-05)
 
@@ -71,7 +71,7 @@ verification are all NOT RUN (see docs above for protocols).
   persist partial state → recovery test. Dependency for §3B "preserve progress".
 - Staging paid verification, device performance, AT manual passes, learner
   pilot protocol execution — all BLOCKED on hardware/credentials/humans; harness
-  docs already exist (`docs/STAGING_SETUP.md`, `docs/EXPERIENCE_EVALUATION_2026_09.md`).
+  docs already exist (`docs/STAGING_SETUP.md`, `docs/history/EXPERIENCE_EVALUATION_2026_09.md`).
 - New "up next: <lesson>" rationale copy needs fluent hi/bn/or/sat translations
   first — do not ship English placeholders as translations.
 

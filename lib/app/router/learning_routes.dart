@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../features/cards/presentation/make_picture_screen.dart';
 import '../../features/lessons/presentation/category_lessons_screen.dart';
 import '../../features/lessons/presentation/lesson_block_detail_screen.dart';
 import '../../features/lessons/presentation/first_letter/first_letter_screen.dart';
@@ -15,6 +14,7 @@ import '../../features/practice/daily/presentation/daily_practice_screen.dart';
 import '../../features/home/presentation/screens/ai_translator_screen.dart';
 import '../../features/ai_studio/presentation/ai_studio_screen.dart';
 import '../../features/voice/presentation/screens/santali_voice_screen.dart';
+import '../../features/wallpaper/presentation/wallpaper_screen.dart';
 import '../../shared/models/content_item.dart';
 import 'route_names.dart';
 
@@ -33,7 +33,12 @@ List<RouteBase> buildLearningRoutes({
   modalRoute,
 }) {
   return [
-    drillRoute(path: '/picture', child: (_, _) => const MakePictureScreen()),
+    drillRoute(
+      path: '/wallpaper',
+      child: (_, state) => WallpaperScreen(
+        initialText: state.extra is String ? state.extra as String : null,
+      ),
+    ),
     drillRoute(path: '/quizzes', child: (_, _) => const QuizListScreen()),
     drillRoute(path: '/mistakes', child: (_, _) => const MistakeReviewScreen()),
     drillRoute(path: '/review', child: (_, _) => const ReviewSessionScreen()),

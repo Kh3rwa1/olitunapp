@@ -700,10 +700,8 @@
     "aiTranslatorTitle": "एआई अनुवादक",
     "voiceSpeakWithConfidence": "आत्मविश्वास से बोलें",
     "aiStudioPromoBadge": "नया • एआई स्टूडियो",
-    "aiStudioPromoSubtitle": "अपने सपनों की भाषा बनाएं।",
     "learnMore": "और जानें",
     "instantTranslate": "तुरंत अनुवाद",
-    "anyLanguageToOlChiki": "किसी भी भाषा से ओल चिकी",
     "aiBadge": "AI",
     "yourLearningPath": "आपका सीखने का रास्ता",
     "stepOfPath": "चरण {step} / {total}: ",
@@ -713,7 +711,6 @@
     "close": "बंद करें",
     "aiVoicePromoBadge": "नया • एआई आवाज़",
     "aiVoiceTitle": "एआई आवाज़",
-    "aiVoicePromoSubtitle": "कुछ भी टाइप करें — संताली में सुनें।",
     "tryNow": "अभी आज़माएँ",
     "k15Styles": "ᱟᱲᱟᱝ • 15 styles",
     "backToLearningPaths": "सीखने के रास्तों पर वापस जाएँ",
@@ -1346,19 +1343,27 @@
     "traceHintKeepGoing": "अच्छी शुरुआत। आकार पूरा होने तक चलते रहें",
     "traceHintAlmost": "बहुत अच्छे। बस थोड़ा सा बाकी है",
     "traceHintDone": "बहुत बढ़िया!",
-    "makePictureTitle": "तस्वीर बनाएँ",
-    "makePictureSubtitle": "ओल चिकी में नाम लिखें और शेयर करें।",
-    "makePictureInput": "नाम या शुभकामना",
-    "makePictureHint": "अंग्रेज़ी में टाइप करें। johar से ᱡᱚᱦᱟᱨ बनता है।",
-    "makePictureFont": "स्टाइल चुनें",
-    "makePictureShare": "तस्वीर शेयर करें",
-    "makePictureMessage": "Olitun से बनाया। ओल चिकी मुफ़्त सीखें: {url}",
-    "@makePictureMessage": {
+    "wallpaperTitle": "वॉलपेपर",
+    "wallpaperInput": "नाम या शुभकामना",
+    "wallpaperHint": "अंग्रेज़ी में टाइप करें। johar से ᱡᱚᱦᱟᱨ बनता है।",
+    "wallpaperPetals": "पत्तियाँ",
+    "wallpaperStars": "रात का आसमान",
+    "wallpaperWaves": "पानी",
+    "wallpaperRays": "सूरज",
+    "wallpaperSet": "वॉलपेपर लगाएँ",
+    "wallpaperShare": "तस्वीर सेव या शेयर करें",
+    "wallpaperFullView": "बटन दिखाएँ या छिपाएँ",
+    "wallpaperFromWord": "इस शब्द का वॉलपेपर बनाएँ",
+    "wallpaperDone": "आपका वॉलपेपर बदल गया।",
+    "wallpaperStillOnly": "इस फ़ोन में चलने वाले वॉलपेपर नहीं हैं, इसलिए स्थिर वॉलपेपर लगाया गया।",
+    "wallpaperAndroidOnly": "चलने वाले वॉलपेपर के लिए Android फ़ोन पर Olitun ऐप चाहिए। यहाँ स्थिर तस्वीर मिलेगी।",
+    "wallpaperFailed": "वॉलपेपर नहीं बन सका। फिर से कोशिश करें।",
+    "wallpaperMessage": "Olitun से बनाया। ओल चिकी मुफ़्त सीखें: {url}",
+    "@wallpaperMessage": {
         "placeholders": {
             "url": {
                 "type": "String"
             }
         }
-    },
-    "makePictureFailed": "तस्वीर शेयर नहीं हो सकी। फिर से कोशिश करें।"
+    }
 }

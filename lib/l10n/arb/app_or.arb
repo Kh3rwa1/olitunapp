@@ -700,10 +700,8 @@
     "aiTranslatorTitle": "ଏଆଇ ଅନୁବାଦକ",
     "voiceSpeakWithConfidence": "ଆତ୍ମବିଶ୍ୱାସର ସହ କଥା ହୁଅନ୍ତୁ",
     "aiStudioPromoBadge": "ନୂଆ • ଏଆଇ ଷ୍ଟୁଡିଓ",
-    "aiStudioPromoSubtitle": "ଆପଣଙ୍କ ସ୍ୱପ୍ନର ଭାଷା ସୃଷ୍ଟି କରନ୍ତୁ।",
     "learnMore": "ଅଧିକ ଜାଣନ୍ତୁ",
     "instantTranslate": "ତୁରନ୍ତ ଅନୁବାଦ",
-    "anyLanguageToOlChiki": "ଯେକ any ଣସି ଭାଷାରୁ ଓଲ୍ ଚିକି",
     "aiBadge": "AI",
     "yourLearningPath": "ଆପଣଙ୍କ ଶିଖିବା ପଥ",
     "stepOfPath": "ପଦକ୍ଷେପ {step} / {total}: ",
@@ -713,7 +711,6 @@
     "close": "ବନ୍ଦ କରନ୍ତୁ",
     "aiVoicePromoBadge": "ନୂଆ • ଏଆଇ ସ୍ୱର",
     "aiVoiceTitle": "ଏଆଇ ସ୍ୱର",
-    "aiVoicePromoSubtitle": "ଯାହା ଖୁସି ଟାଇପ୍ କରନ୍ତୁ — ସାନ୍ତାଳିରେ ଶୁଣନ୍ତୁ।",
     "tryNow": "ଏବେ ଚେଷ୍ଟା କରନ୍ତୁ",
     "k15Styles": "ᱟᱲᱟᱝ • 15 styles",
     "backToLearningPaths": "ଶିଖିବା ପଥକୁ ଫେରନ୍ତୁ",
@@ -1346,19 +1343,27 @@
     "traceHintKeepGoing": "ଭଲ ଆରମ୍ଭ। ଆକୃତି ଶେଷ ହେବା ପର୍ଯ୍ୟନ୍ତ ଚଲାନ୍ତୁ",
     "traceHintAlmost": "ବହୁତ ଭଲ। ଆଉ ଟିକିଏ ବାକି ଅଛି",
     "traceHintDone": "ବହୁତ ସୁନ୍ଦର!",
-    "makePictureTitle": "ଛବି ତିଆରି କରନ୍ତୁ",
-    "makePictureSubtitle": "ଓଲ ଚିକିରେ ନାମ ଲେଖି ସେୟାର କରନ୍ତୁ।",
-    "makePictureInput": "ନାମ ବା ଶୁଭେଚ୍ଛା",
-    "makePictureHint": "ଇଂରାଜୀରେ ଟାଇପ୍ କରନ୍ତୁ। johar ରୁ ᱡᱚᱦᱟᱨ ହୁଏ।",
-    "makePictureFont": "ଷ୍ଟାଇଲ୍ ବାଛନ୍ତୁ",
-    "makePictureShare": "ଛବି ସେୟାର କରନ୍ତୁ",
-    "makePictureMessage": "Olitun ରେ ତିଆରି। ମାଗଣାରେ ଓଲ ଚିକି ଶିଖନ୍ତୁ: {url}",
-    "@makePictureMessage": {
+    "wallpaperTitle": "ୱାଲପେପର",
+    "wallpaperInput": "ନାମ ବା ଶୁଭେଚ୍ଛା",
+    "wallpaperHint": "ଇଂରାଜୀରେ ଟାଇପ୍ କରନ୍ତୁ। johar ରୁ ᱡᱚᱦᱟᱨ ହୁଏ।",
+    "wallpaperPetals": "ପତ୍ର",
+    "wallpaperStars": "ରାତି ଆକାଶ",
+    "wallpaperWaves": "ପାଣି",
+    "wallpaperRays": "ସୂର୍ଯ୍ୟ",
+    "wallpaperSet": "ୱାଲପେପର ଲଗାନ୍ତୁ",
+    "wallpaperShare": "ଛବି ସେଭ୍ ବା ସେୟାର କରନ୍ତୁ",
+    "wallpaperFullView": "ବଟନ୍ ଦେଖାନ୍ତୁ ବା ଲୁଚାନ୍ତୁ",
+    "wallpaperFromWord": "ଏହି ଶବ୍ଦର ୱାଲପେପର ତିଆରି କରନ୍ତୁ",
+    "wallpaperDone": "ଆପଣଙ୍କ ୱାଲପେପର ବଦଳିଗଲା।",
+    "wallpaperStillOnly": "ଏହି ଫୋନରେ ଚଳନ୍ତା ୱାଲପେପର ନାହିଁ, ତେଣୁ ସ୍ଥିର ୱାଲପେପର ଲଗାଗଲା।",
+    "wallpaperAndroidOnly": "ଚଳନ୍ତା ୱାଲପେପର ପାଇଁ Android ଫୋନରେ Olitun ଆପ୍ ଦରକାର। ଏଠାରେ ସ୍ଥିର ଛବି ମିଳିବ।",
+    "wallpaperFailed": "ୱାଲପେପର ତିଆରି ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "wallpaperMessage": "Olitun ରେ ତିଆରି। ମାଗଣାରେ ଓଲ ଚିକି ଶିଖନ୍ତୁ: {url}",
+    "@wallpaperMessage": {
         "placeholders": {
             "url": {
                 "type": "String"
             }
         }
-    },
-    "makePictureFailed": "ଛବି ସେୟାର ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+    }
 }

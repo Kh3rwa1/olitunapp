@@ -25,7 +25,7 @@
   <img src="docs/images/home.png" width="23%" alt="Home screen with the first lesson and the word of the day"/>
   <img src="docs/images/letter.png" width="23%" alt="The first Ol Chiki letter with its sound"/>
   <img src="docs/images/quizzes.png" width="23%" alt="List of quizzes"/>
-  <img src="docs/images/picture.png" width="23%" alt="Making a picture of a greeting in Ol Chiki"/>
+  <img src="docs/images/wallpaper.png" width="23%" alt="Making a phone wallpaper of a greeting in Ol Chiki"/>
 </p>
 
 ## Why
@@ -46,8 +46,8 @@ children who are starting, and for anyone who wants to learn.
 - **Quizzes and review** that bring back what you got wrong.
 - **Typing practice** with an on-screen Ol Chiki keyboard.
 - **Offline use**: lessons and progress stay on the phone and sync later.
-- **Tools**: translation, Santali text-to-speech, and pictures of a name or
-  greeting to share.
+- **Tools**: translation, Santali text-to-speech, and moving phone
+  wallpapers of your own words in Ol Chiki.
 - **For computers**: a free [Ol Chiki keyboard for Windows](tools/windows-keyboard)
   and 27 open display fonts.
 

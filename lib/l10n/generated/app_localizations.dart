@@ -2504,12 +2504,6 @@ abstract class AppLocalizations {
   /// **'NEW • AI STUDIO'**
   String get aiStudioPromoBadge;
 
-  /// No description provided for @aiStudioPromoSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan or speak — get Santali text.'**
-  String get aiStudioPromoSubtitle;
-
   /// No description provided for @learnMore.
   ///
   /// In en, this message translates to:
@@ -2521,12 +2515,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instant Translate'**
   String get instantTranslate;
-
-  /// No description provided for @anyLanguageToOlChiki.
-  ///
-  /// In en, this message translates to:
-  /// **'Any Language → Ol Chiki'**
-  String get anyLanguageToOlChiki;
 
   /// No description provided for @aiBadge.
   ///
@@ -2581,12 +2569,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI Voice'**
   String get aiVoiceTitle;
-
-  /// No description provided for @aiVoicePromoSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Type anything — hear it in Santali.'**
-  String get aiVoicePromoSubtitle;
 
   /// No description provided for @tryNow.
   ///
@@ -4094,53 +4076,101 @@ abstract class AppLocalizations {
   /// **'Great trace!'**
   String get traceHintDone;
 
-  /// No description provided for @makePictureTitle.
+  /// No description provided for @wallpaperTitle.
   ///
   /// In en, this message translates to:
-  /// **'Make a picture'**
-  String get makePictureTitle;
+  /// **'Wallpaper'**
+  String get wallpaperTitle;
 
-  /// No description provided for @makePictureSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Write a name in Ol Chiki and share it.'**
-  String get makePictureSubtitle;
-
-  /// No description provided for @makePictureInput.
+  /// No description provided for @wallpaperInput.
   ///
   /// In en, this message translates to:
   /// **'Name or greeting'**
-  String get makePictureInput;
+  String get wallpaperInput;
 
-  /// No description provided for @makePictureHint.
+  /// No description provided for @wallpaperHint.
   ///
   /// In en, this message translates to:
   /// **'Type in English. johar becomes ᱡᱚᱦᱟᱨ.'**
-  String get makePictureHint;
+  String get wallpaperHint;
 
-  /// No description provided for @makePictureFont.
+  /// No description provided for @wallpaperPetals.
   ///
   /// In en, this message translates to:
-  /// **'Choose a style'**
-  String get makePictureFont;
+  /// **'Leaves'**
+  String get wallpaperPetals;
 
-  /// No description provided for @makePictureShare.
+  /// No description provided for @wallpaperStars.
   ///
   /// In en, this message translates to:
-  /// **'Share picture'**
-  String get makePictureShare;
+  /// **'Night sky'**
+  String get wallpaperStars;
 
-  /// No description provided for @makePictureMessage.
+  /// No description provided for @wallpaperWaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get wallpaperWaves;
+
+  /// No description provided for @wallpaperRays.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get wallpaperRays;
+
+  /// No description provided for @wallpaperSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as wallpaper'**
+  String get wallpaperSet;
+
+  /// No description provided for @wallpaperShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or share picture'**
+  String get wallpaperShare;
+
+  /// No description provided for @wallpaperFullView.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide the controls'**
+  String get wallpaperFullView;
+
+  /// No description provided for @wallpaperFromWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a wallpaper of this word'**
+  String get wallpaperFromWord;
+
+  /// No description provided for @wallpaperDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallpaper has changed.'**
+  String get wallpaperDone;
+
+  /// No description provided for @wallpaperStillOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no moving wallpapers, so a still one was set.'**
+  String get wallpaperStillOnly;
+
+  /// No description provided for @wallpaperAndroidOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving wallpapers need the Olitun app on an Android phone. Here you get a still picture.'**
+  String get wallpaperAndroidOnly;
+
+  /// No description provided for @wallpaperFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The wallpaper could not be made. Please try again.'**
+  String get wallpaperFailed;
+
+  /// No description provided for @wallpaperMessage.
   ///
   /// In en, this message translates to:
   /// **'Made with Olitun. Learn Ol Chiki free: {url}'**
-  String makePictureMessage(String url);
-
-  /// No description provided for @makePictureFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The picture could not be shared. Please try again.'**
-  String get makePictureFailed;
+  String wallpaperMessage(String url);
 }
 
 class _AppLocalizationsDelegate

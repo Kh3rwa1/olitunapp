@@ -9,6 +9,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="android.permission.SET_WALLPAPER"/>
+    <!-- Phones without moving wallpapers can still install the app. -->
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false"/>
     <supports-screens
         android:smallScreens="true"
         android:normalScreens="true"
@@ -83,6 +86,18 @@
                 <data android:scheme="appwrite-callback-699495910038e39622c5" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".OlitunWallpaperService"
+            android:exported="true"
+            android:label="@string/wallpaper_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/olitun_wallpaper"/>
+        </service>
         <service
             android:name="com.ryanheise.audioservice.AudioService"
             android:exported="true"

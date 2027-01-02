@@ -22,13 +22,12 @@ import '../domain/continue_lesson_logic.dart';
 import 'widgets/next_best_action_card.dart';
 import '../../review/presentation/today_review_card.dart';
 import 'widgets/home_content_grid.dart';
-import 'widgets/home_tool_tile.dart';
+import 'widgets/home_tools_row.dart';
 import '../../../shared/widgets/eyebrow.dart';
 import 'providers/home_prefetch_provider.dart';
 import 'widgets/home_banners_carousel.dart';
 import 'widgets/learning_path_card.dart';
 import '../../review/data/review_store_notifier.dart';
-import 'widgets/rewarded_bonus_card.dart';
 import 'widgets/home_header.dart';
 import 'widgets/home_skeletons.dart';
 import 'widgets/streak_lost_card.dart';
@@ -262,23 +261,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         // (4b) Word of the day: a new word every day, with a path into
         // daily practice.
         const RepaintBoundary(child: WordOfDayCard()),
-        const SizedBox(height: 16),
-        RepaintBoundary(
-          child: HomeToolTile(
-            icon: Icons.brush_rounded,
-            title: l10n.makePictureTitle,
-            subtitle: l10n.makePictureSubtitle,
-            accent: AppColors.accentTerracotta,
-            onTap: () => context.push('/picture'),
-          ),
+
+        // (5) Tools and lessons by topic.
+        const SizedBox(height: 24),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Eyebrow(l10n.homeDiscover),
+            const SizedBox(height: 16),
+            const HomeToolsRow(),
+            const SizedBox(height: 20),
+            categoriesAsync.when(
+              data: (categories) {
+                return HomeContentGrid(
+                  isDark: isDark,
+                  cols: isDesktop
+                      ? 4
+                      : (ResponsiveLayout.isTablet(context) ? 3 : 2),
+                  categories: categories,
+                );
+              },
+              loading: () => HomeGridSkeleton(isDark: isDark),
+              error: (e, st) => AppErrorState(
+                message: l10n.couldNotLoadPaths,
+                onRetry: _onRefresh,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
 
-        // (5) Secondary content lives BELOW the learning actions:
-        // banners carousel (explore/discover context).
-        HomeBannersCarousel(isDark: isDark),
-
-        // (6) Guest CTA banner (thin, only if isGuest) - 48dp banner
+        // (7) Guest CTA banner (thin, only if isGuest) - 48dp banner
         if (isGuest) ...[
           Builder(
             builder: (context) {
@@ -330,76 +343,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               return card.animate().fadeIn(duration: 800.ms).slideY(begin: 0.1);
             },
           ),
+          const SizedBox(height: 20),
         ],
 
-        const SizedBox(height: 24),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(child: Eyebrow(l10n.homeDiscover)),
-                // The grid scrolls vertically on phones, so a "SWIPE" hint
-                // there was misleading; only desktop shows an explore hint.
-                if (isDesktop)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      l10n.homeExploreHint,
-                      style: const TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            categoriesAsync.when(
-              data: (categories) {
-                return HomeContentGrid(
-                  isDark: isDark,
-                  cols: isDesktop
-                      ? 4
-                      : (ResponsiveLayout.isTablet(context) ? 3 : 2),
-                  categories: categories,
-                );
-              },
-              loading: () => HomeGridSkeleton(isDark: isDark),
-              error: (e, st) => AppErrorState(
-                message: l10n.couldNotLoadPaths,
-                onRetry: _onRefresh,
-              ),
-            ),
-            const SizedBox(height: 20),
-            const RewardedBonusCard(),
-            const SizedBox(height: 20),
-            // One optional ad, after the learning actions and content grid.
-            const RepaintBoundary(
-              child: NativeAdWidget.medium(placement: 'home_native_bottom'),
-            ),
-            const SizedBox(height: 20),
-            // Santali AI Studio (translate / transcribe / scan) as a quiet
-            // tool tile; AI Voice moved up next to Translate.
-            RepaintBoundary(
-              child: HomeToolTile(
-                icon: Icons.graphic_eq_rounded,
-                title: l10n.aiStudioTitle,
-                subtitle: l10n.aiStudioPromoSubtitle,
-                accent: AppColors.emeraldTeal,
-                onTap: () => context.push('/studio'),
-              ),
-            ),
-          ],
+        // (8) Banners made in the admin app; nothing when there are none.
+        HomeBannersCarousel(isDark: isDark),
+
+        // (9) One optional ad, after everything else.
+        const RepaintBoundary(
+          child: NativeAdWidget.medium(placement: 'home_native_bottom'),
         ),
 
         SizedBox(height: isDesktop ? 32 : 120),

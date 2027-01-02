@@ -1346,16 +1346,10 @@ class AppLocalizationsOr extends AppLocalizations {
   String get aiStudioPromoBadge => 'ନୂଆ • ଏଆଇ ଷ୍ଟୁଡିଓ';
 
   @override
-  String get aiStudioPromoSubtitle => 'ଆପଣଙ୍କ ସ୍ୱପ୍ନର ଭାଷା ସୃଷ୍ଟି କରନ୍ତୁ।';
-
-  @override
   String get learnMore => 'ଅଧିକ ଜାଣନ୍ତୁ';
 
   @override
   String get instantTranslate => 'ତୁରନ୍ତ ଅନୁବାଦ';
-
-  @override
-  String get anyLanguageToOlChiki => 'ଯେକ any ଣସି ଭାଷାରୁ ଓଲ୍ ଚିକି';
 
   @override
   String get aiBadge => 'AI';
@@ -1387,10 +1381,6 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get aiVoiceTitle => 'ଏଆଇ ସ୍ୱର';
-
-  @override
-  String get aiVoicePromoSubtitle =>
-      'ଯାହା ଖୁସି ଟାଇପ୍ କରନ୍ତୁ — ସାନ୍ତାଳିରେ ଶୁଣନ୍ତୁ।';
 
   @override
   String get tryNow => 'ଏବେ ଚେଷ୍ଟା କରନ୍ତୁ';
@@ -2270,29 +2260,55 @@ class AppLocalizationsOr extends AppLocalizations {
   String get traceHintDone => 'ବହୁତ ସୁନ୍ଦର!';
 
   @override
-  String get makePictureTitle => 'ଛବି ତିଆରି କରନ୍ତୁ';
+  String get wallpaperTitle => 'ୱାଲପେପର';
 
   @override
-  String get makePictureSubtitle => 'ଓଲ ଚିକିରେ ନାମ ଲେଖି ସେୟାର କରନ୍ତୁ।';
+  String get wallpaperInput => 'ନାମ ବା ଶୁଭେଚ୍ଛା';
 
   @override
-  String get makePictureInput => 'ନାମ ବା ଶୁଭେଚ୍ଛା';
+  String get wallpaperHint => 'ଇଂରାଜୀରେ ଟାଇପ୍ କରନ୍ତୁ। johar ରୁ ᱡᱚᱦᱟᱨ ହୁଏ।';
 
   @override
-  String get makePictureHint => 'ଇଂରାଜୀରେ ଟାଇପ୍ କରନ୍ତୁ। johar ରୁ ᱡᱚᱦᱟᱨ ହୁଏ।';
+  String get wallpaperPetals => 'ପତ୍ର';
 
   @override
-  String get makePictureFont => 'ଷ୍ଟାଇଲ୍ ବାଛନ୍ତୁ';
+  String get wallpaperStars => 'ରାତି ଆକାଶ';
 
   @override
-  String get makePictureShare => 'ଛବି ସେୟାର କରନ୍ତୁ';
+  String get wallpaperWaves => 'ପାଣି';
 
   @override
-  String makePictureMessage(String url) {
+  String get wallpaperRays => 'ସୂର୍ଯ୍ୟ';
+
+  @override
+  String get wallpaperSet => 'ୱାଲପେପର ଲଗାନ୍ତୁ';
+
+  @override
+  String get wallpaperShare => 'ଛବି ସେଭ୍ ବା ସେୟାର କରନ୍ତୁ';
+
+  @override
+  String get wallpaperFullView => 'ବଟନ୍ ଦେଖାନ୍ତୁ ବା ଲୁଚାନ୍ତୁ';
+
+  @override
+  String get wallpaperFromWord => 'ଏହି ଶବ୍ଦର ୱାଲପେପର ତିଆରି କରନ୍ତୁ';
+
+  @override
+  String get wallpaperDone => 'ଆପଣଙ୍କ ୱାଲପେପର ବଦଳିଗଲା।';
+
+  @override
+  String get wallpaperStillOnly =>
+      'ଏହି ଫୋନରେ ଚଳନ୍ତା ୱାଲପେପର ନାହିଁ, ତେଣୁ ସ୍ଥିର ୱାଲପେପର ଲଗାଗଲା।';
+
+  @override
+  String get wallpaperAndroidOnly =>
+      'ଚଳନ୍ତା ୱାଲପେପର ପାଇଁ Android ଫୋନରେ Olitun ଆପ୍ ଦରକାର। ଏଠାରେ ସ୍ଥିର ଛବି ମିଳିବ।';
+
+  @override
+  String get wallpaperFailed =>
+      'ୱାଲପେପର ତିଆରି ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String wallpaperMessage(String url) {
     return 'Olitun ରେ ତିଆରି। ମାଗଣାରେ ଓଲ ଚିକି ଶିଖନ୍ତୁ: $url';
   }
-
-  @override
-  String get makePictureFailed =>
-      'ଛବି ସେୟାର ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 }

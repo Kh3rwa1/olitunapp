@@ -118,9 +118,12 @@ class LearningAnalyticsEvents {
   /// the funnel pair.
   static const todayReviewTapped = 'today_review_tapped';
 
-  /// A picture made with an Olitun font was shared. metadata.font only; the
-  /// learner's words are never recorded.
-  static const pictureShared = 'picture_shared';
+  /// Wallpapers carry metadata.font and metadata.scene only; the learner's
+  /// words are never recorded. Opened means Android asked the person; whether
+  /// they said yes is not known.
+  static const wallpaperOpened = 'wallpaper_opened';
+  static const wallpaperSet = 'wallpaper_set';
+  static const wallpaperShared = 'wallpaper_shared';
 
   // Course purchase funnel (paywall -> Razorpay -> Worker verify)
   static const paywallViewed = 'paywall_viewed';

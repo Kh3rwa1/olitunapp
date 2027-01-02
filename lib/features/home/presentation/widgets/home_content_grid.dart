@@ -7,11 +7,9 @@ import '../../../../shared/widgets/bento_grid.dart';
 import '../../../../shared/models/catalog/category_entity.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../l10n/generated/app_localizations.dart';
-import 'home_tool_tile.dart';
 
 // ═══════════════════════════════════════════════════════════
-// BENTO CONTENT GRID — AI Translate + Category cards
+// BENTO CONTENT GRID — category cards
 // ═══════════════════════════════════════════════════════════
 class HomeContentGrid extends StatelessWidget {
   final bool isDark;
@@ -33,46 +31,10 @@ class HomeContentGrid extends StatelessWidget {
     [AppColors.accentPurple, AppColors.accentPurple],
   ];
 
-  /// Translate + AI Voice as two quiet tool tiles (same destinations as the
-  /// old gradient banners).
-  Widget _buildToolsRow(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return AnimatedBentoChild(
-      index: 6,
-      // IntrinsicHeight: a stretched Row needs a bounded height inside the
-      // scrolling Column, and both tiles should match each other's height.
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: HomeToolTile(
-                icon: Icons.translate_rounded,
-                title: l10n.instantTranslate,
-                subtitle: l10n.anyLanguageToOlChiki,
-                accent: AppColors.indigoVivid,
-                onTap: () => context.push('/translate'),
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: HomeToolTile(
-                icon: Icons.mic_rounded,
-                title: l10n.aiVoiceTitle,
-                subtitle: l10n.aiVoicePromoSubtitle,
-                onTap: () => context.push('/voice'),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildCategoryCard(CategoryEntity cat, int catIndex) {
     final grad = _categoryGradients[catIndex % _categoryGradients.length];
     return AnimatedBentoChild(
-      index: 7 + catIndex,
+      index: 6 + catIndex,
       child: _BentoCategoryCard(category: cat, gradientColors: grad),
     );
   }
@@ -86,43 +48,7 @@ class HomeContentGrid extends StatelessWidget {
       (i) => _buildCategoryCard(categories[i], i),
     );
 
-    if (cols >= 3) {
-      final firstRowCats = catCards.take(cols - 2).toList();
-      final remainingCats = catCards.skip(cols - 2).toList();
-
-      return Column(
-        children: [
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(flex: 2, child: _buildToolsRow(context)),
-                ...firstRowCats.map(
-                  (card) => Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: gap),
-                      child: card,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (remainingCats.isNotEmpty) ...[
-            const SizedBox(height: gap),
-            _buildCategoryRows(remainingCats, cols, gap),
-          ],
-        ],
-      );
-    } else {
-      return Column(
-        children: [
-          _buildToolsRow(context),
-          const SizedBox(height: gap),
-          _buildCategoryRows(catCards, 2, gap),
-        ],
-      );
-    }
+    return _buildCategoryRows(catCards, cols, gap);
   }
 
   Widget _buildCategoryRows(List<Widget> cards, int cols, double gap) {

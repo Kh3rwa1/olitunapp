@@ -22,6 +22,7 @@ import 'widgets/profile_avatar_picker_sheet.dart';
 import 'widgets/streak_calendar.dart';
 import 'widgets/mastery_chart.dart';
 import 'widgets/next_milestone_card.dart';
+import 'widgets/rewarded_bonus_card.dart';
 import 'widgets/progress_screen_sections.dart';
 import '../../../core/ads/widgets/native_ad_widget.dart';
 import '../../../core/ads/widgets/banner_ad_widget.dart';
@@ -134,6 +135,8 @@ class ProgressScreen extends ConsumerWidget {
                         StreakCalendar(stats: stats),
                         const SizedBox(height: 24),
                         const NextMilestoneCard(),
+                        const SizedBox(height: 16),
+                        const RewardedBonusCard(),
                         const SizedBox(height: 16),
                         const RepaintBoundary(
                           child: NativeAdWidget(placement: 'profile_native'),

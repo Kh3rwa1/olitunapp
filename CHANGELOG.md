@@ -5,6 +5,18 @@ All notable changes to Olitun will be documented in this file.
 This project uses conventional commits and release-please to keep release notes
 and tags consistent.
 
+## [1.6.0](https://github.com/Kh3rwa1/olitunapp/compare/olitun-v1.5.0...olitun-v1.6.0) (2027-01-02)
+
+
+### Features
+
+* add the Olitun app for Canva ([#500](https://github.com/Kh3rwa1/olitunapp/issues/500)) ([d051580](https://github.com/Kh3rwa1/olitunapp/commit/d051580bd5a0861b5ba910ec0b78ff7916c18ded))
+* make and share a picture in the 27 Olitun fonts ([#498](https://github.com/Kh3rwa1/olitunapp/issues/498)) ([9915244](https://github.com/Kh3rwa1/olitunapp/commit/991524452543813b44cabdf5ce67c3fb5a93c611))
+* make the code and the 27 Ol Chiki fonts open source ([#499](https://github.com/Kh3rwa1/olitunapp/issues/499)) ([b49b6e6](https://github.com/Kh3rwa1/olitunapp/commit/b49b6e6c6432bc4171d19e5e10f808e90abdf1fe))
+* **web:** 27 Ol Chiki fonts at olitun.in/fonts ([#494](https://github.com/Kh3rwa1/olitunapp/issues/494)) ([cd2b345](https://github.com/Kh3rwa1/olitunapp/commit/cd2b34533bef01c837e419f694ff11d9b8592bee))
+* **web:** add the Olitun Keyboard for Windows to the fonts page ([#497](https://github.com/Kh3rwa1/olitunapp/issues/497)) ([a14b0c5](https://github.com/Kh3rwa1/olitunapp/commit/a14b0c56b0a5c3c409736af196acafb83dd9f7f3))
+* **web:** credit the makers on the fonts page ([#496](https://github.com/Kh3rwa1/olitunapp/issues/496)) ([1c050e9](https://github.com/Kh3rwa1/olitunapp/commit/1c050e92221a111ce6c6ac722ac7c245583b9373))
+
 ## [1.5.0](https://github.com/Kh3rwa1/olitunapp/compare/olitun-v1.4.0...olitun-v1.5.0) (2027-01-01)
 
 

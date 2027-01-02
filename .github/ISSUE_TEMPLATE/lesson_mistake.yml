@@ -1,0 +1,22 @@
+name: Mistake in a lesson
+description: A wrong spelling, meaning, translation or sound
+labels: ["content"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The lesson, word or screen
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: How do you know?
+      description: For example, you speak Santali, you teach it, or a dictionary says so

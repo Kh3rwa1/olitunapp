@@ -135,7 +135,7 @@ function main() {
     console.error(
       `\n${failures} active lesson(s) below thresholds ` +
         `(${MIN_BLOCKS} blocks / ${MIN_QUESTIONS} questions). ` +
-        'See docs/audits/sentence_quiz_generation_audit.md.',
+        'See docs/history/audits/sentence_quiz_generation_audit.md.',
     );
     process.exit(1);
   }

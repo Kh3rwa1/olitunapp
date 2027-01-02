@@ -60,4 +60,4 @@
 5. **Phase 5 (Fail-Closed Release Signing):** `android/app/build.gradle.kts` lacked fail-closed enforcement for missing signing credentials in production mode. Needs explicit `ALLOW_DEBUG_RELEASE_SIGNING=true` requirement for CI verification mode.
 6. **Phase 6 (Immutable GitHub Action Pinning):** Workflows used mutable tags (`@v4`, `@v5`, `@v2`). Needs 40-character full commit SHAs and an automated pinning verification script.
 7. **Phase 7 (Privacy & Data Retention):** Transparent disclosures in `SECURITY.md`, `PRIVACY.md`, and `docs/DATA_RETENTION.md` regarding translation caching, rate limiting hashes, and retention cycles.
-8. **Phase 8-10 (Documentation & Accessibility):** Evidence-linked scorecard in `docs/PRODUCTION_READINESS_REPORT.md` and automated accessibility test suite.
+8. **Phase 8-10 (Documentation & Accessibility):** Evidence-linked scorecard in `docs/history/PRODUCTION_READINESS_REPORT.md` and automated accessibility test suite.

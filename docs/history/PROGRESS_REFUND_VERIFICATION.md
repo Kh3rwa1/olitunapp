@@ -3,7 +3,7 @@
 Single verification record for the progress-compaction and refund-recovery
 work, including two review-driven follow-up gaps (A: mixed-version wire
 compat; B: combined refund interruption). No prior report is superseded:
-`docs/PRODUCT_QUALITY_PLAN.md` remains the product plan; this file records
+`docs/history/PRODUCT_QUALITY_PLAN.md` remains the product plan; this file records
 evidence only. Nothing here claims production readiness, device testing,
 educator approval, or staging results.
 

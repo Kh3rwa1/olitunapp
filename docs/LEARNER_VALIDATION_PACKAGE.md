@@ -5,8 +5,8 @@ no results collected. A small pilot finds problems; it cannot support
 statistical claims about learning effectiveness or completion rates.
 Keep this separate from any future observation reports.
 
-Related: `docs/EXPERIENCE_EVALUATION_2026_09.md` (manual-evaluation checklist),
-`docs/PRODUCT_QUALITY_PLAN.md` (product-quality plan, on PR #262).
+Related: `docs/history/EXPERIENCE_EVALUATION_2026_09.md` (manual-evaluation checklist),
+`docs/history/PRODUCT_QUALITY_PLAN.md` (product-quality plan, on PR #262).
 
 ## 1. Participant criteria (10–15 learners)
 

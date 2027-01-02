@@ -2,6 +2,7 @@
   "name": "olitunapp-root",
   "version": "1.0.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "test": "npm run test:backend && node scripts/test_gitleaks_rules.mjs",

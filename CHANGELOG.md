@@ -5,6 +5,13 @@ All notable changes to Olitun will be documented in this file.
 This project uses conventional commits and release-please to keep release notes
 and tags consistent.
 
+## [1.7.0](https://github.com/Kh3rwa1/olitunapp/compare/olitun-v1.6.0...olitun-v1.7.0) (2027-01-02)
+
+
+### Features
+
+* make moving phone wallpapers, and a simpler home screen ([#501](https://github.com/Kh3rwa1/olitunapp/issues/501)) ([3456e5c](https://github.com/Kh3rwa1/olitunapp/commit/3456e5cc8ef0e9db74d26af42e64cfc9d3131fbb))
+
 ## [1.6.0](https://github.com/Kh3rwa1/olitunapp/compare/olitun-v1.5.0...olitun-v1.6.0) (2027-01-02)
 
 

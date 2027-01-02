@@ -165,27 +165,34 @@ export const App = () => {
               <TextInput {...props} maxLength={40} onChange={type} />
             )}
           />
-          <Button
-            variant="secondary"
-            stretch
-            onClick={() => setShowLetters(!showLetters)}
-          >
-            {showLetters ? t("letters.hide") : t("letters.show")}
-          </Button>
-          {showLetters && (
-            <Grid columns={6} spacing="0">
-              {LETTERS.map((letter) => (
-                <Button
-                  key={letter}
-                  stretch
-                  variant="tertiary"
-                  onClick={() => setText((text + letter).slice(0, 40))}
-                >
-                  {letter}
-                </Button>
-              ))}
-            </Grid>
-          )}
+          <div>
+            <Button
+              variant="secondary"
+              stretch
+              disclosure
+              pressed={showLetters}
+              ariaControls="letters"
+              onClick={() => setShowLetters(!showLetters)}
+            >
+              {showLetters ? t("letters.hide") : t("letters.show")}
+            </Button>
+            <div id="letters" hidden={!showLetters} style={{ paddingTop: 8 }}>
+              {/* Canva's buttons are at least 80px wide; six must fit in a row. */}
+              <style>{"#letters button { min-width: 0; padding: 0 }"}</style>
+              <Grid columns={6} spacing="1u">
+                {LETTERS.map((letter) => (
+                  <Button
+                    key={letter}
+                    stretch
+                    variant="tertiary"
+                    onClick={() => setText((text + letter).slice(0, 40))}
+                  >
+                    {letter}
+                  </Button>
+                ))}
+              </Grid>
+            </div>
+          </div>
           <Columns spacing="1u" alignY="center">
             <Column width="content">
               <ColorSelector color={words.color} onChange={setColor} />

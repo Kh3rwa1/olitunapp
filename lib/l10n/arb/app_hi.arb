@@ -1345,5 +1345,20 @@
     "traceHintStayClose": "रेखा के और पास रहें",
     "traceHintKeepGoing": "अच्छी शुरुआत। आकार पूरा होने तक चलते रहें",
     "traceHintAlmost": "बहुत अच्छे। बस थोड़ा सा बाकी है",
-    "traceHintDone": "बहुत बढ़िया!"
+    "traceHintDone": "बहुत बढ़िया!",
+    "makePictureTitle": "तस्वीर बनाएँ",
+    "makePictureSubtitle": "ओल चिकी में नाम लिखें और शेयर करें।",
+    "makePictureInput": "नाम या शुभकामना",
+    "makePictureHint": "अंग्रेज़ी में टाइप करें। johar से ᱡᱚᱦᱟᱨ बनता है।",
+    "makePictureFont": "स्टाइल चुनें",
+    "makePictureShare": "तस्वीर शेयर करें",
+    "makePictureMessage": "Olitun से बनाया। ओल चिकी मुफ़्त सीखें: {url}",
+    "@makePictureMessage": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "makePictureFailed": "तस्वीर शेयर नहीं हो सकी। फिर से कोशिश करें।"
 }

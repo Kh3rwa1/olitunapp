@@ -2267,4 +2267,31 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get traceHintDone => 'बहुत बढ़िया!';
+
+  @override
+  String get makePictureTitle => 'तस्वीर बनाएँ';
+
+  @override
+  String get makePictureSubtitle => 'ओल चिकी में नाम लिखें और शेयर करें।';
+
+  @override
+  String get makePictureInput => 'नाम या शुभकामना';
+
+  @override
+  String get makePictureHint =>
+      'अंग्रेज़ी में टाइप करें। johar से ᱡᱚᱦᱟᱨ बनता है।';
+
+  @override
+  String get makePictureFont => 'स्टाइल चुनें';
+
+  @override
+  String get makePictureShare => 'तस्वीर शेयर करें';
+
+  @override
+  String makePictureMessage(String url) {
+    return 'Olitun से बनाया। ओल चिकी मुफ़्त सीखें: $url';
+  }
+
+  @override
+  String get makePictureFailed => 'तस्वीर शेयर नहीं हो सकी। फिर से कोशिश करें।';
 }

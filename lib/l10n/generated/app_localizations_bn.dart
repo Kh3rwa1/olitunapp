@@ -2262,4 +2262,30 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get traceHintDone => 'দারুণ হয়েছে!';
+
+  @override
+  String get makePictureTitle => 'ছবি বানান';
+
+  @override
+  String get makePictureSubtitle => 'ওল চিকিতে নাম লিখে শেয়ার করুন।';
+
+  @override
+  String get makePictureInput => 'নাম বা শুভেচ্ছা';
+
+  @override
+  String get makePictureHint => 'ইংরেজিতে টাইপ করুন। johar থেকে ᱡᱚᱦᱟᱨ হয়।';
+
+  @override
+  String get makePictureFont => 'স্টাইল বেছে নিন';
+
+  @override
+  String get makePictureShare => 'ছবি শেয়ার করুন';
+
+  @override
+  String makePictureMessage(String url) {
+    return 'Olitun দিয়ে বানানো। বিনামূল্যে ওল চিকি শিখুন: $url';
+  }
+
+  @override
+  String get makePictureFailed => 'ছবিটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
 }

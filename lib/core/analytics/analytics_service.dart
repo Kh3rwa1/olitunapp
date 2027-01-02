@@ -118,6 +118,10 @@ class LearningAnalyticsEvents {
   /// the funnel pair.
   static const todayReviewTapped = 'today_review_tapped';
 
+  /// A picture made with an Olitun font was shared. metadata.font only; the
+  /// learner's words are never recorded.
+  static const pictureShared = 'picture_shared';
+
   // Course purchase funnel (paywall -> Razorpay -> Worker verify)
   static const paywallViewed = 'paywall_viewed';
   static const purchaseStarted = 'purchase_started';

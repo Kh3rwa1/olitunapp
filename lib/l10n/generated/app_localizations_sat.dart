@@ -2263,4 +2263,31 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get traceHintDone => 'Great trace!';
+
+  @override
+  String get makePictureTitle => 'Make a picture';
+
+  @override
+  String get makePictureSubtitle => 'Write a name in Ol Chiki and share it.';
+
+  @override
+  String get makePictureInput => 'Name or greeting';
+
+  @override
+  String get makePictureHint => 'Type in English. johar becomes ᱡᱚᱦᱟᱨ.';
+
+  @override
+  String get makePictureFont => 'Choose a style';
+
+  @override
+  String get makePictureShare => 'Share picture';
+
+  @override
+  String makePictureMessage(String url) {
+    return 'Made with Olitun. Learn Ol Chiki free: $url';
+  }
+
+  @override
+  String get makePictureFailed =>
+      'The picture could not be shared. Please try again.';
 }

@@ -4093,6 +4093,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Great trace!'**
   String get traceHintDone;
+
+  /// No description provided for @makePictureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a picture'**
+  String get makePictureTitle;
+
+  /// No description provided for @makePictureSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name in Ol Chiki and share it.'**
+  String get makePictureSubtitle;
+
+  /// No description provided for @makePictureInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or greeting'**
+  String get makePictureInput;
+
+  /// No description provided for @makePictureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type in English. johar becomes ᱡᱚᱦᱟᱨ.'**
+  String get makePictureHint;
+
+  /// No description provided for @makePictureFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a style'**
+  String get makePictureFont;
+
+  /// No description provided for @makePictureShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share picture'**
+  String get makePictureShare;
+
+  /// No description provided for @makePictureMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Olitun. Learn Ol Chiki free: {url}'**
+  String makePictureMessage(String url);
+
+  /// No description provided for @makePictureFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture could not be shared. Please try again.'**
+  String get makePictureFailed;
 }
 
 class _AppLocalizationsDelegate

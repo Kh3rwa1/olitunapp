@@ -2268,4 +2268,31 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get traceHintDone => 'ବହୁତ ସୁନ୍ଦର!';
+
+  @override
+  String get makePictureTitle => 'ଛବି ତିଆରି କରନ୍ତୁ';
+
+  @override
+  String get makePictureSubtitle => 'ଓଲ ଚିକିରେ ନାମ ଲେଖି ସେୟାର କରନ୍ତୁ।';
+
+  @override
+  String get makePictureInput => 'ନାମ ବା ଶୁଭେଚ୍ଛା';
+
+  @override
+  String get makePictureHint => 'ଇଂରାଜୀରେ ଟାଇପ୍ କରନ୍ତୁ। johar ରୁ ᱡᱚᱦᱟᱨ ହୁଏ।';
+
+  @override
+  String get makePictureFont => 'ଷ୍ଟାଇଲ୍ ବାଛନ୍ତୁ';
+
+  @override
+  String get makePictureShare => 'ଛବି ସେୟାର କରନ୍ତୁ';
+
+  @override
+  String makePictureMessage(String url) {
+    return 'Olitun ରେ ତିଆରି। ମାଗଣାରେ ଓଲ ଚିକି ଶିଖନ୍ତୁ: $url';
+  }
+
+  @override
+  String get makePictureFailed =>
+      'ଛବି ସେୟାର ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 }

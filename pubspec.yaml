@@ -122,6 +122,35 @@ flutter:
     - assets/animations/avatars/
     - assets/seed/
     - assets/audio/
+    # The 27 Olitun fonts, shared with olitun.in/fonts. Listed one by one so
+    # the ZIPs and colour fonts beside them stay out of the app.
+    - web/fonts/files/Ato-Regular.ttf
+    - web/fonts/files/Baha-Regular.ttf
+    - web/fonts/files/Bir-Regular.ttf
+    - web/fonts/files/Chene-Regular.ttf
+    - web/fonts/files/Dare-Regular.ttf
+    - web/fonts/files/Dharti-Regular.ttf
+    - web/fonts/files/Gate-Regular.ttf
+    - web/fonts/files/Gitil-Regular.ttf
+    - web/fonts/files/Hamal-Regular.ttf
+    - web/fonts/files/Hopon-Regular.ttf
+    - web/fonts/files/Hoy-Regular.ttf
+    - web/fonts/files/Ipil-Regular.ttf
+    - web/fonts/files/Jiling-Regular.ttf
+    - web/fonts/files/Landa-Regular.ttf
+    - web/fonts/files/Lil-Regular.ttf
+    - web/fonts/files/Lingi-Regular.ttf
+    - web/fonts/files/Loa-Regular.ttf
+    - web/fonts/files/Marang-Regular.ttf
+    - web/fonts/files/Nanha-Regular.ttf
+    - web/fonts/files/Osar-Regular.ttf
+    - web/fonts/files/Raha-Regular.ttf
+    - web/fonts/files/Ratang-Regular.ttf
+    - web/fonts/files/Sakam-Regular.ttf
+    - web/fonts/files/Sengel-Regular.ttf
+    - web/fonts/files/Serma-Regular.ttf
+    - web/fonts/files/Singi-Regular.ttf
+    - web/fonts/files/Tuyu-Regular.ttf
 
 
 

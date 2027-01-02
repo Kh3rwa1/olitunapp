@@ -1345,5 +1345,20 @@
     "traceHintStayClose": "Stay closer to the guide line",
     "traceHintKeepGoing": "Good start. Keep tracing to finish the shape",
     "traceHintAlmost": "Nice control. Complete the last bit cleanly",
-    "traceHintDone": "Great trace!"
+    "traceHintDone": "Great trace!",
+    "makePictureTitle": "Make a picture",
+    "makePictureSubtitle": "Write a name in Ol Chiki and share it.",
+    "makePictureInput": "Name or greeting",
+    "makePictureHint": "Type in English. johar becomes ᱡᱚᱦᱟᱨ.",
+    "makePictureFont": "Choose a style",
+    "makePictureShare": "Share picture",
+    "makePictureMessage": "Made with Olitun. Learn Ol Chiki free: {url}",
+    "@makePictureMessage": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "makePictureFailed": "The picture could not be shared. Please try again."
 }

@@ -38,7 +38,7 @@ class GrowthShareService {
     }
   }
 
-  /// Shares an image card on mobile via native share sheet or falls back to text/clipboard on web.
+  /// Shares an image card on mobile via native share sheet or, on the web, the browser's share sheet or a download.
   Future<ShareOutcome> shareCardImage({
     required Uint8List imageBytes,
     required String filename,
@@ -47,8 +47,23 @@ class GrowthShareService {
     Rect? shareOrigin,
   }) async {
     if (kIsWeb) {
-      // Web fallback: copy share text to clipboard
-      return copyTextToClipboard(text);
+      // Opens the browser's share sheet, or downloads the picture without one.
+      try {
+        final result = await SharePlus.instance.share(
+          ShareParams(
+            subject: title,
+            text: text,
+            files: [XFile.fromData(imageBytes, mimeType: 'image/png')],
+            fileNameOverrides: [filename],
+          ),
+        );
+        return result.status == ShareResultStatus.dismissed
+            ? ShareOutcome.cancelled
+            : ShareOutcome.shared;
+      } catch (e) {
+        AppLogger.debug('Web image share failed: $e');
+        return copyTextToClipboard(text);
+      }
     }
 
     try {

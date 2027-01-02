@@ -267,6 +267,9 @@ jobs:
             --dart-define=BUILD_SHA=$BUILD_SHA \
             --dart-define=BUILT_AT=$BUILT_AT
 
+          # As in scripts/build_web.sh: engine debug names, only read by profilers.
+          find build/web/canvaskit -name '*.symbols' -delete
+
           mkdir -p build/web
           echo "{\"sha\": \"$BUILD_SHA\", \"builtAt\": \"$BUILT_AT\", \"environment\": \"ci\"}" > build/web/build-info.json
 

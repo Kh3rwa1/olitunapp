@@ -262,6 +262,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         // (4b) Word of the day: a new word every day, with a path into
         // daily practice.
         const RepaintBoundary(child: WordOfDayCard()),
+        const SizedBox(height: 16),
+        RepaintBoundary(
+          child: HomeToolTile(
+            icon: Icons.brush_rounded,
+            title: l10n.makePictureTitle,
+            subtitle: l10n.makePictureSubtitle,
+            accent: AppColors.accentTerracotta,
+            onTap: () => context.push('/picture'),
+          ),
+        ),
         const SizedBox(height: 20),
 
         // (5) Secondary content lives BELOW the learning actions:

@@ -1345,5 +1345,20 @@
     "traceHintStayClose": "রেখার আরও কাছে থাকুন",
     "traceHintKeepGoing": "ভালো শুরু। আকার শেষ না হওয়া পর্যন্ত চালিয়ে যান",
     "traceHintAlmost": "খুব ভালো। আর একটু বাকি",
-    "traceHintDone": "দারুণ হয়েছে!"
+    "traceHintDone": "দারুণ হয়েছে!",
+    "makePictureTitle": "ছবি বানান",
+    "makePictureSubtitle": "ওল চিকিতে নাম লিখে শেয়ার করুন।",
+    "makePictureInput": "নাম বা শুভেচ্ছা",
+    "makePictureHint": "ইংরেজিতে টাইপ করুন। johar থেকে ᱡᱚᱦᱟᱨ হয়।",
+    "makePictureFont": "স্টাইল বেছে নিন",
+    "makePictureShare": "ছবি শেয়ার করুন",
+    "makePictureMessage": "Olitun দিয়ে বানানো। বিনামূল্যে ওল চিকি শিখুন: {url}",
+    "@makePictureMessage": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "makePictureFailed": "ছবিটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।"
 }

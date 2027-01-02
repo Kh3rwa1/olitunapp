@@ -3,6 +3,7 @@ package com.ol.itun
 import android.os.Bundle
 import androidx.core.view.WindowCompat
 import com.ryanheise.audioservice.AudioServiceFragmentActivity
+import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : AudioServiceFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,5 +14,10 @@ class MainActivity : AudioServiceFragmentActivity() {
         // (androidx enableEdgeToEdge() still calls setStatusBarColor and
         // setNavigationBarColor on older APIs).
         WindowCompat.setDecorFitsSystemWindows(window, false)
+    }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        WallpaperChannel(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 }

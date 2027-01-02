@@ -700,10 +700,8 @@
     "aiTranslatorTitle": "AI Translator",
     "voiceSpeakWithConfidence": "ᱜᱟᱨᱢ ᱥᱟᱨ᱑ᱟᱴ ᱛᱮ ᱠᱟᱦᱟᱨ ᱢᱮ",
     "aiStudioPromoBadge": "NEW • AI STUDIO",
-    "aiStudioPromoSubtitle": "ᱥᱠᱟᱱ ᱥᱟᱞ ᱟᱹᱨᱤᱭᱟᱹ ᱵᱟᱭᱟᱨᱮᱢ ᱢᱮ.",
     "learnMore": "ᱠᱟᱹᱰᱟᱨ ᱥᱤᱦᱟᱨᱟᱨ",
     "instantTranslate": "ᱠᱟᱹᱰᱟᱨᱤᱠ ᱛᱟᱲᱮᱫ",
-    "anyLanguageToOlChiki": "ᱡᱤᱭᱟᱢ ᱵᱷᱟᱥᱟ ᱠᱷᱚᱱ ᱧᱤᱛᱚᱠᱤ ᱠᱷᱚᱱ",
     "aiBadge": "AI",
     "yourLearningPath": "ᱟᱢᱟᱫ ᱥᱤᱦᱟᱨ ᱫᱤᱥᱛᱟᱨ",
     "stepOfPath": "Step {step} of {total}: ",
@@ -713,7 +711,6 @@
     "close": "ᱵᱤᱰᱮᱢ",
     "aiVoicePromoBadge": "NEW • AI VOICE",
     "aiVoiceTitle": "AI Voice",
-    "aiVoicePromoSubtitle": "ᱡᱤᱭᱟᱢ ᱞᱟᱦᱟᱨ ᱛᱤᱯᱤᱱ ᱢᱮ — ᱥᱟᱱᱛᱟᱞᱤ ᱛᱮ ᱧᱮᱞᱟᱨ ᱢᱮ.",
     "tryNow": "ᱠᱟᱱᱟᱱ ᱞᱟᱦᱟᱨ ᱢᱮ",
     "k15Styles": "ᱟᱲᱟᱝ • 15 styles",
     "backToLearningPaths": "ᱥᱤᱦᱟᱨ ᱫᱤᱥᱛᱟᱨ ᱛᱟᱦᱮᱞ",
@@ -1346,19 +1343,27 @@
     "traceHintKeepGoing": "Good start. Keep tracing to finish the shape",
     "traceHintAlmost": "Nice control. Complete the last bit cleanly",
     "traceHintDone": "Great trace!",
-    "makePictureTitle": "Make a picture",
-    "makePictureSubtitle": "Write a name in Ol Chiki and share it.",
-    "makePictureInput": "Name or greeting",
-    "makePictureHint": "Type in English. johar becomes ᱡᱚᱦᱟᱨ.",
-    "makePictureFont": "Choose a style",
-    "makePictureShare": "Share picture",
-    "makePictureMessage": "Made with Olitun. Learn Ol Chiki free: {url}",
-    "@makePictureMessage": {
+    "wallpaperTitle": "Wallpaper",
+    "wallpaperInput": "Name or greeting",
+    "wallpaperHint": "Type in English. johar becomes ᱡᱚᱦᱟᱨ.",
+    "wallpaperPetals": "Leaves",
+    "wallpaperStars": "Night sky",
+    "wallpaperWaves": "Water",
+    "wallpaperRays": "Sun",
+    "wallpaperSet": "Set as wallpaper",
+    "wallpaperShare": "Save or share picture",
+    "wallpaperFullView": "Show or hide the controls",
+    "wallpaperFromWord": "Make a wallpaper of this word",
+    "wallpaperDone": "Your wallpaper has changed.",
+    "wallpaperStillOnly": "This phone has no moving wallpapers, so a still one was set.",
+    "wallpaperAndroidOnly": "Moving wallpapers need the Olitun app on an Android phone. Here you get a still picture.",
+    "wallpaperFailed": "The wallpaper could not be made. Please try again.",
+    "wallpaperMessage": "Made with Olitun. Learn Ol Chiki free: {url}",
+    "@wallpaperMessage": {
         "placeholders": {
             "url": {
                 "type": "String"
             }
         }
-    },
-    "makePictureFailed": "The picture could not be shared. Please try again."
+    }
 }

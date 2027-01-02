@@ -1358,16 +1358,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiStudioPromoBadge => 'NEW • AI STUDIO';
 
   @override
-  String get aiStudioPromoSubtitle => 'Scan or speak — get Santali text.';
-
-  @override
   String get learnMore => 'Learn more';
 
   @override
   String get instantTranslate => 'Instant Translate';
-
-  @override
-  String get anyLanguageToOlChiki => 'Any Language → Ol Chiki';
 
   @override
   String get aiBadge => 'AI';
@@ -1399,9 +1393,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiVoiceTitle => 'AI Voice';
-
-  @override
-  String get aiVoicePromoSubtitle => 'Type anything — hear it in Santali.';
 
   @override
   String get tryNow => 'Try now';
@@ -2287,29 +2278,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get traceHintDone => 'Great trace!';
 
   @override
-  String get makePictureTitle => 'Make a picture';
+  String get wallpaperTitle => 'Wallpaper';
 
   @override
-  String get makePictureSubtitle => 'Write a name in Ol Chiki and share it.';
+  String get wallpaperInput => 'Name or greeting';
 
   @override
-  String get makePictureInput => 'Name or greeting';
+  String get wallpaperHint => 'Type in English. johar becomes ᱡᱚᱦᱟᱨ.';
 
   @override
-  String get makePictureHint => 'Type in English. johar becomes ᱡᱚᱦᱟᱨ.';
+  String get wallpaperPetals => 'Leaves';
 
   @override
-  String get makePictureFont => 'Choose a style';
+  String get wallpaperStars => 'Night sky';
 
   @override
-  String get makePictureShare => 'Share picture';
+  String get wallpaperWaves => 'Water';
 
   @override
-  String makePictureMessage(String url) {
+  String get wallpaperRays => 'Sun';
+
+  @override
+  String get wallpaperSet => 'Set as wallpaper';
+
+  @override
+  String get wallpaperShare => 'Save or share picture';
+
+  @override
+  String get wallpaperFullView => 'Show or hide the controls';
+
+  @override
+  String get wallpaperFromWord => 'Make a wallpaper of this word';
+
+  @override
+  String get wallpaperDone => 'Your wallpaper has changed.';
+
+  @override
+  String get wallpaperStillOnly =>
+      'This phone has no moving wallpapers, so a still one was set.';
+
+  @override
+  String get wallpaperAndroidOnly =>
+      'Moving wallpapers need the Olitun app on an Android phone. Here you get a still picture.';
+
+  @override
+  String get wallpaperFailed =>
+      'The wallpaper could not be made. Please try again.';
+
+  @override
+  String wallpaperMessage(String url) {
     return 'Made with Olitun. Learn Ol Chiki free: $url';
   }
-
-  @override
-  String get makePictureFailed =>
-      'The picture could not be shared. Please try again.';
 }

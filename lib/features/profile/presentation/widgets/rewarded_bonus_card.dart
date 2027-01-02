@@ -6,7 +6,7 @@ import '../../../../core/ads/rewarded_ad_manager.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// Opt-in rewarded ad on Home: watch a short ad, earn 50 stars. Only shown
+/// Opt-in rewarded ad on Profile: watch a short ad, earn 50 stars. Only shown
 /// to learners who see ads (ad-free users would get free stars).
 class RewardedBonusCard extends ConsumerStatefulWidget {
   const RewardedBonusCard({super.key});

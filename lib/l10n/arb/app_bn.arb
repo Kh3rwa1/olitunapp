@@ -700,10 +700,8 @@
     "aiTranslatorTitle": "এআই অনুবাদক",
     "voiceSpeakWithConfidence": "আত্মবিশ্বাসের সাথে কথা বলুন",
     "aiStudioPromoBadge": "নতুন • এআই স্টুডিও",
-    "aiStudioPromoSubtitle": "আপনার স্বপ্নের ভাষা তৈরি করুন।",
     "learnMore": "আরও জানুন",
     "instantTranslate": "তাৎক্ষণিক অনুবাদ",
-    "anyLanguageToOlChiki": "যেকোনো ভাষা থেকে ওল চিকি",
     "aiBadge": "AI",
     "yourLearningPath": "আপনার শেখার পথ",
     "stepOfPath": "ধাপ {step} / {total}: ",
@@ -713,7 +711,6 @@
     "close": "বন্ধ করুন",
     "aiVoicePromoBadge": "নতুন • এআই কণ্ঠ",
     "aiVoiceTitle": "এআই কণ্ঠ",
-    "aiVoicePromoSubtitle": "যা খুশি টাইপ করুন — সাঁওতালিতে শুনুন।",
     "tryNow": "এখনই চেষ্টা করুন",
     "k15Styles": "ᱟᱲᱟᱝ • 15 styles",
     "backToLearningPaths": "শেখার পথে ফিরে যান",
@@ -1346,19 +1343,27 @@
     "traceHintKeepGoing": "ভালো শুরু। আকার শেষ না হওয়া পর্যন্ত চালিয়ে যান",
     "traceHintAlmost": "খুব ভালো। আর একটু বাকি",
     "traceHintDone": "দারুণ হয়েছে!",
-    "makePictureTitle": "ছবি বানান",
-    "makePictureSubtitle": "ওল চিকিতে নাম লিখে শেয়ার করুন।",
-    "makePictureInput": "নাম বা শুভেচ্ছা",
-    "makePictureHint": "ইংরেজিতে টাইপ করুন। johar থেকে ᱡᱚᱦᱟᱨ হয়।",
-    "makePictureFont": "স্টাইল বেছে নিন",
-    "makePictureShare": "ছবি শেয়ার করুন",
-    "makePictureMessage": "Olitun দিয়ে বানানো। বিনামূল্যে ওল চিকি শিখুন: {url}",
-    "@makePictureMessage": {
+    "wallpaperTitle": "ওয়ালপেপার",
+    "wallpaperInput": "নাম বা শুভেচ্ছা",
+    "wallpaperHint": "ইংরেজিতে টাইপ করুন। johar থেকে ᱡᱚᱦᱟᱨ হয়।",
+    "wallpaperPetals": "পাতা",
+    "wallpaperStars": "রাতের আকাশ",
+    "wallpaperWaves": "জল",
+    "wallpaperRays": "সূর্য",
+    "wallpaperSet": "ওয়ালপেপার লাগান",
+    "wallpaperShare": "ছবি সেভ বা শেয়ার করুন",
+    "wallpaperFullView": "বোতাম দেখান বা লুকান",
+    "wallpaperFromWord": "এই শব্দের ওয়ালপেপার বানান",
+    "wallpaperDone": "আপনার ওয়ালপেপার বদলে গেছে।",
+    "wallpaperStillOnly": "এই ফোনে চলমান ওয়ালপেপার নেই, তাই স্থির ওয়ালপেপার লাগানো হয়েছে।",
+    "wallpaperAndroidOnly": "চলমান ওয়ালপেপারের জন্য Android ফোনে Olitun অ্যাপ দরকার। এখানে স্থির ছবি পাবেন।",
+    "wallpaperFailed": "ওয়ালপেপার বানানো যায়নি। আবার চেষ্টা করুন।",
+    "wallpaperMessage": "Olitun দিয়ে বানানো। বিনামূল্যে ওল চিকি শিখুন: {url}",
+    "@wallpaperMessage": {
         "placeholders": {
             "url": {
                 "type": "String"
             }
         }
-    },
-    "makePictureFailed": "ছবিটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।"
+    }
 }

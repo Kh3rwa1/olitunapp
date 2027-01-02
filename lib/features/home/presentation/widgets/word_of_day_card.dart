@@ -117,25 +117,40 @@ class WordOfDayCard extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: practice,
-              style: TextButton.styleFrom(
-                foregroundColor: isDark
-                    ? AppColors.primaryLight
-                    : AppColors.brandTextLight,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 10,
+          Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: practice,
+                    style: TextButton.styleFrom(
+                      foregroundColor: isDark
+                          ? AppColors.primaryLight
+                          : AppColors.brandTextLight,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 10,
+                      ),
+                    ),
+                    icon: const Icon(Icons.bolt_rounded, size: 18),
+                    label: Text(
+                      l10n.wordOfDayPractice,
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
                 ),
               ),
-              icon: const Icon(Icons.bolt_rounded, size: 18),
-              label: Text(
-                l10n.wordOfDayPractice,
-                style: const TextStyle(fontWeight: FontWeight.w800),
+              IconButton(
+                tooltip: l10n.wallpaperFromWord,
+                onPressed: () =>
+                    context.push('/wallpaper', extra: word.wordOlChiki),
+                color: isDark
+                    ? AppColors.primaryLight
+                    : AppColors.brandTextLight,
+                icon: const Icon(Icons.wallpaper_rounded, size: 22),
               ),
-            ),
+            ],
           ),
         ],
       ),

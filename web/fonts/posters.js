@@ -47,7 +47,8 @@ function rec(x,y,w,h,c){C.fillStyle=c;C.fillRect(x,y,w,h)}
 function ring(x,y,r,c,fill,w=1.7){C.beginPath();C.arc(x,y,r,0,pi*2);if(c){C.lineWidth=w;C.strokeStyle=c;C.stroke()}if(fill){C.fillStyle=fill;C.fill()}}
 function group(x,y,r,k,fn,ky=k){C.save();C.translate(x,y);C.rotate(r);C.scale(k,ky);fn();C.restore()}
 function star(x,y,r,c=ink){group(x,y,0,r/55,()=>path("M0-55Q4-3 44 0Q4 3 0 55Q-4 3-44 0Q-4-3 0-55Z",c))}
-function t(s,x,y,font,color=ink,ls=0){C.font=font;C.letterSpacing=ls+'px';C.fillStyle=color;C.fillText(s,x+ls/2,y);C.letterSpacing='0px'}
+// A plain poster has no font name or number on it.
+function t(s,x,y,font,color=ink,ls=0){if(setting.plain)return;C.font=font;C.letterSpacing=ls+'px';C.fillStyle=color;C.fillText(s,x+ls/2,y);C.letterSpacing='0px'}
 function caps(s,x,y,sz=22,c=ink,ls=6){t(s.toUpperCase(),x,y,'bold '+sz+'px Arial',c,ls)}
 function flower(x,y,r,n,col,disc,stroke){
 group(x,y,.97,r/75,()=>{for(let j=0;j<n;j++){C.rotate(pi*2/n);path(n>6?'M0 3C-27-35-22-80 0-72C21-80 28-35 0 3Z':'M0 0C-18-17-53-53-18-69Q-6-73 0-64Q12-78 25-66C45-41 21-8 0 0Z',col,stroke,2.4)}ring(0,0,16,stroke,disc)})}
@@ -133,7 +134,7 @@ if([1,3,4,5,8].includes(i)){
 
 if(!setting.transparent)deco();
 let words=txt.trim()||DEFAULT_TEXT,scale=setting.factor||1;
-let X=600,Y=setting.transparent?440:421;
+let X=600,Y=setting.transparent||setting.plain?440:421;
 let tilt=setting.transparent?0:([22,27].includes(i)?-.071:[3,4,7,25].includes(i)?-.039:0);
 let color=setting.color!==false;
 C.font=inkFont(f,210,color);

@@ -1,6 +1,6 @@
 # Olitun Privacy Policy
 
-**Last updated:** 15 October 2026
+**Last updated:** 2 January 2027
 
 Olitun is an educational app for learning Ol Chiki and Santali language and culture. This policy describes what data the Olitun app and its backend collect, why, where it is stored, who processes it, how long it is kept, and how you can delete it.
 
@@ -54,6 +54,8 @@ We share data with these providers only to run the features described above:
 ## 3. Data on Your Device
 
 Olitun works offline. Lesson progress, settings, profile choices, cached content, downloaded audio and queued requests (such as analytics events waiting to be sent) are stored on your device using the app's local storage. This storage is not encrypted by the app; it relies on your operating system's app sandbox. You can reset your progress in **Settings**, and uninstalling the app removes this data. Daily reminders are scheduled locally on your device.
+
+The Olitun app inside **Canva** sends nothing to us. The words you type are saved only in your Canva design, and Canva handles that design under its own privacy policy.
 
 ---
 

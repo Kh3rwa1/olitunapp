@@ -112,7 +112,7 @@ class _LegalSection {
 
 const _privacyDocument = _LegalDocument(
   title: 'Privacy Policy',
-  updated: 'Last updated: 15 October 2026',
+  updated: 'Last updated: 2 January 2027',
   sections: [
     _LegalSection(
       'What Olitun Collects',
@@ -137,6 +137,10 @@ const _privacyDocument = _LegalDocument(
     _LegalSection(
       'Local And Offline Data',
       'The app keeps progress, settings, cached content and queued requests on the device for offline use. This storage relies on the operating system sandbox. Resetting progress or uninstalling the app removes local learning data.',
+    ),
+    _LegalSection(
+      'Olitun For Canva',
+      'The Olitun app inside Canva sends nothing to us. The words you type are saved only in your Canva design, and Canva handles that design under its own privacy policy.',
     ),
     _LegalSection(
       'Deleting Your Account',

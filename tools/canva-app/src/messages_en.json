@@ -1,0 +1,58 @@
+{
+  "words.label": {
+    "defaultMessage": "Your words",
+    "description": "Label of the box where the user types Santali words"
+  },
+  "words.help": {
+    "defaultMessage": "Type on any keyboard. For example, johar.",
+    "description": "Help under the text box. English keys become Ol Chiki letters. Do not translate 'johar'."
+  },
+  "words.missing": {
+    "defaultMessage": "This font cannot write {character}. Please delete it.",
+    "description": "Error when the user typed a character that the font does not have"
+  },
+  "letters.hide": {
+    "defaultMessage": "Hide letters",
+    "description": "Button that hides the on-screen letters"
+  },
+  "letters.show": {
+    "defaultMessage": "Show all letters",
+    "description": "Button that shows the Ol Chiki letters to press"
+  },
+  "color.label": {
+    "defaultMessage": "Letter color",
+    "description": "Label next to the color picker for the letters"
+  },
+  "color.reset": {
+    "defaultMessage": "Reset",
+    "description": "Button that brings back the font's own color"
+  },
+  "error.add": {
+    "defaultMessage": "That did not work. Please try again.",
+    "description": "Error when words or a poster could not be added"
+  },
+  "error.unsupported": {
+    "defaultMessage": "You cannot add pictures to this page.",
+    "description": "Shown when the open design does not accept pictures from apps"
+  },
+  "action.update": {
+    "defaultMessage": "Update words",
+    "description": "Button that changes the words selected in the design"
+  },
+  "action.words": {
+    "defaultMessage": "Add words",
+    "description": "Button that adds the words, without a background, to the design"
+  },
+  "action.poster": {
+    "defaultMessage": "Add poster",
+    "description": "Button that adds the words on the decorated poster of the font"
+  },
+  "font.choose": {
+    "defaultMessage": "Choose the font {name}",
+    "description": "What a click on the poster of a font does"
+  },
+  "font.chosen": {
+    "defaultMessage": "Font: {name}",
+    "description": "The name of the font that is chosen, above the buttons that add words or a poster"
+  }
+}

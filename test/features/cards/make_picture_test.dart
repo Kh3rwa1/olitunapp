@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +43,13 @@ class _Analytics extends Mock implements LearningAnalyticsService {}
 void main() {
   late _Analytics analytics;
 
+  // Loaded in real time and once: a load that starts inside one widget test
+  // never finishes for the next one. Fails if a font is not in the app.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await Future.wait(olitunFonts.map((f) => f.load()));
+  });
+
   setUp(() {
     analytics = _Analytics();
     when(
@@ -73,14 +81,20 @@ void main() {
   }
 
   Future<void> tapShare(WidgetTester tester) async {
+    bool ready() =>
+        tester.widget<FilledButton>(find.byType(FilledButton)).enabled;
+    final canShare = ready();
     await tester.runAsync(() async {
       await tester.tap(find.text('Share picture'));
-      for (var i = 0; i < 20; i++) {
-        await tester.pump();
+      await tester.pump();
+      // The button is off until the picture is drawn and handed over.
+      for (var i = 0; canShare && !ready() && i < 400; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 50));
+        await tester.pump();
       }
     });
     await tester.pump();
+    expect(ready(), canShare);
   }
 
   test('keys match the fonts page', () {
@@ -111,12 +125,7 @@ void main() {
     expect(olitunFonts, hasLength(27));
   });
 
-  testWidgets('every font is in the app', (tester) async {
-    await tester.runAsync(() => Future.wait(olitunFonts.map((f) => f.load())));
-  });
-
   testWidgets('no font cuts a word in two', (tester) async {
-    await tester.runAsync(() => Future.wait(olitunFonts.map((f) => f.load())));
     for (final font in olitunFonts) {
       for (final words in ['johar', 'sagunjiliwelagotela', 'jo TDHMOgjqyz']) {
         final text = toOlChiki(words);
@@ -200,6 +209,22 @@ void main() {
       lessThan(tester.getTopLeft(find.byType(FilledButton)).dy),
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a mouse can reach the last style', (tester) async {
+    await open(tester, _Share(ShareOutcome.shared));
+    tester.view.physicalSize = const Size(1280, 800);
+    await tester.pumpAndSettle();
+    final last = find.bySemanticsLabel(olitunFonts.last.name);
+    for (var i = 0; i < 15 && last.evaluate().isEmpty; i++) {
+      await tester.drag(
+        find.byType(ListView),
+        const Offset(-400, 0),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+    }
+    expect(last, findsOneWidget);
   });
 
   testWidgets('an empty picture cannot be shared', (tester) async {

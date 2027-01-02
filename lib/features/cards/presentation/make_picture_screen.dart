@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,6 +29,7 @@ class MakePictureScreen extends ConsumerStatefulWidget {
 class _MakePictureScreenState extends ConsumerState<MakePictureScreen> {
   final _words = TextEditingController(text: 'ᱡᱚᱦᱟᱨ');
   final _picture = GlobalKey();
+  final _styles = ScrollController();
   OlitunFont _font = olitunFonts.first;
   bool _sharing = false;
 
@@ -40,6 +42,7 @@ class _MakePictureScreenState extends ConsumerState<MakePictureScreen> {
   @override
   void dispose() {
     _words.dispose();
+    _styles.dispose();
     super.dispose();
   }
 
@@ -192,20 +195,32 @@ class _MakePictureScreenState extends ConsumerState<MakePictureScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                SizedBox(
-                  height: 92,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemCount: olitunFonts.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 10),
-                    itemBuilder: (_, i) => _FontTile(
-                      font: olitunFonts[i],
-                      selected: olitunFonts[i] == _font,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        setState(() => _font = olitunFonts[i]);
-                      },
+                // A mouse cannot drag a row by default, so on a computer most
+                // styles would be out of reach.
+                ScrollConfiguration(
+                  behavior: ScrollConfiguration.of(
+                    context,
+                  ).copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+                  child: Scrollbar(
+                    controller: _styles,
+                    thumbVisibility: MediaQuery.sizeOf(context).width >= 600,
+                    child: SizedBox(
+                      height: 104,
+                      child: ListView.separated(
+                        controller: _styles,
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        itemCount: olitunFonts.length,
+                        separatorBuilder: (_, _) => const SizedBox(width: 10),
+                        itemBuilder: (_, i) => _FontTile(
+                          font: olitunFonts[i],
+                          selected: olitunFonts[i] == _font,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            setState(() => _font = olitunFonts[i]);
+                          },
+                        ),
+                      ),
                     ),
                   ),
                 ),

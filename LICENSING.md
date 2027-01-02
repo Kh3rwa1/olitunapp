@@ -11,7 +11,8 @@ here so that nobody has to guess.
 | --- | --- | --- |
 | All source code, build scripts, tests and technical documentation | Apache-2.0 | |
 | `assets/fonts/OlChiki.ttf` (Noto Sans Ol Chiki), `assets/fonts/Inter-Variable.ttf` | [SIL OFL 1.1](assets/fonts/OFL.txt) | Made by others |
-| The 27 Olitun fonts in `web/fonts/files/`, the two ZIP files there and the poster designs made with them | [Free for non-commercial use](web/fonts/LICENSE.txt). Not open source. | The designers have not chosen an open licence |
+| The 27 Olitun fonts in `web/fonts/files/`, also inside the two ZIP files there | [SIL OFL 1.1](web/fonts/LICENSE.txt) | The usual open licence for fonts. Designed by Jayanta Mandi and Dulor Kisku |
+| The poster designs in `web/fonts/posters.js` | All rights reserved for now. Pictures you save with your own words are yours to use. | The designers have agreed to open the fonts, not yet the posters |
 | Lesson content: `assets/seed/` and the copies in `cloudflare/backend/seed.sql` and `seed.js`, lesson audio and video | All rights reserved for now | The rights of every writer and speaker must be confirmed first |
 | Bakhed texts, recordings and pictures (`assets/seed/rhymes.json`, `assets/images/bakhed/`) | All rights reserved | Ceremonial knowledge of the Santal community. It should not be opened without the community's agreement. |
 | Avatar and interface animations in `assets/animations/` | Their own free licences from IconScout and LottieFiles | Made by others. Sources: [`tool/iconscout-avatar-import.tsv`](tool/iconscout-avatar-import.tsv) |

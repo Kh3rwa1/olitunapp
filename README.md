@@ -49,7 +49,7 @@ children who are starting, and for anyone who wants to learn.
 - **Tools**: translation, Santali text-to-speech, and pictures of a name or
   greeting to share.
 - **For computers**: a free [Ol Chiki keyboard for Windows](tools/windows-keyboard)
-  and 27 display fonts.
+  and 27 open display fonts.
 
 ## Run it
 
@@ -80,11 +80,13 @@ open a public issue.
 
 ## Licence
 
-The code is open source under the [Apache License 2.0](LICENSE). Lesson
-content, the Olitun fonts and some pictures are **not** open yet;
+The code is open source under the [Apache License 2.0](LICENSE), and the 27
+Ol Chiki fonts under the [SIL Open Font License](web/fonts/LICENSE.txt).
+Lesson content and some pictures are **not** open yet;
 [LICENSING.md](LICENSING.md) lists every exception.
 
 [Public benefit](docs/PUBLIC_BENEFIT.md) ·
+[Roadmap](docs/ROADMAP.md) ·
 [Privacy](PRIVACY.md) ·
 [Terms](TERMS.md) ·
 [Changes](CHANGELOG.md)

@@ -1,5 +1,6 @@
 Inter-Variable.ttf: Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 OlChiki.ttf (Noto Sans Ol Chiki): Copyright 2019 Google LLC. All Rights Reserved.
+The 27 Olitun fonts (web/fonts/files): Copyright 2027 The Olitun Project Authors (https://github.com/Kh3rwa1/olitunapp)
 
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

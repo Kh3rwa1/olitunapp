@@ -49,6 +49,15 @@ test('all 27 fonts have every Ol Chiki character', () => {
   }
 });
 
+test('every font and the download say that they are open', () => {
+  const words = Buffer.from('SIL Open Font License, Version 1.1', 'utf16le').swap16();
+  for (const { name } of fonts) {
+    assert.ok(readFileSync(new URL(`fonts/files/${name}-Regular.ttf`, web)).includes(words), name);
+  }
+  assert.match(read('fonts/LICENSE.txt'), /SIL OPEN FONT LICENSE Version 1\.1/);
+  assert.doesNotMatch(read('fonts/index.html'), /non-commercial/i);
+});
+
 test('the style sheet and the ZIP hold exactly the fonts on the page', () => {
   const css = read('fonts/fonts.css');
   for (const { i, name } of fonts) {

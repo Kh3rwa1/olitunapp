@@ -29,7 +29,7 @@ been run.
 | Indicator | Status | Notes |
 | --- | --- | --- |
 | 1. Relevance to the SDGs | Done | See above |
-| 2. Open licence | Partly | Code: Apache-2.0. Lesson content and fonts: not open yet, see [LICENSING.md](../LICENSING.md) |
+| 2. Open licence | Partly | Code: Apache-2.0. Fonts: SIL OFL 1.1. Lesson content: not open yet, see [LICENSING.md](../LICENSING.md) |
 | 3. Clear ownership | Partly | Code: see [NOTICE](../NOTICE). Written agreements for the fonts, lessons and recordings are still to be made |
 | 4. Platform independence | Partly | The app is built on open-source frameworks. It needs Cloudflare Workers, D1 and R2, and Appwrite, which is open source. The Worker and its database run locally with open-source tools. Moving the live service to another host has not been tried |
 | 5. Documentation | Done | [README](../README.md), [DEVELOPMENT.md](DEVELOPMENT.md), [ARCHITECTURE.md](../ARCHITECTURE.md) |
